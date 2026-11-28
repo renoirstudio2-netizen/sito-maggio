@@ -50,6 +50,8 @@ function str(value, max) {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+// La UI chiede solo sì/no: "si_con_nomi" = sì, pubblicabile.
+// "si_anonima" resta accettato per compatibilità con pagine già in cache.
 const PUBBLICAZIONE = ["si_con_nomi", "si_anonima", "no"];
 
 function validate(input) {

@@ -113,7 +113,7 @@
   }
 
   function publishLabel(value) {
-    if (value === "si_con_nomi") return { text: "Pubblicabile · con nomi", cls: "tag-ok" };
+    if (value === "si_con_nomi") return { text: "Pubblicabile", cls: "tag-ok" };
     if (value === "si_anonima") return { text: "Pubblicabile · anonima", cls: "tag-anon" };
     return { text: "Non pubblicabile", cls: "tag-no" };
   }
