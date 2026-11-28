@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lascia una recensione · Renoir</title>
+<meta name="description" content="Tre domande, quaranta secondi. Raccontaci com'è andata con Renoir: il tuo parere sincero ci aiuta a migliorare.">
+<link rel="canonical" href="https://renoir.site/review">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lascia una recensione · Renoir">
+<meta property="og:description" content="Tre domande, quaranta secondi. Raccontaci com'è andata con Renoir.">
+<meta property="og:url" content="https://renoir.site/review">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafaf9">
+
+<link rel="preload" href="/assets/framerusercontent.com/assets/vnaL9rBM6b5S3aWm54I260AHU.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/framerusercontent.com/assets/k5HykTtyg5skn7str4Xse7JNbVw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/review/review.css">
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="nav">
+    <ul class="nav-links">
+      <li><a href="/#servizi">Servizi</a></li>
+      <li><a href="/#clienti">Clienti</a></li>
+      <li><a href="/#soluzioni">Soluzioni</a></li>
+      <li><a href="/#risultati">Risultati</a></li>
+    </ul>
+
+    <a class="nav-logo" href="/" aria-label="Renoir — home">
+      <img src="/assets/framerusercontent.com/images/dUtsaSQTcJyA82bxMXLnz6CvkY.1h0d0j6.png"
+           alt="Renoir" width="1000" height="239" fetchpriority="high">
+    </a>
+
+    <a class="nav-cta" href="https://cal.com/amineatrenoir/renoir" target="_blank" rel="noopener">Contattaci</a>
+
+    <button class="nav-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="navMobile" hidden>
+    <ul>
+      <li><a href="/#servizi">Servizi</a></li>
+      <li><a href="/#clienti">Clienti</a></li>
+      <li><a href="/#soluzioni">Soluzioni</a></li>
+      <li><a href="/#risultati">Risultati</a></li>
+    </ul>
+    <a class="nav-cta" href="https://cal.com/amineatrenoir/renoir" target="_blank" rel="noopener">Contattaci</a>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="shell">
+
+    <div class="progress" id="progress" hidden>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <span class="progress-label" id="progressLabel"></span>
+    </div>
+
+    <noscript>
+      <div class="card">
+        <h1>Serve JavaScript</h1>
+        <p class="sub">Questa pagina usa JavaScript per funzionare. Se preferisci, scrivici direttamente a
+          <a href="mailto:amine@renoir.site">amine@renoir.site</a>.</p>
+      </div>
+    </noscript>
+
+    <form class="card" id="reviewForm" novalidate autocomplete="on">
+      <p class="visually-hidden" aria-live="polite" id="liveRegion"></p>
+
+      <!-- STEP 0 · INTRO -->
+      <section class="step is-active" id="step-intro" data-step="intro">
+        <p class="eyebrow">Recensione · 40 secondi</p>
+        <h1>Solo 3 domande.</h1>
+        <p class="sub">Nessun account, nessuna call. Vogliamo sapere com'è andata davvero con Renoir:
+          <strong>tre domande</strong>, poi abbiamo finito.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next="dati">Inizia</button>
+        </div>
+        <p class="legal">Le recensioni le leggiamo noi, una per una. Non ti iscriviamo a nessuna newsletter.</p>
+      </section>
+
+      <!-- STEP 1 · DATI -->
+      <section class="step" id="step-dati" data-step="dati">
+        <p class="eyebrow">Prima di iniziare</p>
+        <h2>Chi sei?</h2>
+        <p class="sub">Solo per ricontattarti se serve un chiarimento. Le domande vere iniziano dopo questa schermata.</p>
+
+        <div class="fields">
+          <div class="field" id="field-nome">
+            <label for="nome">Nome e cognome</label>
+            <input type="text" id="nome" name="nome" placeholder="Mario Rossi" autocomplete="name" maxlength="120" required>
+            <p class="field-error" id="err-nome">Scrivi il tuo nome.</p>
+          </div>
+
+          <div class="field" id="field-email">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="mario@azienda.it" autocomplete="email" inputmode="email" maxlength="180" required>
+            <p class="field-error" id="err-email">Inserisci un indirizzo email valido.</p>
+          </div>
+
+          <div class="field" id="field-azienda">
+            <label for="azienda">Azienda</label>
+            <input type="text" id="azienda" name="azienda" placeholder="Nome della tua azienda" autocomplete="organization" maxlength="160" required>
+            <p class="field-error" id="err-azienda">Scrivi il nome della tua azienda.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next="q1">Continua</button>
+        </div>
+        <button class="back" type="button" data-prev="intro">&larr; Indietro</button>
+      </section>
+
+      <!-- STEP 2 · DOMANDA 1 -->
+      <section class="step" id="step-q1" data-step="q1">
+        <p class="eyebrow">Domanda 1 di 3</p>
+        <h2>Come ti sei trovato con Renoir?</h2>
+        <p class="sub">Raccontalo come lo diresti a un collega: cosa ha funzionato, cosa no, cosa ti ha sorpreso.</p>
+
+        <div class="fields">
+          <div class="field" id="field-esperienza">
+            <label for="esperienza">La tua esperienza</label>
+            <textarea id="esperienza" name="esperienza" placeholder="Due righe bastano. Anche una critica va benissimo." maxlength="4000" required></textarea>
+            <p class="field-error" id="err-esperienza">Scrivi almeno qualche parola (5 caratteri).</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next="q2">Continua</button>
+        </div>
+        <button class="back" type="button" data-prev="dati">&larr; Indietro</button>
+      </section>
+
+      <!-- STEP 3 · DOMANDA 2 -->
+      <section class="step" id="step-q2" data-step="q2">
+        <p class="eyebrow">Domanda 2 di 3</p>
+        <h2>Quanto ti senti di consigliare Renoir?</h2>
+        <p class="sub">Da 1 a 10. Rispondi d'istinto, non c'è una risposta giusta.</p>
+
+        <div class="nps" id="nps" role="group" aria-label="Quanto consiglieresti Renoir, da 1 a 10">
+          <button type="button" data-value="1" aria-pressed="false">1</button>
+          <button type="button" data-value="2" aria-pressed="false">2</button>
+          <button type="button" data-value="3" aria-pressed="false">3</button>
+          <button type="button" data-value="4" aria-pressed="false">4</button>
+          <button type="button" data-value="5" aria-pressed="false">5</button>
+          <button type="button" data-value="6" aria-pressed="false">6</button>
+          <button type="button" data-value="7" aria-pressed="false">7</button>
+          <button type="button" data-value="8" aria-pressed="false">8</button>
+          <button type="button" data-value="9" aria-pressed="false">9</button>
+          <button type="button" data-value="10" aria-pressed="false">10</button>
+        </div>
+        <div class="nps-scale">
+          <span>Per niente</span>
+          <span>Assolutamente sì</span>
+        </div>
+        <p class="nps-value" id="npsValue" aria-live="polite"></p>
+        <p class="field-error" id="err-nps" style="display:none">Scegli un numero da 1 a 10.</p>
+
+        <div class="actions" style="margin-top:22px">
+          <button class="btn btn-primary" type="button" data-next="q3">Continua</button>
+        </div>
+        <button class="back" type="button" data-prev="q1">&larr; Indietro</button>
+      </section>
+
+      <!-- STEP 4 · DOMANDA 3 -->
+      <section class="step" id="step-q3" data-step="q3">
+        <p class="eyebrow">Domanda 3 di 3</p>
+        <h2>Cosa non ti è piaciuto?</h2>
+        <p class="sub">Se c'è qualcosa. Se è andato tutto liscio, salta questa domanda.</p>
+
+        <div class="fields">
+          <div class="field" id="field-criticita">
+            <label for="criticita">Cosa miglioreremmo? <span class="optional">(facoltativo)</span></label>
+            <textarea id="criticita" name="criticita" placeholder="Ritardi, incomprensioni, cose poco chiare: qui puoi essere diretto." maxlength="4000"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-next="pubblica">Continua</button>
+          <button class="btn-text" type="button" data-next="pubblica" data-skip="1">Salta</button>
+        </div>
+        <button class="back" type="button" data-prev="q2">&larr; Indietro</button>
+      </section>
+
+
+      <!-- STEP 5 · CONSENSO -->
+      <section class="step" id="step-pubblica" data-step="pubblica">
+        <p class="eyebrow">Ultimo passo</p>
+        <h2>Possiamo pubblicarla?</h2>
+        <p class="sub">Se ti va, useremmo le tue parole sul nostro sito. Decidi tu come comparire.</p>
+
+        <div class="choices" id="choices">
+          <label class="choice">
+            <input type="radio" name="pubblicazione" value="si_con_nomi" required>
+            <span class="choice-mark" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-title">Sì, con nome, azienda e ruolo</span>
+              <span class="choice-desc">Es. «Mario Rossi, Amministratore — Rossi S.r.l.»</span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="pubblicazione" value="si_anonima">
+            <span class="choice-mark" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-title">Sì, ma in forma anonima</span>
+              <span class="choice-desc">Es. «Imprenditore, PMI manifatturiera»</span>
+            </span>
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="pubblicazione" value="no">
+            <span class="choice-mark" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-title">No, resta tra noi</span>
+              <span class="choice-desc">La leggiamo solo internamente, per migliorare.</span>
+            </span>
+          </label>
+        </div>
+        <p class="field-error" id="err-pubblicazione" style="display:none">Scegli un'opzione.</p>
+
+        <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="actions" style="margin-top:22px">
+          <button class="btn btn-primary" type="submit" id="submitBtn">Invia recensione</button>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="back" type="button" data-prev="q3">&larr; Indietro</button>
+        <p class="legal">Inviando confermi che questa recensione è autentica. I tuoi dati sono trattati secondo la
+          <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+      </section>
+
+      <!-- STEP 6 · FINE -->
+      <section class="step" id="step-fine" data-step="fine">
+        <div class="done-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5l5 5L20 6.5"></path>
+          </svg>
+        </div>
+        <h2>Grazie, <span id="doneName">ci hai dato una mano</span>.</h2>
+        <p class="sub">Abbiamo ricevuto la tua recensione. La leggiamo tutti, una per una — anche le critiche, soprattutto quelle.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/#hero">Torna al sito</a>
+          <a class="btn btn-ghost" href="https://cal.com/amineatrenoir/renoir" target="_blank" rel="noopener">Parla con Amine</a>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <div class="site-foot">
+    <span>Renoir — AI Studio · P.IVA 02108880473</span>
+    <span class="foot-links">
+      <a href="/privacy/">Privacy</a>
+      <a href="/cookies/">Cookie</a>
+      <a href="mailto:amine@renoir.site">amine@renoir.site</a>
+    </span>
+  </div>
+</main>
+
+<script src="/review/config.js"></script>
+<script src="/review/review.js"></script>
+</body>
+</html>
+

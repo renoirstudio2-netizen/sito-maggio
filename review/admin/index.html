@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recensioni · Renoir</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/review/admin/admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <img src="/assets/framerusercontent.com/images/dUtsaSQTcJyA82bxMXLnz6CvkY.1h0d0j6.png" alt="Renoir" width="1000" height="239">
+      <span>Recensioni</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" type="button" id="refreshBtn" hidden>Aggiorna</button>
+      <button class="btn btn-ghost" type="button" id="exportBtn" hidden>Esporta CSV</button>
+      <button class="btn btn-ghost" type="button" id="logoutBtn" hidden>Esci</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- LOGIN -->
+  <section class="login" id="loginView">
+    <h1>Recensioni</h1>
+    <p>Inserisci la password per leggere le recensioni raccolte da renoir.site/review.</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="visually-hidden" for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn" type="submit" id="loginBtn">Entra</button>
+      <p class="login-error" id="loginError" role="alert"></p>
+    </form>
+    <p class="hint">Password impostata in <code>review_config.admin_password</code> su Supabase.</p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashView" hidden>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Recensioni</span>
+        <strong id="statTotal">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Voto medio</span>
+        <strong id="statNps">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Promotori 9-10</span>
+        <strong id="statPromoters">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Pubblicabili</span>
+        <strong id="statPublishable">—</strong>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Cerca per nome, azienda o testo…" aria-label="Cerca recensioni">
+      <div class="filters" role="group" aria-label="Filtri">
+        <button class="chip is-active" type="button" data-filter="all">Tutte</button>
+        <button class="chip" type="button" data-filter="publishable">Pubblicabili</button>
+        <button class="chip" type="button" data-filter="promoters">9-10</button>
+        <button class="chip" type="button" data-filter="detractors">1-6</button>
+        <button class="chip" type="button" data-filter="critical">Con criticità</button>
+      </div>
+    </div>
+
+    <p class="count" id="countLabel"></p>
+    <div class="list" id="list"></div>
+    <p class="empty" id="emptyState" hidden>Nessuna recensione da mostrare.</p>
+  </section>
+
+</main>
+
+<script src="/review/config.js"></script>
+<script src="/review/admin/admin.js"></script>
+</body>
+</html>
