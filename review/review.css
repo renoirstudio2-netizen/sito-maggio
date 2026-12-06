@@ -126,7 +126,7 @@ a { color: inherit; }
 
 .nav-links a {
   font-family: var(--font);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--ink);
