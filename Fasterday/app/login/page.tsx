@@ -57,12 +57,12 @@ export default function PaginaLogin() {
           </div>
         </section>
 
-        {/* Pannello destro: immagine (generata, da sostituire con la foto vera) */}
+        {/* Pannello destro: foto */}
         <section className="relative hidden h-full overflow-hidden rounded-card lg:block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/login.svg"
-            alt="Interno con mensole in legno e ceramiche"
+            src="/login.jpg"
+            alt="Ufficio luminoso al mattino"
             className="h-full w-full object-cover"
           />
         </section>
