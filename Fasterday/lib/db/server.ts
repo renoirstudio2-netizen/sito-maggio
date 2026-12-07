@@ -1,6 +1,8 @@
 import { cookies } from 'next/headers'
 import { createServerClient } from '@supabase/ssr'
 
+import { fetchMisurato } from '@/lib/perf'
+
 import type { Database } from './types'
 
 function configurazione() {
@@ -23,6 +25,7 @@ export async function clientServer() {
   const memoriaCookie = await cookies()
 
   return createServerClient<Database>(url, chiave, {
+    global: { fetch: fetchMisurato },
     cookies: {
       getAll: () => memoriaCookie.getAll(),
       setAll: (daScrivere) => {

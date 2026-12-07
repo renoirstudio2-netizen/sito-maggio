@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "tipi": "node scripts/genera-tipi.mjs",
-    "eval": "node scripts/eval.mjs"
+    "eval": "node scripts/eval.mjs",
+    "perf": "node scripts/perf.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",

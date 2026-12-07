@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
+import { fetchMisurato } from '@/lib/perf'
+
 import type { Database } from './types'
 
 /**
@@ -16,6 +18,7 @@ export function clientAdmin() {
   }
 
   return createClient<Database>(url, chiave, {
+    global: { fetch: fetchMisurato },
     auth: { persistSession: false, autoRefreshToken: false },
   })
 }

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
 /** Rotte raggiungibili senza sessione. */
-const PUBBLICHE = ['/login', '/auth', '/r', '/api/cron', '/privacy', '/termini']
+const PUBBLICHE = ['/login', '/auth', '/r', '/api/cron', '/api/perf', '/privacy', '/termini']
 
 export async function middleware(richiesta: NextRequest) {
   let risposta = NextResponse.next({ request: richiesta })
