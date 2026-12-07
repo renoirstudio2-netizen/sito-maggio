@@ -16,10 +16,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const RADICE = process.cwd()
-const MIGRAZIONE = path.join(RADICE, 'supabase', 'migrations', '0001_schema.sql')
+const CARTELLA = path.join(RADICE, 'supabase', 'migrations')
 const USCITA = path.join(RADICE, 'lib', 'db', 'types.ts')
 
-const sql = fs.readFileSync(MIGRAZIONE, 'utf8')
+const sql = fs
+  .readdirSync(CARTELLA)
+  .filter((f) => f.endsWith('.sql'))
+  .sort()
+  .map((f) => fs.readFileSync(path.join(CARTELLA, f), 'utf8'))
+  .join('\n')
 
 /** Valori delle enum, letti dalla migrazione. */
 const enumDaSql = new Map()

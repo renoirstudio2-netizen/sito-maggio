@@ -609,6 +609,165 @@ export type Database = {
         }
         Relationships: []
       }
+      mail_accounts: {
+        Row: {
+        id: string
+        organization_id: string
+        user_id: string
+        provider: 'gmail' | 'graph' | 'imap'
+        email: string
+        tokens_encrypted: string
+        scopes: number[]
+        status: string
+        sync_cursor: string | null
+        last_sync_at: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        user_id: string
+        provider: 'gmail' | 'graph' | 'imap'
+        email: string
+        tokens_encrypted: string
+        scopes?: number[]
+        status?: string
+        sync_cursor?: string | null
+        last_sync_at?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        user_id?: string | null
+        provider?: 'gmail' | 'graph' | 'imap' | null
+        email?: string | null
+        tokens_encrypted?: string | null
+        scopes?: number[] | null
+        status?: string | null
+        sync_cursor?: string | null
+        last_sync_at?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      mail_messages: {
+        Row: {
+        id: string
+        organization_id: string
+        mail_account_id: string
+        provider_message_id: string
+        thread_id: string
+        direction: 'inbound' | 'outbound'
+        from_email: string | null
+        from_name: string | null
+        to_emails: number[]
+        subject: string | null
+        body_text: string | null
+        attachments: Json
+        received_at: string
+        is_request: boolean
+        linked_request_id: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        mail_account_id: string
+        provider_message_id: string
+        thread_id: string
+        direction: 'inbound' | 'outbound'
+        from_email?: string | null
+        from_name?: string | null
+        to_emails?: number[]
+        subject?: string | null
+        body_text?: string | null
+        attachments?: Json
+        received_at: string
+        is_request?: boolean
+        linked_request_id?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        mail_account_id?: string | null
+        provider_message_id?: string | null
+        thread_id?: string | null
+        direction?: 'inbound' | 'outbound' | null
+        from_email?: string | null
+        from_name?: string | null
+        to_emails?: number[] | null
+        subject?: string | null
+        body_text?: string | null
+        attachments?: Json | null
+        received_at?: string | null
+        is_request?: boolean | null
+        linked_request_id?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      email_drafts: {
+        Row: {
+        id: string
+        organization_id: string
+        quote_id: string
+        mail_account_id: string | null
+        to_emails: number[]
+        cc_emails: number[]
+        bcc_emails: number[]
+        subject: string | null
+        body: string | null
+        attachments: Json
+        status: 'draft' | 'sent'
+        provider_draft_id: string | null
+        thread_id: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        quote_id: string
+        mail_account_id?: string | null
+        to_emails?: number[]
+        cc_emails?: number[]
+        bcc_emails?: number[]
+        subject?: string | null
+        body?: string | null
+        attachments?: Json
+        status?: 'draft' | 'sent'
+        provider_draft_id?: string | null
+        thread_id?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        quote_id?: string | null
+        mail_account_id?: string | null
+        to_emails?: number[] | null
+        cc_emails?: number[] | null
+        bcc_emails?: number[] | null
+        subject?: string | null
+        body?: string | null
+        attachments?: Json | null
+        status?: 'draft' | 'sent' | null
+        provider_draft_id?: string | null
+        thread_id?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: {
@@ -627,6 +786,9 @@ export type Database = {
       pricing_rule_type: 'customer_discount' | 'volume_tier' | 'shipping' | 'lead_time' | 'surcharge' | 'margin_floor'
       message_direction: 'inbound' | 'outbound'
       message_channel: 'email' | 'form' | 'note'
+      mail_provider: 'gmail' | 'graph' | 'imap'
+      mail_direction: 'inbound' | 'outbound'
+      draft_status: 'draft' | 'sent'
     }
     CompositeTypes: Record<string, never>
   }
