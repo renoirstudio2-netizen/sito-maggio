@@ -1,0 +1,51 @@
+import { cache } from 'react'
+
+import { clientServer } from '@/lib/db/server'
+import type { Riga } from '@/lib/db/types'
+
+export type Utente = { id: string; email: string | null }
+
+export type Sessione =
+  | { stato: 'anonimo' }
+  | { stato: 'senza_organizzazione'; utente: Utente }
+  | {
+      stato: 'ok'
+      utente: Utente
+      organizzazione: Riga<'organizations'>
+      ruolo: 'owner' | 'member'
+    }
+
+/**
+ * Sessione corrente: utente, organizzazione e ruolo.
+ * `cache` evita di ripetere le query quando layout e pagina la chiedono.
+ */
+export const sessioneCorrente = cache(async (): Promise<Sessione> => {
+  const supabase = await clientServer()
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) return { stato: 'anonimo' }
+
+  const utente: Utente = { id: user.id, email: user.email ?? null }
+
+  const { data: appartenenza } = await supabase
+    .from('memberships')
+    .select('role, organization:organizations(*)')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle()
+
+  if (!appartenenza || !appartenenza.organization) {
+    return { stato: 'senza_organizzazione', utente }
+  }
+
+  return {
+    stato: 'ok',
+    utente,
+    organizzazione: appartenenza.organization as unknown as Riga<'organizations'>,
+    ruolo: appartenenza.role as 'owner' | 'member',
+  }
+})
