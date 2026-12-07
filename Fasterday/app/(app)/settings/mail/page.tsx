@@ -105,14 +105,14 @@ export default async function PaginaCaselle({
         <h2 className="text-card font-medium">Collega una casella</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {(['gmail', 'graph'] as const).map((provider) => (
-            <Card key={provider}>
-              <CardContent className="flex flex-col gap-2 p-4">
+            <Card key={provider} className="h-full">
+              <CardContent className="flex h-full flex-col gap-2 p-4">
                 <IconaProvider provider={provider} lato={44} />
                 <p className="text-base font-medium">{PROVIDER[provider].nome}</p>
-                <p className="text-meta text-ink-2">{PERMESSI[provider].spiegazione}</p>
+                <p className="flex-1 text-meta text-ink-2">{PERMESSI[provider].spiegazione}</p>
                 <a
                   href={PROVIDER[provider].percorso}
-                  className="mt-2 inline-flex h-10 items-center justify-center rounded-pill bg-ink px-4 text-base font-medium text-surface transition hover:bg-ink/90"
+                  className="mt-auto inline-flex h-10 items-center justify-center rounded-pill bg-ink px-4 text-base font-medium text-surface transition hover:bg-ink/90"
                 >
                   {PROVIDER[provider].pulsante}
                 </a>
@@ -121,11 +121,11 @@ export default async function PaginaCaselle({
           ))}
 
           <Card>
-            <CardContent className="flex flex-col gap-2 p-4">
+            <CardContent className="flex h-full flex-col gap-2 p-4">
               <IconaProvider provider="imap" lato={44} />
               <p className="text-base font-medium">Altra casella (IMAP)</p>
-              <p className="text-meta text-ink-2">{PERMESSI.imap.spiegazione}</p>
-              <span className="mt-2 inline-flex h-10 items-center justify-center rounded-pill border border-line bg-surface px-4 text-base text-ink-3">
+              <p className="flex-1 text-meta text-ink-2">{PERMESSI.imap.spiegazione}</p>
+              <span className="mt-auto inline-flex h-10 items-center justify-center rounded-pill border border-line bg-surface px-4 text-base text-ink-3">
                 In arrivo
               </span>
             </CardContent>
