@@ -10,6 +10,7 @@ import { Chip } from '@/components/ui/chip'
 import { daQuanto } from '@/lib/format'
 
 import { estraiRequest } from '@/app/(app)/requests/actions'
+import { preparaPreventivo } from '@/app/(app)/quotes/actions'
 
 export type RichiestaView = {
   id: string
@@ -35,6 +36,19 @@ export function TabellaRichieste({ richieste }: { richieste: RichiestaView[] }) 
   const router = useRouter()
   const [errore, setErrore] = React.useState<string | null>(null)
   const [inCorso, setInCorso] = React.useState<string | null>(null)
+
+  function prepara(richiesta: RichiestaView) {
+    setErrore(null)
+    setInCorso(richiesta.id)
+    void preparaPreventivo(richiesta.id).then((esito) => {
+      setInCorso(null)
+      if (!esito.ok || !esito.quoteId) {
+        setErrore(esito.errore ?? 'Preventivo non creato.')
+        return
+      }
+      router.push(`/quotes/${esito.quoteId}`)
+    })
+  }
 
   function leggi(richiesta: RichiestaView) {
     setErrore(null)
@@ -118,7 +132,7 @@ export function TabellaRichieste({ richieste }: { richieste: RichiestaView[] }) 
               </div>
             ) : null}
 
-            <div>
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variante="secondario"
                 caricamento={inCorso === richiesta.id}
@@ -127,6 +141,11 @@ export function TabellaRichieste({ richieste }: { richieste: RichiestaView[] }) 
                 <Sparkles size={16} strokeWidth={1.5} aria-hidden />
                 {richiesta.estrazione ? 'Rileggi la richiesta' : 'Leggi con l’AI'}
               </Button>
+              {richiesta.estrazione ? (
+                <Button onClick={() => prepara(richiesta)} disabled={inCorso === richiesta.id}>
+                  Prepara preventivo
+                </Button>
+              ) : null}
             </div>
           </CardContent>
         </Card>
