@@ -1,29 +1,39 @@
 ---
-description: Stile Fasterday — token, tipografia, forme e movimento. Vale per ogni file dell'app.
+description: Stile Fasterday — vetro su ogni superficie, sfondo chiaro, beige come accento. Vale per ogni file dell'app.
 globs: ["app/**", "components/**", "lib/**"]
 alwaysApply: true
 ---
 
 STILE FASTERDAY. Riferimento visivo: Legora. Pulito, sobrio, molto Apple.
 
-COLORI (CSS variables su :root in app/globals.css, mappate in tailwind.config)
---bg: #EDE8E4        sfondo app
---surface: #FAFAF9   card, pannelli, input
+SUPERFICI
+--bg: #FAFAF9        sfondo dell'app (chiaro: è la base di tutto)
+--beige: #EDE8E4     accento, mai sfondo: sidebar, fasce laterali, hover pieni, aree secondarie
+--surface: #FFFFFF   solo quando serve un pieno opaco (es. pannello login)
+Ogni livello SOPRA lo sfondo è vetro (.glass): card, pannelli, sidebar, prompt box, popover, modali.
+--glass: rgba(255,255,255,0.62) con backdrop-filter: blur(28px) saturate(1.15)
+bordo glass: 1px solid rgba(255,255,255,0.85)
+riflesso: inset 0 1px 0 rgba(255,255,255,0.95) + hairline 0 0 0 1px rgba(20,20,19,0.04)
+ombra: 0 1px 2px rgba(20,20,19,0.04), 0 12px 32px -10px rgba(20,20,19,0.14)
+
+TESTO
 --ink: #141413       testo e bottoni primari
 --ink-2: rgba(20,20,19,0.62)   testo secondario
 --ink-3: rgba(20,20,19,0.38)   placeholder, meta
---line: rgba(20,20,19,0.08)    bordi e divisori
---glass: rgba(250,250,249,0.72) con backdrop-filter: blur(28px) saturate(1.15)
-bordo glass: 1px solid rgba(255,255,255,0.65) + box-shadow inset 0 1px 0 rgba(255,255,255,0.8)
-ombra: 0 1px 2px rgba(20,20,19,0.04), 0 12px 32px -8px rgba(20,20,19,0.10)
-Solo per semaforo e badge di stato, versioni desaturate: ok #3F7D5C, attenzione #B07D2B, stop #B0473F, sempre in chip con sfondo al 10% dello stesso colore.
+--line: rgba(20,20,19,0.08)    divisori
 
-TIPOGRAFIA: Aeonik (font commerciale: carica con next/font/local i file woff2 400 e 500 da /public/fonts; fallback Inter in sviluppo).
+COLORI DI STATO (saturi, stile iOS — solo semaforo e badge)
+--ok: #34C759        testo leggibile: --ok-ink #207B37
+--attenzione: #FF9500  testo leggibile: --attenzione-ink #9E5C00
+--stop: #FF3B30      testo leggibile: --stop-ink #CE0B00
+Regola: chip con sfondo al 10% del colore pieno, testo nella variante -ink, pallino nel colore pieno.
+
+TIPOGRAFIA: Aeonik, lo stesso font del sito (woff2 400 e 500 in /public/fonts, caricati con next/font/local da lib/font-ui-aeonik.ts). Inter resta solo come fallback tecnico.
 Scala: 12px meta e label, 13px testo base e UI, 15px titoli card, 20px titoli pagina (massimo), 28px solo il saluto in home.
 Pesi 400 e 500, mai bold. Letter-spacing -0.01em sui titoli. Importi con tabular-nums.
 
 FORME: radius 12 su input e bottoni, 20 su card e pannelli, 999 su pill e chip.
-Bottone primario: pill #141413, testo #FAFAF9, altezza 40. Secondario: surface con bordo --line.
+Bottone primario: pill #141413, testo #FAFAF9, altezza 40. Secondario: vetro con bordo.
 Input: altezza 40, sfondo rgba(20,20,19,0.04), nessun bordo visibile, focus ring 2px --ink.
 Spaziatura su griglia da 4px. Nessun gradiente colorato, nessuna ombra dura.
 Movimento: 160ms ease-out, hover leggeri, nessuna animazione vistosa.
@@ -31,10 +41,11 @@ Icone: Lucide, stroke 1.5, 16px. Testi in italiano, tono sobrio, niente emoji.
 
 ## Come si applica nel codice
 
-- Non scrivere mai colori esadecimali nei componenti: usa `bg-bg`, `text-ink`, `text-ink-2`, `border-line`, `bg-surface`, `text-ok/attenzione/stop`.
+- Superfici: `<Card>` e `<GlassPanel>` sono già vetro. Per un nuovo contenitore usa `.glass`, non `bg-surface`.
+- Il beige si usa con `bg-beige` per la fascia laterale o per una zona secondaria: mai come sfondo di pagina.
+- Colori: `bg-bg`, `text-ink`, `text-ink-2`, `text-ink-3`, `border-line`, `bg-ink/[0.04]`.
+- Stati: `<Chip tono="ok|attenzione|stop">` e `<Badge semaforo="verde|giallo|rosso">`; per il testo dei chip usano già le varianti -ink.
 - Bottoni: `<Button>`, `<Button variante="secondario">`, `<Button variante="fantasma">`, `<Button variante="icona">`.
 - Campi: `<Campo etichetta htmlFor>` + `<Input id>` (errore inline passando `errore`).
-- Superfici: `<Card>` per i pannelli, `<GlassPanel>` per vetro (home, onboarding).
-- Stati: `<Chip tono>` per etichette, `<Badge semaforo>` per verde/giallo/rosso.
 - Importi: sempre centesimi interi nel dato, `formattaEuro()` per mostrarli.
 - Icone: Lucide `size={16} strokeWidth={1.5}`.

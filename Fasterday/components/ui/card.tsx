@@ -2,14 +2,9 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
-/** Card: superficie #FAFAF9, radius 20, bordo tenue. */
+/** Card: superficie di vetro sopra lo sfondo, radius 20. */
 export function Card({ className, ...resto }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn('rounded-card border border-line bg-surface shadow-soft', className)}
-      {...resto}
-    />
-  )
+  return <div className={cn('rounded-card glass', className)} {...resto} />
 }
 
 export function CardHeader({ className, ...resto }: React.HTMLAttributes<HTMLDivElement>) {

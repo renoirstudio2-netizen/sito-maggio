@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import './globals.css'
-import { fontUi } from '@/lib/font-ui'
+import { fontUi } from '@/lib/font-ui-aeonik'
 
 export const metadata: Metadata = {
   title: 'Fasterday',

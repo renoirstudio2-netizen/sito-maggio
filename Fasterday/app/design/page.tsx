@@ -7,19 +7,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Chip } from '@/components/ui/chip'
 import { GlassPanel } from '@/components/ui/glass-panel'
 import { Campo, Input } from '@/components/ui/input'
-import { fontInUso } from '@/lib/font-ui'
+import { fontInUso } from '@/lib/font-ui-aeonik'
 import { formattaEuro, formattaPuntiBase } from '@/lib/format'
 
 export const metadata: Metadata = { title: 'Design system · Fasterday' }
 
 const token = [
-  { nome: '--bg', valore: '#EDE8E4', nota: 'sfondo app', classe: 'bg-bg' },
-  { nome: '--surface', valore: '#FAFAF9', nota: 'card e pannelli', classe: 'bg-surface' },
+  { nome: '--bg', valore: '#FAFAF9', nota: 'sfondo app', classe: 'bg-bg' },
+  { nome: '--beige', valore: '#EDE8E4', nota: 'accento: sidebar, fasce', classe: 'bg-beige' },
   { nome: '--ink', valore: '#141413', nota: 'testo e bottoni', classe: 'bg-ink' },
-  { nome: '--line', valore: 'rgba(20,20,19,0.08)', nota: 'bordi e divisori', classe: 'bg-line' },
-  { nome: '--ok', valore: '#3F7D5C', nota: 'semaforo verde', classe: 'bg-ok' },
-  { nome: '--attenzione', valore: '#B07D2B', nota: 'semaforo giallo', classe: 'bg-attenzione' },
-  { nome: '--stop', valore: '#B0473F', nota: 'semaforo rosso', classe: 'bg-stop' },
+  { nome: '--glass', valore: 'rgba(255,255,255,0.62)', nota: 'card e pannelli', classe: 'bg-glass' },
+  { nome: '--ok', valore: '#34C759', nota: 'semaforo verde', classe: 'bg-ok' },
+  { nome: '--attenzione', valore: '#FF9500', nota: 'semaforo giallo', classe: 'bg-attenzione' },
+  { nome: '--stop', valore: '#FF3B30', nota: 'semaforo rosso', classe: 'bg-stop' },
 ]
 
 function Sezione({
@@ -50,8 +50,8 @@ export default function PaginaDesign() {
         <h1 className="text-hero font-medium">Fasterday</h1>
         <p className="max-w-[62ch] text-base text-ink-2">
           Riferimento visivo: Legora. Pulito, sobrio, molto Apple. Font in uso:{' '}
-          <strong>{fontInUso}</strong> (Aeonik appena i file licenziati sono in{' '}
-          <code className="text-meta">public/fonts</code>, fallback Inter).
+          <strong>{fontInUso}</strong>, lo stesso del sito. Sfondo #FAFAF9, il beige #EDE8E4 è
+          accento (sidebar e fasce), ogni superficie sopra lo sfondo è vetro.
         </p>
       </header>
 
@@ -142,7 +142,7 @@ export default function PaginaDesign() {
         </div>
       </Sezione>
 
-      <Sezione titolo="Card" descrizione="Radius 20, superficie #FAFAF9, ombra morbida.">
+      <Sezione titolo="Card" descrizione="Vetro sopra lo sfondo: radius 20, blur 28px, bordo bianco.">
         <div className="grid gap-4 sm:grid-cols-3">
           <Card>
             <CardHeader>
@@ -196,6 +196,34 @@ export default function PaginaDesign() {
             </Button>
           </div>
         </GlassPanel>
+      </Sezione>
+
+      <Sezione titolo="Accento beige" descrizione="Il beige non è sfondo: è la fascia laterale, la sidebar.">
+        <div className="flex overflow-hidden rounded-card border border-line">
+          <div className="flex w-[196px] shrink-0 flex-col gap-1 bg-beige p-3">
+            <p className="px-2 py-1 text-meta uppercase tracking-[0.12em] text-ink-3">Fasterday</p>
+            {['Home', 'Richieste', 'Preventivi', 'Pipeline'].map((voce, i) => (
+              <span
+                key={voce}
+                className={
+                  i === 0
+                    ? 'rounded-input bg-white/70 px-2 py-1.5 text-base font-medium text-ink'
+                    : 'rounded-input px-2 py-1.5 text-base text-ink-2'
+                }
+              >
+                {voce}
+              </span>
+            ))}
+          </div>
+          <div className="flex-1 bg-bg p-4">
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle>Contenuto su sfondo chiaro</CardTitle>
+                <CardDescription>Card di vetro, sidebar beige</CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
       </Sezione>
 
       <footer className="border-t border-line pt-6 text-meta text-ink-3">

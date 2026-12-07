@@ -11,6 +11,7 @@ const config: Config = {
     extend: {
       colors: {
         bg: 'var(--bg)',
+        beige: 'var(--beige)',
         surface: 'var(--surface)',
         ink: {
           DEFAULT: 'rgb(var(--ink-rgb) / <alpha-value>)',
@@ -19,9 +20,18 @@ const config: Config = {
         },
         line: 'var(--line)',
         glass: 'var(--glass)',
-        ok: 'rgb(var(--ok-rgb) / <alpha-value>)',
-        attenzione: 'rgb(var(--attenzione-rgb) / <alpha-value>)',
-        stop: 'rgb(var(--stop-rgb) / <alpha-value>)',
+        ok: {
+          DEFAULT: 'rgb(var(--ok-rgb) / <alpha-value>)',
+          ink: 'var(--ok-ink)',
+        },
+        attenzione: {
+          DEFAULT: 'rgb(var(--attenzione-rgb) / <alpha-value>)',
+          ink: 'var(--attenzione-ink)',
+        },
+        stop: {
+          DEFAULT: 'rgb(var(--stop-rgb) / <alpha-value>)',
+          ink: 'var(--stop-ink)',
+        },
       },
       borderRadius: {
         input: '12px',

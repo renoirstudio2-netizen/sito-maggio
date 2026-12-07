@@ -34,7 +34,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
         {...resto}
       />
       {errore ? (
-        <p id={idErrore} className="mt-1.5 text-meta text-stop">
+        <p id={idErrore} className="mt-1.5 text-meta text-stop-ink">
           {errore}
         </p>
       ) : null}
@@ -66,7 +66,7 @@ export function Campo({
       <Label htmlFor={htmlFor}>{etichetta}</Label>
       {children}
       {suggerimento && !errore ? <p className="text-meta text-ink-3">{suggerimento}</p> : null}
-      {errore ? <p className="text-meta text-stop">{errore}</p> : null}
+      {errore ? <p className="text-meta text-stop-ink">{errore}</p> : null}
     </div>
   )
 }

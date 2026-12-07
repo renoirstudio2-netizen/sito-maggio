@@ -5,14 +5,14 @@ import { cn } from '@/lib/utils'
 export type Tono = 'neutro' | 'ok' | 'attenzione' | 'stop'
 
 /**
- * Chip: pill con sfondo al 10% del colore e testo pieno.
- * I colori di stato sono desaturati e vivono solo qui e nei badge.
+ * Chip: pill con sfondo al 10% del colore, testo nella variante leggibile,
+ * pallino nel colore pieno saturo.
  */
-const toni: Record<Tono, string> = {
-  neutro: 'bg-ink/[0.06] text-ink-2',
-  ok: 'bg-[rgba(63,125,92,0.10)] text-ok',
-  attenzione: 'bg-[rgba(176,125,43,0.10)] text-attenzione',
-  stop: 'bg-[rgba(176,71,63,0.10)] text-stop',
+const toni: Record<Tono, { chip: string; punto: string }> = {
+  neutro: { chip: 'bg-ink/[0.06] text-ink-2', punto: 'bg-ink-3' },
+  ok: { chip: 'bg-ok/10 text-ok-ink', punto: 'bg-ok' },
+  attenzione: { chip: 'bg-attenzione/10 text-attenzione-ink', punto: 'bg-attenzione' },
+  stop: { chip: 'bg-stop/10 text-stop-ink', punto: 'bg-stop' },
 }
 
 export type ChipProps = React.HTMLAttributes<HTMLSpanElement> & {
@@ -21,16 +21,17 @@ export type ChipProps = React.HTMLAttributes<HTMLSpanElement> & {
 }
 
 export function Chip({ className, tono = 'neutro', punto = false, children, ...resto }: ChipProps) {
+  const stile = toni[tono]
   return (
     <span
       className={cn(
         'inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-meta font-medium',
-        toni[tono],
+        stile.chip,
         className,
       )}
       {...resto}
     >
-      {punto ? <span aria-hidden className="h-1.5 w-1.5 rounded-pill bg-current" /> : null}
+      {punto ? <span aria-hidden className={cn('h-1.5 w-1.5 rounded-pill', stile.punto)} /> : null}
       {children}
     </span>
   )
