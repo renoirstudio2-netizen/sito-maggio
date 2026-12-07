@@ -1,5 +1,5 @@
 import { abbinaArticoli, type Abbinamento, type ProdottoCatalogo } from './abbinamento'
-import { chiediJson, modelloInUso } from './mistral'
+import { chiediJson, modelloInUso } from './openrouter'
 import { SISTEMA_ESTRAZIONE, promptUtente, schemaEstrazione, type Estrazione } from './schema'
 
 export type RigaEstratta = {

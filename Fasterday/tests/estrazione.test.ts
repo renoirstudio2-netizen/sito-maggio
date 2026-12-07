@@ -37,8 +37,8 @@ function rispostaFinta(contenuto: string, stato = 200) {
 }
 
 beforeEach(() => {
-  vi.stubEnv('MISTRAL_API_KEY', 'chiave-di-prova')
-  vi.stubEnv('MISTRAL_MODEL', 'ministral-3b-latest')
+  vi.stubEnv('OPENROUTER_API_KEY', 'chiave-di-prova')
+  vi.stubEnv('OPENROUTER_MODEL', 'nvidia/nemotron-3.5-lightning:free')
 })
 
 afterEach(() => {
@@ -100,7 +100,7 @@ describe('estraiRichiesta', () => {
     expect(esito.esito.estrazione.customer.name).toBe('Rossi Costruzioni')
     expect(esito.esito.righe[0]?.quantity).toBe(12)
     expect(esito.esito.righe[0]?.abbinamento.productId).toBe('p1')
-    expect(esito.esito.modello).toBe('ministral-3b-latest')
+    expect(esito.esito.modello).toBe('nvidia/nemotron-3.5-lightning:free')
   })
 
   it('preserva i campi mancanti dichiarati dal modello', async () => {
@@ -149,7 +149,7 @@ describe('estraiRichiesta', () => {
 
     expect(esito.ok).toBe(false)
     if (esito.ok) return
-    expect(esito.errore).toContain('Credito Mistral esaurito')
+    expect(esito.errore).toContain('Credito OpenRouter esaurito')
   })
 
   it('rifiuta un messaggio troppo corto senza chiamare il modello', async () => {
@@ -163,7 +163,7 @@ describe('estraiRichiesta', () => {
   })
 
   it('senza chiave non prova nemmeno', async () => {
-    vi.stubEnv('MISTRAL_API_KEY', '')
+    vi.stubEnv('OPENROUTER_API_KEY', '')
     const finta = vi.fn()
     vi.stubGlobal('fetch', finta)
 
