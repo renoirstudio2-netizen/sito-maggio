@@ -38,10 +38,22 @@ export async function sincronizza(dati: {
   connettore: MailConnector
   porta: PortaSincronizzazione
   classifica?: (messaggio: MessaggioEmail) => Promise<Classificazione>
+  /*
+   * Il cron di Vercel viene ucciso a tempo: con questi due limiti il giro
+   * finisce sempre, e il cursore avanza solo fino all'ultimo messaggio davvero
+   * elaborato. Senza, la funzione moriva a metà e il giro dopo rileggeva tutto.
+   */
+  limiteMessaggi?: number
+  budgetMs?: number
 }): Promise<EsitoSync> {
   const classifica = dati.classifica ?? classificaMessaggio
   const cursoreIniziale = await dati.porta.cursore()
   const { messaggi, cursor } = await dati.connettore.listNewMessages(cursoreIniziale)
+
+  const daLeggere = dati.limiteMessaggi ? messaggi.slice(0, dati.limiteMessaggi) : messaggi
+  const inizio = Date.now()
+  let ultimoProcessato: string | null = null
+  let scaduto = false
 
   const esito: EsitoSync = {
     letti: messaggi.length,
@@ -52,7 +64,12 @@ export async function sincronizza(dati: {
     dettagli: [],
   }
 
-  for (const messaggio of messaggi) {
+  for (const messaggio of daLeggere) {
+    if (dati.budgetMs && Date.now() - inizio > dati.budgetMs) {
+      scaduto = true
+      break
+    }
+    ultimoProcessato = messaggio.providerMessageId
     // 1. È un thread che conosciamo già? Allora può essere la risposta del cliente.
     const stato = await dati.porta.statoThread(messaggio.threadId)
     const azione = decidiAzioneThread(stato, 'inbound')
@@ -90,8 +107,12 @@ export async function sincronizza(dati: {
     esito.dettagli.push({ oggetto: messaggio.subject, esito: 'scartato', motivo: classificazione.motivo })
   }
 
-  // Il cursore si salva solo alla fine: se il giro si interrompe, si riparte da prima.
-  await dati.porta.salvaCursore(cursor)
+  /*
+   * Se il giro si è fermato prima (limite o tempo), il cursore avanza solo
+   * fino all'ultimo messaggio elaborato: i successivi tornano al prossimo giro.
+   */
+  const parziale = scaduto || daLeggere.length < messaggi.length
+  await dati.porta.salvaCursore(parziale && ultimoProcessato ? ultimoProcessato : cursor)
 
   return esito
 }

@@ -14,6 +14,13 @@ import { sincronizza } from '@/lib/mail/sincronizza'
  * Va protetto con CRON_SECRET: Vercel manda `Authorization: Bearer <secret>`
  * se la variabile esiste. Senza secret (in locale) accetta solo da localhost.
  */
+/**
+ * Impostazioni della funzione: 60 secondi è il massimo concesso sull'hosting
+ * attuale, e bastano perché il giro è limitato a poche mail.
+ */
+export const maxDuration = 60
+export const dynamic = 'force-dynamic'
+
 export async function GET(richiesta: NextRequest) {
   return esegui(richiesta)
 }
@@ -56,6 +63,9 @@ async function esegui(richiesta: NextRequest) {
       const esito = await sincronizza({
         connettore,
         porta: portaSupabase(admin, casella.id, casella.organization_id),
+        // Poche mail per giro e tempo limitato: la funzione non viene uccisa a metà.
+        limiteMessaggi: 6,
+        budgetMs: 40_000,
       })
 
       // Il refresh token può essere cambiato durante la chiamata: si risalva cifrato.
