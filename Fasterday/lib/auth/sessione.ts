@@ -42,7 +42,29 @@ export const sessioneCorrente = cache(async (): Promise<Sessione> => {
     nome,
   }
 
-  const membro = await caricaMembro(utente.id)
+  let membro = await caricaMembro(utente.id)
+
+  /*
+   * Se la chiave di servizio manca o è stata ruotata, la lettura in cache non
+   * trova nulla: si ricade sulla query con i cookie dell'utente, che passa
+   * dalla RLS. Più lenta di qualche decina di ms, ma corretta sempre.
+   */
+  if (!membro) {
+    const { data } = await supabase
+      .from('memberships')
+      .select('role, organization:organizations(*)')
+      .eq('user_id', utente.id)
+      .order('created_at', { ascending: true })
+      .limit(1)
+      .maybeSingle()
+
+    if (data?.organization) {
+      membro = {
+        ruolo: data.role as 'owner' | 'member',
+        organizzazione: data.organization as unknown as Riga<'organizations'>,
+      }
+    }
+  }
 
   if (!membro?.organizzazione) {
     return { stato: 'senza_organizzazione', utente }
