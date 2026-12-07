@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
-import { Mail, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 
+import { IconaProvider } from '@/components/mail/icona-provider'
 import { PulsanteScollega } from '@/components/settings/pulsante-scollega'
 import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
@@ -80,7 +81,7 @@ export default async function PaginaCaselle({
           caselle.map((casella) => (
             <Card key={casella.id}>
               <CardContent className="flex flex-wrap items-center gap-3 p-4">
-                <Mail size={16} strokeWidth={1.5} className="text-ink-3" aria-hidden />
+                <IconaProvider provider={casella.provider} lato={36} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-base text-ink">{casella.email}</p>
                   <p className="text-meta text-ink-3">
@@ -106,6 +107,7 @@ export default async function PaginaCaselle({
           {(['gmail', 'graph'] as const).map((provider) => (
             <Card key={provider}>
               <CardContent className="flex flex-col gap-2 p-4">
+                <IconaProvider provider={provider} lato={44} />
                 <p className="text-base font-medium">{PROVIDER[provider].nome}</p>
                 <p className="text-meta text-ink-2">{PERMESSI[provider].spiegazione}</p>
                 <a
@@ -120,6 +122,7 @@ export default async function PaginaCaselle({
 
           <Card>
             <CardContent className="flex flex-col gap-2 p-4">
+              <IconaProvider provider="imap" lato={44} />
               <p className="text-base font-medium">Altra casella (IMAP)</p>
               <p className="text-meta text-ink-2">{PERMESSI.imap.spiegazione}</p>
               <span className="mt-2 inline-flex h-10 items-center justify-center rounded-pill border border-line bg-surface px-4 text-base text-ink-3">
