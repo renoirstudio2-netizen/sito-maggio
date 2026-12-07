@@ -1,6 +1,7 @@
 import { ImapFlow } from 'imapflow'
 import nodemailer from 'nodemailer'
 
+import { estraiTesto } from './testo-email'
 import type {
   BozzaEmail,
   EsitoConnessione,
@@ -54,18 +55,28 @@ export class ImapSmtpConnector implements MailConnector {
       const inbox = await client.getMailboxLock('INBOX')
       try {
         const ultimoUid = Number(sinceCursor ?? 0)
-        const intervallo = ultimoUid > 0 ? `${ultimoUid + 1}:*` : '1:*'
+        let intervallo: string
+
+        if (ultimoUid > 0) {
+          intervallo = `${ultimoUid + 1}:*`
+        } else {
+          // Senza cursore non si scarica la casella intera: ultimi 7 giorni, max 25.
+          const trovati = await client.search(
+            { since: new Date(Date.now() - 7 * 86_400_000) },
+            { uid: true },
+          )
+          const elenco = Array.isArray(trovati) ? trovati : []
+          intervallo = elenco.length ? elenco.slice(-25).join(',') : '1:0'
+        }
 
         const messaggi: MessaggioEmail[] = []
         let cursor = sinceCursor
 
-        for await (const messaggio of client.fetch(intervallo, {
-          envelope: true,
-          internalDate: true,
-          uid: true,
-          bodyStructure: true,
-          source: false,
-        })) {
+        for await (const messaggio of client.fetch(
+          intervallo,
+          { envelope: true, internalDate: true, uid: true, bodyStructure: true, source: true },
+          { uid: true },
+        )) {
           // Con `n:*` il server restituisce comunque l'ultimo: si scarta se già visto.
           if (sinceCursor && messaggio.uid <= Number(sinceCursor)) continue
 
@@ -78,7 +89,7 @@ export class ImapSmtpConnector implements MailConnector {
             from: { email: da?.address ?? '', name: da?.name ?? undefined },
             to: (messaggio.envelope?.to ?? []).map((destinatario) => destinatario.address ?? ''),
             subject: oggetto,
-            bodyText: '', // il testo si scarica solo per i messaggi che interessano
+            bodyText: estraiTesto(messaggio.source?.toString('utf8') ?? ''),
             attachments: [],
             receivedAt:
               messaggio.internalDate instanceof Date
