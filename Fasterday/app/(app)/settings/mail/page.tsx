@@ -1,0 +1,140 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { Mail, ShieldCheck } from 'lucide-react'
+
+import { PulsanteScollega } from '@/components/settings/pulsante-scollega'
+import { Card, CardContent } from '@/components/ui/card'
+import { Chip } from '@/components/ui/chip'
+import { sessioneCorrente } from '@/lib/auth/sessione'
+import { clientServer } from '@/lib/db/server'
+import { PERMESSI } from '@/lib/mail/connector'
+import { formattaDataOra } from '@/lib/format'
+
+export const metadata: Metadata = { title: 'Caselle · Fasterday' }
+
+const PROVIDER = {
+  gmail: { nome: 'Gmail', pulsante: 'Collega Gmail', percorso: '/api/mail/oauth/google' },
+  graph: { nome: 'Outlook', pulsante: 'Collega Outlook', percorso: '/api/mail/oauth/microsoft' },
+  imap: { nome: 'IMAP/SMTP', pulsante: 'Collega altra casella', percorso: '' },
+} as const
+
+export default async function PaginaCaselle({
+  searchParams,
+}: {
+  searchParams: Promise<{ collegata?: string; errore?: string }>
+}) {
+  const sessione = await sessioneCorrente()
+  if (sessione.stato === 'anonimo') redirect('/login?da=%2Fsettings%2Fmail')
+  if (sessione.stato === 'senza_organizzazione') redirect('/onboarding')
+
+  const { collegata, errore } = await searchParams
+  const supabase = await clientServer()
+
+  const { data } = await supabase
+    .from('mail_accounts')
+    .select('id, provider, email, status, last_sync_at, scopes')
+    .eq('organization_id', sessione.organizzazione.id)
+    .order('created_at')
+
+  const caselle = data ?? []
+
+  return (
+    <main className="mx-auto w-full max-w-[900px] px-5 py-8 md:px-8">
+      <header className="flex flex-col gap-1">
+        <Link href="/settings" className="text-meta text-ink-3 hover:text-ink">
+          ← Impostazioni
+        </Link>
+        <h1 className="text-page font-medium">Caselle collegate</h1>
+        <p className="max-w-[58ch] text-base text-ink-2">
+          Fasterday entra nella tua casella e invia da lì: le email ai clienti partono dal tuo
+          indirizzo, non da un dominio nostro.
+        </p>
+      </header>
+
+      {collegata ? (
+        <p className="mt-4 rounded-input bg-ok/10 px-3 py-2 text-meta text-ok-ink" role="status">
+          Casella {collegata} collegata.
+        </p>
+      ) : null}
+      {errore ? (
+        <p className="mt-4 rounded-input bg-stop/10 px-3 py-2 text-meta text-stop-ink" role="alert">
+          {errore}
+        </p>
+      ) : null}
+
+      <section className="mt-6 flex flex-col gap-3">
+        <h2 className="text-card font-medium">Le tue caselle</h2>
+
+        {caselle.length === 0 ? (
+          <Card>
+            <CardContent className="flex flex-col items-start gap-2 p-6">
+              <p className="text-card font-medium">Nessuna casella collegata</p>
+              <p className="max-w-[52ch] text-meta text-ink-2">
+                Collega la casella del tuo ufficio commerciale: da lì leggiamo le richieste e
+                spediamo i preventivi che approvi.
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          caselle.map((casella) => (
+            <Card key={casella.id}>
+              <CardContent className="flex flex-wrap items-center gap-3 p-4">
+                <Mail size={16} strokeWidth={1.5} className="text-ink-3" aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-base text-ink">{casella.email}</p>
+                  <p className="text-meta text-ink-3">
+                    {PROVIDER[casella.provider]?.nome ?? casella.provider} ·{' '}
+                    {casella.last_sync_at
+                      ? `ultima sincronizzazione ${formattaDataOra(casella.last_sync_at)}`
+                      : 'mai sincronizzata'}
+                  </p>
+                </div>
+                <Chip tono={casella.status === 'active' ? 'ok' : 'attenzione'} punto>
+                  {casella.status === 'active' ? 'attiva' : casella.status}
+                </Chip>
+                <PulsanteScollega id={casella.id} />
+              </CardContent>
+            </Card>
+          ))
+        )}
+      </section>
+
+      <section className="mt-6 flex flex-col gap-3">
+        <h2 className="text-card font-medium">Collega una casella</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {(['gmail', 'graph'] as const).map((provider) => (
+            <Card key={provider}>
+              <CardContent className="flex flex-col gap-2 p-4">
+                <p className="text-base font-medium">{PROVIDER[provider].nome}</p>
+                <p className="text-meta text-ink-2">{PERMESSI[provider].spiegazione}</p>
+                <a
+                  href={PROVIDER[provider].percorso}
+                  className="mt-2 inline-flex h-10 items-center justify-center rounded-pill bg-ink px-4 text-base font-medium text-surface transition hover:bg-ink/90"
+                >
+                  {PROVIDER[provider].pulsante}
+                </a>
+              </CardContent>
+            </Card>
+          ))}
+
+          <Card>
+            <CardContent className="flex flex-col gap-2 p-4">
+              <p className="text-base font-medium">Altra casella (IMAP)</p>
+              <p className="text-meta text-ink-2">{PERMESSI.imap.spiegazione}</p>
+              <span className="mt-2 inline-flex h-10 items-center justify-center rounded-pill border border-line bg-surface px-4 text-base text-ink-3">
+                In arrivo
+              </span>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <p className="mt-6 flex items-start gap-1.5 text-meta text-ink-3">
+        <ShieldCheck size={16} strokeWidth={1.5} aria-hidden />
+        I token di accesso sono cifrati (AES-256-GCM) e non sono leggibili dalle API. Scollegando una
+        casella vengono cancellati i token e i messaggi sincronizzati.
+      </p>
+    </main>
+  )
+}
