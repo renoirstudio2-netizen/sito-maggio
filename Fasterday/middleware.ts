@@ -16,6 +16,21 @@ export async function middleware(richiesta: NextRequest) {
     return risposta
   }
 
+  const percorso = richiesta.nextUrl.pathname
+  const pubblica = PUBBLICHE.some((p) => percorso === p || percorso.startsWith(`${p}/`))
+  const haSessione = richiesta.cookies
+    .getAll()
+    .some((cookie) => cookie.name.startsWith('sb-') && cookie.name.includes('auth-token'))
+
+  // Senza cookie di sessione non si chiama Supabase: si reindirizza subito.
+  if (!haSessione) {
+    if (pubblica) return risposta
+    const destinazione = richiesta.nextUrl.clone()
+    destinazione.pathname = '/login'
+    destinazione.searchParams.set('da', percorso)
+    return NextResponse.redirect(destinazione)
+  }
+
   const supabase = createServerClient(url, chiave, {
     cookies: {
       getAll: () => richiesta.cookies.getAll(),
@@ -31,9 +46,6 @@ export async function middleware(richiesta: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser()
-
-  const percorso = richiesta.nextUrl.pathname
-  const pubblica = PUBBLICHE.some((p) => percorso === p || percorso.startsWith(`${p}/`))
 
   if (!user && !pubblica) {
     const destinazione = richiesta.nextUrl.clone()
