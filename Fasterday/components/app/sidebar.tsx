@@ -6,11 +6,11 @@ import { usePathname } from 'next/navigation'
 import {
   BookOpen,
   ChevronLeft,
+  FileText,
   Home,
   Inbox,
   LogOut,
   PanelLeft,
-  FileText,
   Settings,
   Users,
   Waypoints,
@@ -18,15 +18,17 @@ import {
 
 import { cn } from '@/lib/utils'
 
+/** Voci principali. Impostazioni sta in fondo, staccata. */
 const VOCI = [
   { href: '/', etichetta: 'Home', icona: Home },
   { href: '/requests', etichetta: 'Richieste', icona: Inbox },
   { href: '/quotes', etichetta: 'Preventivi', icona: FileText },
-  { href: '/pipeline', etichetta: 'Pipeline', icona: Waypoints },
+  { href: '/pipeline', etichetta: 'Trattative', icona: Waypoints },
   { href: '/customers', etichetta: 'Clienti', icona: Users },
-  { href: '/knowledge', etichetta: 'Knowledge base', icona: BookOpen },
-  { href: '/settings', etichetta: 'Impostazioni', icona: Settings },
+  { href: '/knowledge', etichetta: 'Memoria aziendale', icona: BookOpen },
 ]
+
+const IMPOSTAZIONI = { href: '/settings', etichetta: 'Impostazioni', icona: Settings }
 
 export function Sidebar({
   organizzazione,
@@ -38,6 +40,38 @@ export function Sidebar({
   const percorso = usePathname()
   const [aperta, setAperta] = React.useState(true)
 
+  function voceAttiva(href: string) {
+    return href === '/' ? percorso === '/' : percorso.startsWith(href)
+  }
+
+  function Voce({
+    href,
+    etichetta,
+    icona: Icona,
+  }: {
+    href: string
+    etichetta: string
+    icona: typeof Home
+  }) {
+    const attiva = voceAttiva(href)
+    return (
+      <Link
+        href={href}
+        aria-current={attiva ? 'page' : undefined}
+        title={aperta ? undefined : etichetta}
+        className={cn(
+          'flex items-center gap-2.5 rounded-input px-2.5 py-2 text-base font-medium transition',
+          attiva
+            ? 'bg-white/80 text-ink shadow-soft'
+            : 'text-ink-2 hover:bg-white/50 hover:text-ink',
+        )}
+      >
+        <Icona size={16} strokeWidth={1.5} aria-hidden />
+        {aperta ? <span className="min-w-0 flex-1">{etichetta}</span> : null}
+      </Link>
+    )
+  }
+
   return (
     <aside
       className={cn(
@@ -45,25 +79,25 @@ export function Sidebar({
         aperta ? 'w-58' : 'w-[68px]',
       )}
     >
-      <div className="flex items-center gap-2 px-4 py-4">
+      {/* Solo il logo: il nome dell'azienda sta in fondo */}
+      <div className="flex items-center px-4 py-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={organizzazione.logoUrl ?? '/logo.png'}
-          alt={organizzazione.nome}
-          className={
-            aperta
-              ? 'h-5 w-auto max-w-[128px] shrink-0 object-contain object-left'
-              : 'h-6 w-6 shrink-0 object-cover object-left'
-          }
+          alt="Fasterday"
+          className={cn(
+            'shrink-0 object-contain object-left',
+            aperta ? 'h-5 w-auto max-w-[126px]' : 'h-6 w-6 object-cover',
+          )}
         />
-        {aperta ? (
-          <span className="truncate text-base text-ink-2">{organizzazione.nome}</span>
-        ) : null}
         <button
           type="button"
           onClick={() => setAperta((valore) => !valore)}
           aria-label={aperta ? 'Comprimi menu' : 'Espandi menu'}
-          className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-input text-ink-3 transition hover:bg-ink/[0.05] hover:text-ink"
+          className={cn(
+            'inline-flex h-7 w-7 items-center justify-center rounded-input text-ink-3 transition hover:bg-ink/[0.05] hover:text-ink',
+            aperta ? 'ml-auto' : 'ml-0',
+          )}
         >
           {aperta ? (
             <ChevronLeft size={16} strokeWidth={1.5} aria-hidden />
@@ -73,38 +107,30 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav className="mt-2 flex flex-1 flex-col gap-0.5 px-2">
-        {VOCI.map((voce) => {
-          const attiva = voce.href === '/' ? percorso === '/' : percorso.startsWith(voce.href)
-          const Icona = voce.icona
-          return (
-            <Link
-              key={voce.href}
-              href={voce.href}
-              aria-current={attiva ? 'page' : undefined}
-              className={cn(
-                'flex items-center gap-2.5 rounded-input px-2.5 py-2 text-base transition',
-                attiva
-                  ? 'bg-white/80 font-medium text-ink shadow-soft'
-                  : 'text-ink-2 hover:bg-white/50 hover:text-ink',
-              )}
-            >
-              <Icona size={16} strokeWidth={1.5} aria-hidden />
-              {aperta ? <span className="truncate">{voce.etichetta}</span> : null}
-            </Link>
-          )
-        })}
+      <nav className="mt-1 flex flex-1 flex-col gap-0.5 px-2">
+        {VOCI.map((voce) => (
+          <Voce key={voce.href} {...voce} />
+        ))}
       </nav>
+
+      {/* Nome azienda + Impostazioni, sopra la riga utente */}
+      <div className="flex flex-col gap-0.5 border-t border-line px-2 pb-2 pt-3">
+        {aperta ? (
+          <p className="w-fit max-w-full break-words px-2.5 pb-1 text-base font-medium leading-snug text-ink">
+            {organizzazione.nome}
+          </p>
+        ) : null}
+        <Voce {...IMPOSTAZIONI} />
+      </div>
 
       <div className="flex items-center gap-2 border-t border-line p-3">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-pill bg-ink text-meta text-surface">
           {utente.iniziale}
         </span>
         {aperta ? (
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-meta text-ink">{utente.email ?? 'Utente'}</p>
-            <p className="text-meta text-ink-3">Amministratore</p>
-          </div>
+          <p className="min-w-0 flex-1 break-words text-meta leading-snug text-ink-2">
+            {utente.email ?? 'Utente'}
+          </p>
         ) : null}
         <form action="/auth/esci" method="post">
           <button

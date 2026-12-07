@@ -112,7 +112,7 @@ export default async function Home() {
                   href="/knowledge"
                   className="mt-1 inline-flex items-center gap-1.5 text-meta text-ink underline decoration-ink-3 underline-offset-2"
                 >
-                  Vai alla knowledge base
+                  Vai alla memoria aziendale
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden />
                 </Link>
               </CardContent>
