@@ -1,0 +1,638 @@
+/* File generato da scripts/genera-tipi.mjs — non modificare a mano. */
+/* Esegui `npm run tipi` dopo ogni modifica a supabase/migrations. */
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  public: {
+    Tables: {
+      organizations: {
+        Row: {
+        id: string
+        name: string
+        slug: string
+        logo_url: string | null
+        quote_color: string
+        reply_email: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        name: string
+        slug: string
+        logo_url?: string | null
+        quote_color?: string
+        reply_email?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        name?: string | null
+        slug?: string | null
+        logo_url?: string | null
+        quote_color?: string | null
+        reply_email?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      memberships: {
+        Row: {
+        id: string
+        organization_id: string
+        user_id: string
+        role: 'owner' | 'member'
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        user_id: string
+        role?: 'owner' | 'member'
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        user_id?: string | null
+        role?: 'owner' | 'member' | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      customers: {
+        Row: {
+        id: string
+        organization_id: string
+        name: string
+        vat: string | null
+        email: string | null
+        domain: string | null
+        phone: string | null
+        address: string | null
+        notes: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        name: string
+        vat?: string | null
+        email?: string | null
+        domain?: string | null
+        phone?: string | null
+        address?: string | null
+        notes?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        name?: string | null
+        vat?: string | null
+        email?: string | null
+        domain?: string | null
+        phone?: string | null
+        address?: string | null
+        notes?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+        id: string
+        organization_id: string
+        sku: string
+        name: string
+        description: string | null
+        uom: string
+        attributes: Json
+        variants: Json
+        active: boolean
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        sku: string
+        name: string
+        description?: string | null
+        uom?: string
+        attributes?: Json
+        variants?: Json
+        active?: boolean
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        sku?: string | null
+        name?: string | null
+        description?: string | null
+        uom?: string | null
+        attributes?: Json | null
+        variants?: Json | null
+        active?: boolean | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      price_entries: {
+        Row: {
+        id: string
+        organization_id: string
+        product_id: string
+        unit_price_cents: number
+        min_qty: number
+        valid_from: string
+        valid_to: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        product_id: string
+        unit_price_cents: number
+        min_qty?: number
+        valid_from?: string
+        valid_to?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        product_id?: string | null
+        unit_price_cents?: number | null
+        min_qty?: number | null
+        valid_from?: string | null
+        valid_to?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      pricing_rules: {
+        Row: {
+        id: string
+        organization_id: string
+        type: 'customer_discount' | 'volume_tier' | 'shipping' | 'lead_time' | 'surcharge' | 'margin_floor'
+        params: Json
+        priority: number
+        active: boolean
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        type: 'customer_discount' | 'volume_tier' | 'shipping' | 'lead_time' | 'surcharge' | 'margin_floor'
+        params?: Json
+        priority?: number
+        active?: boolean
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        type?: 'customer_discount' | 'volume_tier' | 'shipping' | 'lead_time' | 'surcharge' | 'margin_floor' | null
+        params?: Json | null
+        priority?: number | null
+        active?: boolean | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      commercial_terms: {
+        Row: {
+        id: string
+        organization_id: string
+        payment_terms: string | null
+        validity_days: number
+        delivery_terms: string | null
+        notes_legal: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        payment_terms?: string | null
+        validity_days?: number
+        delivery_terms?: string | null
+        notes_legal?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        payment_terms?: string | null
+        validity_days?: number | null
+        delivery_terms?: string | null
+        notes_legal?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      requests: {
+        Row: {
+        id: string
+        organization_id: string
+        source: 'email' | 'upload' | 'form'
+        raw: Json
+        files: Json
+        status: 'new' | 'extracting' | 'extracted' | 'needs_info' | 'processed' | 'archived'
+        customer_id: string | null
+        received_at: string
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        source: 'email' | 'upload' | 'form'
+        raw?: Json
+        files?: Json
+        status?: 'new' | 'extracting' | 'extracted' | 'needs_info' | 'processed' | 'archived'
+        customer_id?: string | null
+        received_at?: string
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        source?: 'email' | 'upload' | 'form' | null
+        raw?: Json | null
+        files?: Json | null
+        status?: 'new' | 'extracting' | 'extracted' | 'needs_info' | 'processed' | 'archived' | null
+        customer_id?: string | null
+        received_at?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      opportunities: {
+        Row: {
+        id: string
+        organization_id: string
+        request_id: string | null
+        customer_id: string | null
+        stage: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost'
+        value_cents: number
+        owner_id: string | null
+        lost_reason: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        request_id?: string | null
+        customer_id?: string | null
+        stage?: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost'
+        value_cents?: number
+        owner_id?: string | null
+        lost_reason?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        request_id?: string | null
+        customer_id?: string | null
+        stage?: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost' | null
+        value_cents?: number | null
+        owner_id?: string | null
+        lost_reason?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      quotes: {
+        Row: {
+        id: string
+        organization_id: string
+        opportunity_id: string
+        version: number
+        status: 'draft' | 'approved' | 'sent' | 'accepted' | 'rejected' | 'expired'
+        traffic_light: 'green' | 'yellow' | 'red'
+        subtotal_cents: number
+        vat_cents: number
+        total_cents: number
+        margin_bps: number | null
+        valid_until: string | null
+        approved_by: string | null
+        approved_at: string | null
+        sent_at: string | null
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        opportunity_id: string
+        version?: number
+        status?: 'draft' | 'approved' | 'sent' | 'accepted' | 'rejected' | 'expired'
+        traffic_light?: 'green' | 'yellow' | 'red'
+        subtotal_cents?: number
+        vat_cents?: number
+        total_cents?: number
+        margin_bps?: number | null
+        valid_until?: string | null
+        approved_by?: string | null
+        approved_at?: string | null
+        sent_at?: string | null
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        opportunity_id?: string | null
+        version?: number | null
+        status?: 'draft' | 'approved' | 'sent' | 'accepted' | 'rejected' | 'expired' | null
+        traffic_light?: 'green' | 'yellow' | 'red' | null
+        subtotal_cents?: number | null
+        vat_cents?: number | null
+        total_cents?: number | null
+        margin_bps?: number | null
+        valid_until?: string | null
+        approved_by?: string | null
+        approved_at?: string | null
+        sent_at?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      quote_lines: {
+        Row: {
+        id: string
+        organization_id: string
+        quote_id: string
+        product_id: string | null
+        description: string
+        qty: number
+        unit_price_cents: number
+        line_total_cents: number
+        cost_cents: number | null
+        source: Json
+        confidence: number | null
+        position: number
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        quote_id: string
+        product_id?: string | null
+        description: string
+        qty: number
+        unit_price_cents: number
+        line_total_cents: number
+        cost_cents?: number | null
+        source?: Json
+        confidence?: number | null
+        position?: number
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        quote_id?: string | null
+        product_id?: string | null
+        description?: string | null
+        qty?: number | null
+        unit_price_cents?: number | null
+        line_total_cents?: number | null
+        cost_cents?: number | null
+        source?: Json | null
+        confidence?: number | null
+        position?: number | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      messages: {
+        Row: {
+        id: string
+        organization_id: string
+        quote_id: string | null
+        request_id: string | null
+        direction: 'inbound' | 'outbound'
+        channel: 'email' | 'form' | 'note'
+        subject: string | null
+        body: string | null
+        thread_id: string | null
+        sent_at: string
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        quote_id?: string | null
+        request_id?: string | null
+        direction: 'inbound' | 'outbound'
+        channel?: 'email' | 'form' | 'note'
+        subject?: string | null
+        body?: string | null
+        thread_id?: string | null
+        sent_at?: string
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        quote_id?: string | null
+        request_id?: string | null
+        direction?: 'inbound' | 'outbound' | null
+        channel?: 'email' | 'form' | 'note' | null
+        subject?: string | null
+        body?: string | null
+        thread_id?: string | null
+        sent_at?: string | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      followups: {
+        Row: {
+        id: string
+        organization_id: string
+        quote_id: string
+        due_at: string
+        draft_body: string | null
+        status: 'pending' | 'approved' | 'sent' | 'skipped'
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        quote_id: string
+        due_at: string
+        draft_body?: string | null
+        status?: 'pending' | 'approved' | 'sent' | 'skipped'
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        quote_id?: string | null
+        due_at?: string | null
+        draft_body?: string | null
+        status?: 'pending' | 'approved' | 'sent' | 'skipped' | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      settings: {
+        Row: {
+        id: string
+        organization_id: string
+        autopilot: Json
+        followup_days: number
+        business_hours: Json
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        autopilot?: Json
+        followup_days?: number
+        business_hours?: Json
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        autopilot?: Json | null
+        followup_days?: number | null
+        business_hours?: Json | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      audit_log: {
+        Row: {
+        id: string
+        organization_id: string
+        actor: string | null
+        action: string
+        entity: string
+        entity_id: string | null
+        diff: Json
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        actor?: string | null
+        action: string
+        entity: string
+        entity_id?: string | null
+        diff?: Json
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        actor?: string | null
+        action?: string | null
+        entity?: string | null
+        entity_id?: string | null
+        diff?: Json | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      eval_cases: {
+        Row: {
+        id: string
+        organization_id: string
+        input: Json
+        expected: Json
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        input: Json
+        expected: Json
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        input?: Json | null
+        expected?: Json | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+    }
+    Views: Record<string, never>
+    Functions: {
+      is_org_member: { Args: { org: string }; Returns: boolean }
+      is_org_owner: { Args: { org: string }; Returns: boolean }
+      org_ha_membri: { Args: { org: string }; Returns: boolean }
+    }
+    Enums: {
+      membership_role: 'owner' | 'member'
+      request_source: 'email' | 'upload' | 'form'
+      request_status: 'new' | 'extracting' | 'extracted' | 'needs_info' | 'processed' | 'archived'
+      opportunity_stage: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost'
+      quote_status: 'draft' | 'approved' | 'sent' | 'accepted' | 'rejected' | 'expired'
+      traffic_light: 'green' | 'yellow' | 'red'
+      followup_status: 'pending' | 'approved' | 'sent' | 'skipped'
+      pricing_rule_type: 'customer_discount' | 'volume_tier' | 'shipping' | 'lead_time' | 'surcharge' | 'margin_floor'
+      message_direction: 'inbound' | 'outbound'
+      message_channel: 'email' | 'form' | 'note'
+    }
+    CompositeTypes: Record<string, never>
+  }
+}
+
+export type Tabelle = keyof Database['public']['Tables']
+export type Riga<T extends Tabelle> = Database['public']['Tables'][T]['Row']
+export type Inserimento<T extends Tabelle> = Database['public']['Tables'][T]['Insert']
+export type Aggiornamento<T extends Tabelle> = Database['public']['Tables'][T]['Update']
