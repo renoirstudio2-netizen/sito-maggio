@@ -18,68 +18,36 @@ export type RiepilogoHome = {
   daFare: VoceDaFare[]
 }
 
-/** Numeri e lavori in sospeso per la home. Tutto in sola lettura. */
+type GrezzoRiepilogo = {
+  nuoveRichieste?: number
+  preventiviDaApprovare?: number
+  followupDaInviare?: number
+  offerteAperteCents?: number
+  ultimeRichieste?: Array<{ id: string; raw?: { oggetto?: string }; received_at: string }>
+  ultimiPreventivi?: Array<{ id: string; version: number; total_cents: number; created_at: string }>
+  prossimiFollowup?: Array<{ id: string; due_at: string; quote_id: string }>
+}
+
+/**
+ * Numeri e lavori in sospeso per la home.
+ *
+ * Una sola chiamata: `riepilogo_home` fa i conteggi e le liste in un colpo
+ * (prima erano 7 query in parallelo + 1 di sessione). La funzione è
+ * `security invoker`, quindi la RLS dell'utente resta quella che filtra.
+ */
 export async function riepilogoHome(organizzazioneId: string): Promise<RiepilogoHome> {
   const supabase = await clientServer()
 
-  const [richieste, preventivi, followup, offerte, ultimeRichieste, ultimiPreventivi, prossimiFollowup] =
-    await Promise.all([
-      supabase
-        .from('requests')
-        .select('id', { count: 'exact', head: true })
-        .eq('organization_id', organizzazioneId)
-        .eq('status', 'new'),
-      supabase
-        .from('quotes')
-        .select('id', { count: 'exact', head: true })
-        .eq('organization_id', organizzazioneId)
-        .eq('status', 'draft'),
-      supabase
-        .from('followups')
-        .select('id', { count: 'exact', head: true })
-        .eq('organization_id', organizzazioneId)
-        .eq('status', 'pending'),
-      supabase
-        .from('opportunities')
-        .select('value_cents')
-        .eq('organization_id', organizzazioneId)
-        .in('stage', ['new', 'in_progress', 'quote_sent', 'negotiation']),
-      supabase
-        .from('requests')
-        .select('id, raw, received_at')
-        .eq('organization_id', organizzazioneId)
-        .eq('status', 'new')
-        .order('received_at', { ascending: false })
-        .limit(5),
-      supabase
-        .from('quotes')
-        .select('id, version, total_cents, created_at')
-        .eq('organization_id', organizzazioneId)
-        .eq('status', 'draft')
-        .order('created_at', { ascending: false })
-        .limit(5),
-      supabase
-        .from('followups')
-        .select('id, due_at, quote_id')
-        .eq('organization_id', organizzazioneId)
-        .eq('status', 'pending')
-        .order('due_at', { ascending: true })
-        .limit(5),
-    ])
-
-  const offerteAperteCents = (offerte.data ?? []).reduce(
-    (totale, opportunita) => totale + (opportunita.value_cents ?? 0),
-    0,
-  )
+  const { data } = await supabase.rpc('riepilogo_home', { p_org: organizzazioneId })
+  const riepilogo = (data ?? {}) as unknown as GrezzoRiepilogo
 
   const daFare: VoceDaFare[] = []
 
-  for (const richiesta of ultimeRichieste.data ?? []) {
-    const contenuto = (richiesta.raw ?? {}) as { oggetto?: string; testo?: string }
+  for (const richiesta of riepilogo.ultimeRichieste ?? []) {
     daFare.push({
       id: richiesta.id,
       tipo: 'richiesta',
-      titolo: contenuto.oggetto?.slice(0, 90) || 'Nuova richiesta',
+      titolo: richiesta.raw?.oggetto?.slice(0, 90) || 'Nuova richiesta',
       dettaglio: 'Da leggere e trasformare in preventivo',
       valoreCents: 0,
       href: '/requests',
@@ -87,7 +55,7 @@ export async function riepilogoHome(organizzazioneId: string): Promise<Riepilogo
     })
   }
 
-  for (const preventivo of ultimiPreventivi.data ?? []) {
+  for (const preventivo of riepilogo.ultimiPreventivi ?? []) {
     daFare.push({
       id: preventivo.id,
       tipo: 'preventivo',
@@ -99,7 +67,7 @@ export async function riepilogoHome(organizzazioneId: string): Promise<Riepilogo
     })
   }
 
-  for (const item of prossimiFollowup.data ?? []) {
+  for (const item of riepilogo.prossimiFollowup ?? []) {
     daFare.push({
       id: item.id,
       tipo: 'followup',
@@ -117,10 +85,10 @@ export async function riepilogoHome(organizzazioneId: string): Promise<Riepilogo
   })
 
   return {
-    nuoveRichieste: richieste.count ?? 0,
-    preventiviDaApprovare: preventivi.count ?? 0,
-    followupDaInviare: followup.count ?? 0,
-    offerteAperteCents,
+    nuoveRichieste: riepilogo.nuoveRichieste ?? 0,
+    preventiviDaApprovare: riepilogo.preventiviDaApprovare ?? 0,
+    followupDaInviare: riepilogo.followupDaInviare ?? 0,
+    offerteAperteCents: riepilogo.offerteAperteCents ?? 0,
     daFare: daFare.slice(0, 6),
   }
 }

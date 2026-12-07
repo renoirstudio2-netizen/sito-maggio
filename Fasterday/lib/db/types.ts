@@ -840,9 +840,11 @@ export type Database = {
     }
     Views: Record<string, never>
     Functions: {
+      set_updated_at: { Args: {  }; Returns: null }
       is_org_member: { Args: { org: string }; Returns: boolean }
       is_org_owner: { Args: { org: string }; Returns: boolean }
       org_ha_membri: { Args: { org: string }; Returns: boolean }
+      riepilogo_home: { Args: { p_org: string }; Returns: Json }
     }
     Enums: {
       membership_role: 'owner' | 'member'

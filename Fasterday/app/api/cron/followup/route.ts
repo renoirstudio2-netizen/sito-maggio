@@ -129,6 +129,7 @@ async function esegui(richiesta: NextRequest) {
         `Preventivo numero: ${preventivo?.version ?? 1}`,
         `Inviato da ${giorniPassati} giorni, ancora senza risposta.`,
       ].join('\n'),
+      compito: 'write',
       maxTokens: 2000,
     })
 

@@ -66,6 +66,7 @@ export async function POST(richiesta: NextRequest) {
       STRUMENTI.join(', ') +
       '. Rispondi SOLO con JSON: {"strumento": string, "argomenti": {"testo"?: string, "cliente"?: string, "id"?: string}}.',
     utente: [contesto, `Domanda: ${domanda}`].filter(Boolean).join('\n'),
+    compito: 'classify',
     maxTokens: 400,
   })
 
@@ -94,6 +95,7 @@ export async function POST(richiesta: NextRequest) {
       'con tono diretto e concreto. Usa SOLO i dati forniti: se un dato manca dillo, non inventarlo. ' +
       'Cita gli importi in euro. Rispondi SOLO con JSON: {"risposta": string}.',
     utente: `Domanda: ${domanda}\nDati: ${JSON.stringify(esito.dati)}`,
+    compito: 'agent',
     maxTokens: 1500,
   })
 

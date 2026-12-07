@@ -47,7 +47,8 @@ export async function classificaMessaggio(
       'di prodotti o lavori. NON lo è: newsletter, notifiche automatiche, messaggi interni, ' +
       'fornitori che inviano listini, spam commerciale. Nel dubbio, richiesta=false e confidenza bassa.',
     utente: `Da: ${messaggio.from.name ?? ''} <${mittente}>\nOggetto: ${oggetto}\n\n${messaggio.bodyText.slice(0, 3000)}`,
-    maxTokens: 1500,
+    compito: 'classify',
+      maxTokens: 1500,
   })
 
   if (!risposta.ok) {

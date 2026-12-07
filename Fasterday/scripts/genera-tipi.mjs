@@ -133,6 +133,40 @@ for (const trovato of sql.matchAll(/alter table (\w+)\s+add column (?:if not exi
   })
 }
 
+/* Funzioni SQL chiamabili dal client (RPC): argomenti e tipo di ritorno. */
+const funzioni = []
+for (const trovato of sql.matchAll(
+  /create or replace function public\.(\w+)\(([^)]*)\)\s*returns (\w+)/g,
+)) {
+  const [, nome, argomenti, ritorno] = trovato
+  const args = argomenti
+    .split(',')
+    .map((voce) => voce.trim())
+    .filter(Boolean)
+    .map((voce) => {
+      const [nomeArg, tipoArg] = voce.split(/\s+/)
+      return `${nomeArg}: ${tipoTs(tipoArg, `${nome}.${nomeArg}`)}`
+    })
+
+  funzioni.push({
+    nome,
+    args,
+    ritorno:
+      ritorno === 'jsonb' || ritorno === 'json'
+        ? 'Json'
+        : ritorno === 'trigger' || ritorno === 'void'
+          ? 'null'
+          : tipoTs(ritorno, `${nome} (ritorno)`),
+  })
+}
+
+const bloccoFunzioni = funzioni
+  .map(
+    (f) =>
+      `      ${f.nome}: { Args: { ${f.args.join('; ')} }; Returns: ${f.ritorno} }`,
+  )
+  .join('\n')
+
 function bloccoRiga(colonne, modo) {
   const righe = colonne.map((colonna) => {
     const chiave = `${colonna.nome}`
@@ -177,9 +211,7 @@ ${blocchiTabelle}
     }
     Views: Record<string, never>
     Functions: {
-      is_org_member: { Args: { org: string }; Returns: boolean }
-      is_org_owner: { Args: { org: string }; Returns: boolean }
-      org_ha_membri: { Args: { org: string }; Returns: boolean }
+${bloccoFunzioni}
     }
     Enums: {
 ${blocchiEnum}

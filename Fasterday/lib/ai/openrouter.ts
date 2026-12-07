@@ -13,12 +13,42 @@
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 
+/**
+ * Un modello per compito (P16).
+ *
+ * Il modello piccolo e gratuito va bene per dire «è una richiesta di preventivo
+ * o una newsletter?», dove basta un sì/no. Per scrivere testi e per l'agente
+ * serve un modello forte: lì la differenza si sente tutta.
+ */
+export type Compito = 'agent' | 'extract' | 'classify' | 'write'
+
+const PREDEFINITI: Record<Compito, string> = {
+  agent: 'anthropic/claude-sonnet-4.5',
+  extract: 'anthropic/claude-sonnet-4.5',
+  classify: 'nvidia/nemotron-3.5-lightning:free',
+  write: 'anthropic/claude-sonnet-4.5',
+}
+
+export function modelloPer(compito: Compito): string {
+  const daEnv = {
+    agent: process.env.MODEL_AGENT,
+    extract: process.env.MODEL_EXTRACT,
+    classify: process.env.MODEL_CLASSIFY,
+    write: process.env.MODEL_WRITE,
+  }[compito]
+
+  if (daEnv) return daEnv
+  // Retrocompatibilità: se c'è solo OPENROUTER_MODEL, vale per il compito base.
+  if (process.env.OPENROUTER_MODEL && compito !== 'classify') return process.env.OPENROUTER_MODEL
+  return PREDEFINITI[compito]
+}
+
 export type EsitoLlm<T> =
   | { ok: true; dati: T; modello: string }
   | { ok: false; errore: string; codice?: number }
 
 export function modelloInUso(): string {
-  return process.env.OPENROUTER_MODEL ?? 'nvidia/nemotron-3.5-lightning:free'
+  return modelloPer('extract')
 }
 
 export function messaggioErrore(codice: number): string {
@@ -34,9 +64,15 @@ export async function chiediJson(grezzo: {
   sistema: string
   utente: string
   maxTokens?: number
+  compito?: Compito
 }): Promise<{ ok: true; testo: string } | { ok: false; errore: string; codice?: number }> {
   const chiave = process.env.OPENROUTER_API_KEY
   if (!chiave) return { ok: false, errore: 'OPENROUTER_API_KEY non configurata.' }
+
+  const compito = grezzo.compito ?? 'extract'
+  const modello = modelloPer(compito)
+  // I modelli di ragionamento consumano token anche per pensare.
+  const tetto = grezzo.maxTokens ?? (compito === 'classify' ? 1200 : 4000)
 
   try {
     const risposta = await fetch(ENDPOINT, {
@@ -48,15 +84,16 @@ export async function chiediJson(grezzo: {
         'X-Title': 'Fasterday',
       },
       body: JSON.stringify({
-        model: modelloInUso(),
+        model: modello,
         temperature: 0,
-        max_tokens: grezzo.maxTokens ?? 4000,
+        max_tokens: tetto,
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: grezzo.sistema },
           { role: 'user', content: grezzo.utente },
         ],
       }),
+      signal: AbortSignal.timeout(compito === 'classify' ? 20_000 : 45_000),
     })
 
     if (!risposta.ok) {

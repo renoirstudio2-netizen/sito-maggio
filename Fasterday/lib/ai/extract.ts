@@ -37,6 +37,7 @@ export async function estraiRichiesta(dati: {
     const risposta = await chiediJson({
       sistema: SISTEMA_ESTRAZIONE,
       utente: promptUtente(testo, errorePrecedente),
+      compito: 'extract',
     })
 
     if (!risposta.ok) return { ok: false, errore: risposta.errore }

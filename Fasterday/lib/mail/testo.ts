@@ -49,6 +49,7 @@ export async function testoPreventivo(
   const risposta = await chiediJson({
     sistema: SISTEMA,
     utente: `Scrivi l'email che accompagna questo preventivo. Il PDF è allegato.\n\n${scheda(dati)}`,
+    compito: 'write',
   })
 
   if (!risposta.ok) return { ok: false, errore: risposta.errore }
