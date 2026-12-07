@@ -38,6 +38,7 @@ export default async function PaginaOnboarding() {
   if (sessione.stato === 'senza_organizzazione') {
     const iniziale: DatiIniziali = {
       passo: 1,
+      nomeUtente: sessione.utente.nome ?? '',
       azienda: {
         ragioneSociale: '',
         emailRisposta: sessione.utente.email ?? '',
@@ -90,6 +91,7 @@ export default async function PaginaOnboarding() {
 
   const iniziale: DatiIniziali = {
     passo,
+    nomeUtente: sessione.utente.nome ?? '',
     azienda: {
       ragioneSociale: organizzazione.name,
       emailRisposta: organizzazione.reply_email ?? '',

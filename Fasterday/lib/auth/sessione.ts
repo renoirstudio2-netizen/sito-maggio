@@ -3,7 +3,7 @@ import { cache } from 'react'
 import { clientServer } from '@/lib/db/server'
 import type { Riga } from '@/lib/db/types'
 
-export type Utente = { id: string; email: string | null }
+export type Utente = { id: string; email: string | null; nome: string | null }
 
 export type Sessione =
   | { stato: 'anonimo' }
@@ -28,7 +28,9 @@ export const sessioneCorrente = cache(async (): Promise<Sessione> => {
 
   if (!user) return { stato: 'anonimo' }
 
-  const utente: Utente = { id: user.id, email: user.email ?? null }
+  const metadati = (user.user_metadata ?? {}) as { nome?: string; full_name?: string }
+  const nome = (metadati.nome ?? metadati.full_name ?? '').trim() || null
+  const utente: Utente = { id: user.id, email: user.email ?? null, nome }
 
   const { data: appartenenza } = await supabase
     .from('memberships')

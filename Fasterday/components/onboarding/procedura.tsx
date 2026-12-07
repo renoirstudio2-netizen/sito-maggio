@@ -17,11 +17,13 @@ import {
   confermaListino,
   creaAzienda,
   creaRichiestaProva,
+  salvaNome,
   salvaRegole,
 } from '@/app/onboarding/actions'
 
 export type DatiIniziali = {
   passo: number
+  nomeUtente: string
   azienda: { ragioneSociale: string; emailRisposta: string; colorePreventivi: string; logoUrl: string | null }
   regole: {
     margineMinimo: string
@@ -56,6 +58,7 @@ export function Procedura({ iniziale }: { iniziale: DatiIniziali }) {
   const [attesa, avvia] = React.useTransition()
 
   const [azienda, setAzienda] = React.useState(iniziale.azienda)
+  const [nomeUtente, setNomeUtente] = React.useState(iniziale.nomeUtente)
   const [regole, setRegole] = React.useState(iniziale.regole)
 
   const [analisi, setAnalisi] = React.useState<AnalisiListino | null>(null)
@@ -140,6 +143,16 @@ export function Procedura({ iniziale }: { iniziale: DatiIniziali }) {
               <p className="text-meta text-ink-2">Come comparirai nei preventivi.</p>
             </div>
 
+            <Campo etichetta="Il tuo nome" htmlFor="nome-utente" suggerimento="Come ti chiamiamo in home">
+              <Input
+                id="nome-utente"
+                value={nomeUtente}
+                onChange={(evento) => setNomeUtente(evento.target.value)}
+                placeholder="Amine"
+                autoComplete="given-name"
+              />
+            </Campo>
+
             <Campo etichetta="Ragione sociale" htmlFor="ragione">
               <Input
                 id="ragione"
@@ -216,12 +229,15 @@ export function Procedura({ iniziale }: { iniziale: DatiIniziali }) {
                 caricamento={attesa}
                 onClick={() =>
                   esegui(
-                    () =>
-                      creaAzienda({
+                    async () => {
+                      const nome = await salvaNome(nomeUtente)
+                      if (!nome.ok) return nome
+                      return creaAzienda({
                         ragioneSociale: azienda.ragioneSociale,
                         emailRisposta: azienda.emailRisposta,
                         colorePreventivi: azienda.colorePreventivi,
-                      }),
+                      })
+                    },
                     () => setPasso(2),
                   )
                 }

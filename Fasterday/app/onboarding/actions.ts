@@ -38,6 +38,19 @@ function slugDa(nome: string) {
   return base || 'azienda'
 }
 
+/** Nome della persona: serve al saluto in home. Sta nei metadati dell'utente. */
+export async function salvaNome(nome: string): Promise<Risultato> {
+  const pulito = nome.trim().replace(/\s+/g, ' ').slice(0, 80)
+  if (pulito.length < 2) return { ok: false, errore: 'Scrivi come ti chiami.' }
+
+  const supabase = await clientServer()
+  const { error } = await supabase.auth.updateUser({ data: { nome: pulito } })
+  if (error) return { ok: false, errore: error.message }
+
+  revalidatePath('/onboarding')
+  return { ok: true }
+}
+
 /** Passo 1: crea l'organizzazione, l'appartenenza owner e le impostazioni. */
 export async function creaAzienda(dati: {
   ragioneSociale: string

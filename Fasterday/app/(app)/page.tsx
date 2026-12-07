@@ -25,7 +25,8 @@ export default async function Home() {
   if (sessione.stato !== 'ok') return null
 
   const riepilogo = await riepilogoHome(sessione.organizzazione.id)
-  const nome = (sessione.utente.email ?? '').split('@')[0]
+  // Il saluto usa il nome dato in onboarding; se manca, la parte prima della chiocciola.
+  const nome = sessione.utente.nome ?? (sessione.utente.email ?? '').split('@')[0]
 
   const schede = [
     {
