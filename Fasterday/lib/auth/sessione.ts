@@ -1,5 +1,7 @@
 import { cache } from 'react'
+import { unstable_cache } from 'next/cache'
 
+import { clientAdmin } from '@/lib/db/admin'
 import { clientServer } from '@/lib/db/server'
 import type { Riga } from '@/lib/db/types'
 
@@ -40,22 +42,48 @@ export const sessioneCorrente = cache(async (): Promise<Sessione> => {
     nome,
   }
 
-  const { data: appartenenza } = await supabase
-    .from('memberships')
-    .select('role, organization:organizations(*)')
-    .eq('user_id', utente.id)
-    .order('created_at', { ascending: true })
-    .limit(1)
-    .maybeSingle()
+  const membro = await caricaMembro(utente.id)
 
-  if (!appartenenza || !appartenenza.organization) {
+  if (!membro?.organizzazione) {
     return { stato: 'senza_organizzazione', utente }
   }
 
   return {
     stato: 'ok',
     utente,
-    organizzazione: appartenenza.organization as unknown as Riga<'organizations'>,
-    ruolo: appartenenza.role as 'owner' | 'member',
+    organizzazione: membro.organizzazione,
+    ruolo: membro.ruolo,
   }
 })
+
+/**
+ * Appartenenza e azienda, in cache per un minuto.
+ *
+ * Era la query più cara della navigazione: una chiamata a Supabase a ogni clic,
+ * solo per sapere nome azienda e ruolo. Qui gira con la chiave di servizio
+ * perché fuori dal contesto della richiesta i cookie non esistono — il filtro
+ * resta sull'utente, quindi nessun dato di altri esce.
+ */
+const caricaMembro = unstable_cache(
+  async (
+    utenteId: string,
+  ): Promise<{ ruolo: 'owner' | 'member'; organizzazione: Riga<'organizations'> } | null> => {
+    const admin = clientAdmin()
+    const { data } = await admin
+      .from('memberships')
+      .select('role, organization:organizations(*)')
+      .eq('user_id', utenteId)
+      .order('created_at', { ascending: true })
+      .limit(1)
+      .maybeSingle()
+
+    if (!data?.organization) return null
+
+    return {
+      ruolo: data.role as 'owner' | 'member',
+      organizzazione: data.organization as unknown as Riga<'organizations'>,
+    }
+  },
+  ['sessione-membro-v1'],
+  { revalidate: 60, tags: ['sessione-membro'] },
+)

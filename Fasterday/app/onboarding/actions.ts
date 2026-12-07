@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 import { sessioneCorrente } from '@/lib/auth/sessione'
 import { clientServer } from '@/lib/db/server'
@@ -47,6 +47,7 @@ export async function salvaNome(nome: string): Promise<Risultato> {
   const { error } = await supabase.auth.updateUser({ data: { nome: pulito } })
   if (error) return { ok: false, errore: error.message }
 
+  revalidateTag('sessione-membro', 'max')
   revalidatePath('/onboarding')
   return { ok: true }
 }
