@@ -25,6 +25,10 @@ export async function middleware(richiesta: NextRequest) {
   // Senza cookie di sessione non si chiama Supabase: si reindirizza subito.
   if (!haSessione) {
     if (pubblica) return risposta
+    // Le API rispondono 401, non una pagina di login: chi chiama si aspetta JSON.
+    if (percorso.startsWith('/api/')) {
+      return NextResponse.json({ errore: 'non autorizzato' }, { status: 401 })
+    }
     const destinazione = richiesta.nextUrl.clone()
     destinazione.pathname = '/login'
     destinazione.searchParams.set('da', percorso)

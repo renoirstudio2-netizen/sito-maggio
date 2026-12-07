@@ -99,12 +99,12 @@ export default async function PaginaTrattative() {
 
       <div className="mt-6">
         {schede.length === 0 ? (
-          <p className="rounded-card border border-line bg-surface p-6 text-base text-ink-2">
-            Nessuna trattativa. Appena arriva una richiesta e prepari un preventivo, la trovi qui.
+          <p className="mb-3 rounded-card border border-line bg-surface p-4 text-base text-ink-2">
+            Nessuna trattativa per ora. Appena arriva una richiesta e prepari un preventivo, la trovi
+            qui.
           </p>
-        ) : (
-          <Kanban trattative={schede} />
-        )}
+        ) : null}
+        <Kanban trattative={schede} />
       </div>
     </main>
   )
