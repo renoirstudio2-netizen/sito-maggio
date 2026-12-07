@@ -82,7 +82,7 @@ function tipoTs(tipoBase, nomeColonna) {
     return 'number'
   }
   if (tipo === 'jsonb' || tipo === 'json') return 'Json'
-  if (tipo.endsWith('[]')) return 'number[]'
+  if (tipo.endsWith('[]')) return `${tipoTs(tipo.slice(0, -2), nomeColonna)}[]`
   if (tipo.startsWith('int4range')) return 'string'
   throw new Error(`Tipo non mappato: ${tipoBase} (colonna ${nomeColonna})`)
 }

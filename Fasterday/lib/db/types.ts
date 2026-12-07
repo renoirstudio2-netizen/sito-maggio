@@ -617,7 +617,7 @@ export type Database = {
         provider: 'gmail' | 'graph' | 'imap'
         email: string
         tokens_encrypted: string
-        scopes: number[]
+        scopes: string[]
         status: string
         sync_cursor: string | null
         last_sync_at: string | null
@@ -631,7 +631,7 @@ export type Database = {
         provider: 'gmail' | 'graph' | 'imap'
         email: string
         tokens_encrypted: string
-        scopes?: number[]
+        scopes?: string[]
         status?: string
         sync_cursor?: string | null
         last_sync_at?: string | null
@@ -645,7 +645,7 @@ export type Database = {
         provider?: 'gmail' | 'graph' | 'imap' | null
         email?: string | null
         tokens_encrypted?: string | null
-        scopes?: number[] | null
+        scopes?: string[] | null
         status?: string | null
         sync_cursor?: string | null
         last_sync_at?: string | null
@@ -664,7 +664,7 @@ export type Database = {
         direction: 'inbound' | 'outbound'
         from_email: string | null
         from_name: string | null
-        to_emails: number[]
+        to_emails: string[]
         subject: string | null
         body_text: string | null
         attachments: Json
@@ -683,7 +683,7 @@ export type Database = {
         direction: 'inbound' | 'outbound'
         from_email?: string | null
         from_name?: string | null
-        to_emails?: number[]
+        to_emails?: string[]
         subject?: string | null
         body_text?: string | null
         attachments?: Json
@@ -702,7 +702,7 @@ export type Database = {
         direction?: 'inbound' | 'outbound' | null
         from_email?: string | null
         from_name?: string | null
-        to_emails?: number[] | null
+        to_emails?: string[] | null
         subject?: string | null
         body_text?: string | null
         attachments?: Json | null
@@ -720,9 +720,9 @@ export type Database = {
         organization_id: string
         quote_id: string
         mail_account_id: string | null
-        to_emails: number[]
-        cc_emails: number[]
-        bcc_emails: number[]
+        to_emails: string[]
+        cc_emails: string[]
+        bcc_emails: string[]
         subject: string | null
         body: string | null
         attachments: Json
@@ -737,9 +737,9 @@ export type Database = {
         organization_id: string
         quote_id: string
         mail_account_id?: string | null
-        to_emails?: number[]
-        cc_emails?: number[]
-        bcc_emails?: number[]
+        to_emails?: string[]
+        cc_emails?: string[]
+        bcc_emails?: string[]
         subject?: string | null
         body?: string | null
         attachments?: Json
@@ -754,9 +754,9 @@ export type Database = {
         organization_id?: string | null
         quote_id?: string | null
         mail_account_id?: string | null
-        to_emails?: number[] | null
-        cc_emails?: number[] | null
-        bcc_emails?: number[] | null
+        to_emails?: string[] | null
+        cc_emails?: string[] | null
+        bcc_emails?: string[] | null
         subject?: string | null
         body?: string | null
         attachments?: Json | null
