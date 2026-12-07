@@ -11,19 +11,57 @@ import { ImapSmtpConnector } from '@/lib/mail/imap'
 
 export type Risultato = { ok: boolean; errore?: string }
 
+/**
+ * La gente scrive «https://gmail.com» dove serve «imap.gmail.com».
+ * Qui si tolgono schema e percorso e si tiene solo il nome del server.
+ */
+function ripulisciHost(valore: string): string {
+  return valore
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z]+:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/\/.*$/, '')
+    .replace(/\s+/g, '')
+}
+
+/** Traduce gli errori di rete in qualcosa che si capisce. */
+function spiegaErrore(errore: unknown): string {
+  const testo = errore instanceof Error ? errore.message : String(errore)
+
+  if (testo.includes('ENOTFOUND')) {
+    return 'Server non trovato. Scrivi solo il nome del server, senza https:// — per Gmail è imap.gmail.com.'
+  }
+  if (testo.includes('EAUTH') || /authentication|credentials|login/i.test(testo)) {
+    return 'Utente o password rifiutati. Con Gmail e Outlook serve una «password per le app», non quella normale dell’account.'
+  }
+  if (testo.includes('ETIMEDOUT') || testo.includes('ECONNREFUSED')) {
+    return 'Il server non risponde su quella porta. Prova la 993 per IMAP e la 465 per SMTP (oppure 587 con STARTTLS).'
+  }
+  if (testo.includes('certificate') || testo.includes('self signed')) {
+    return 'Il certificato del server non è valido: togli la spunta «connessione cifrata» solo se il tuo provider lo richiede.'
+  }
+  return testo
+}
+
 /** Collega una casella IMAP/SMTP: si verifica subito, poi si salvano i dati cifrati. */
 export async function collegaImap(formData: FormData): Promise<void> {
   const sessione = await sessioneCorrente()
   if (sessione.stato !== 'ok') redirect('/login?da=%2Fsettings%2Fmail')
 
-  const host = String(formData.get('host') ?? '').trim()
+  const host = ripulisciHost(String(formData.get('host') ?? ''))
   const username = String(formData.get('username') ?? '').trim()
   const password = String(formData.get('password') ?? '')
   const email = String(formData.get('email') ?? '').trim() || username
   const secure = String(formData.get('secure') ?? 'on') === 'on'
 
+  const smtpHostDichiarato = ripulisciHost(String(formData.get('smtpHost') ?? ''))
+  const smtpHost =
+    smtpHostDichiarato || host.replace(/^imaps?\./, (prefisso) => prefisso.replace('imap', 'smtp'))
+
   const token: TokenMail = {
     host,
+    smtpHost,
     port: Number(formData.get('port') ?? 993) || 993,
     smtpPort: Number(formData.get('smtpPort') ?? 465) || 465,
     secure,
@@ -34,8 +72,8 @@ export async function collegaImap(formData: FormData): Promise<void> {
   const torna = (messaggio: string) =>
     redirect(`/settings/mail?errore=${encodeURIComponent(messaggio)}`)
 
-  if (!host || !username || password.length < 4) {
-    torna('Servono server, utente e una password valida.')
+  if (!host || !host.includes('.') || !username || password.length < 4) {
+    torna('Il server va scritto come nome, per esempio imap.gmail.com (senza https://).')
     return
   }
 
@@ -44,8 +82,7 @@ export async function collegaImap(formData: FormData): Promise<void> {
     const esito = await new ImapSmtpConnector(token, email).connect()
     indirizzo = esito.email || email
   } catch (errore) {
-    const messaggio = errore instanceof Error ? errore.message : 'connessione non riuscita'
-    torna(`Non riesco a collegarmi: ${messaggio}`)
+    torna(spiegaErrore(errore))
     return
   }
 

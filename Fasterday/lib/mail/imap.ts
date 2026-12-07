@@ -139,7 +139,7 @@ export class ImapSmtpConnector implements MailConnector {
     }
 
     const trasporto = nodemailer.createTransport({
-      host: this.token.host,
+      host: this.token.smtpHost ?? this.token.host,
       port: this.token.smtpPort ?? (this.token.port === 993 ? 465 : this.token.port ?? 465),
       secure: this.token.secure !== false,
       auth: { user: this.token.username, pass: this.token.password },

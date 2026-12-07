@@ -50,6 +50,7 @@ export type TokenMail = {
   host?: string
   port?: number
   smtpPort?: number
+  smtpHost?: string
   secure?: boolean
 }
 

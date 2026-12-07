@@ -143,8 +143,24 @@ export default async function PaginaCaselle({
                   <input
                     name="host"
                     required
-                    placeholder="imaps.aruba.it"
+                    list="server-imap"
+                    placeholder="imap.gmail.com"
                     aria-label="Server IMAP"
+                    className="h-10 rounded-input bg-ink/[0.04] px-3 text-base text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  />
+                  <datalist id="server-imap">
+                    <option value="imap.gmail.com">Gmail</option>
+                    <option value="outlook.office365.com">Outlook / Microsoft 365</option>
+                    <option value="imaps.aruba.it">Aruba</option>
+                    <option value="imap.1and1.it">IONOS / 1&amp;1</option>
+                    <option value="imaps.register.it">Register.it</option>
+                    <option value="imap.libero.it">Libero</option>
+                    <option value="imap.virgilio.it">Virgilio</option>
+                  </datalist>
+                  <input
+                    name="smtpHost"
+                    placeholder="smtp.gmail.com (se diverso)"
+                    aria-label="Server SMTP"
                     className="h-10 rounded-input bg-ink/[0.04] px-3 text-base text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                   />
                   <div className="flex gap-2">
@@ -191,6 +207,11 @@ export default async function PaginaCaselle({
                   <p className="text-meta text-ink-3">
                     Per Gmail e Outlook serve una «password per le app»: si crea nelle impostazioni
                     di sicurezza dell&apos;account.
+                  </p>
+                  <p className="text-meta text-ink-3">
+                    Valori tipici — Gmail: imap.gmail.com 993 / smtp.gmail.com 465 · Outlook:
+                    outlook.office365.com 993 / smtp.office365.com 587 · Aruba: imaps.aruba.it 993 /
+                    smtps.aruba.it 465.
                   </p>
                 </form>
               </details>
