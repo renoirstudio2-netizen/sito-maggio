@@ -14,7 +14,9 @@ export type Allegato = {
   mimeType: string
   size: number
   /** Identificativo presso il provider, per scaricarlo quando serve. */
-  providerId: string
+  providerId?: string
+  /** Contenuto pronto (es. PDF appena generato): se c'è, si allega davvero. */
+  contenuto?: Buffer
 }
 
 export type MessaggioEmail = {

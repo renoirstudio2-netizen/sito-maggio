@@ -179,16 +179,47 @@ export class GmailConnector implements MailConnector {
   }
 
   private grezzo(bozza: BozzaEmail): string {
-    const righe = [
+    const intestazioni = [
       `To: ${bozza.to.join(', ')}`,
       bozza.cc?.length ? `Cc: ${bozza.cc.join(', ')}` : '',
       bozza.bcc?.length ? `Bcc: ${bozza.bcc.join(', ')}` : '',
       `Subject: ${bozza.subject}`,
       'MIME-Version: 1.0',
+    ].filter(Boolean)
+
+    const allegati = bozza.attachments.filter((allegato) => allegato.contenuto)
+
+    if (allegati.length === 0) {
+      const righe = [...intestazioni, 'Content-Type: text/plain; charset="UTF-8"', '', bozza.body]
+      return Buffer.from(righe.join('\r\n')).toString('base64url')
+    }
+
+    const confine = `fasterday-${Date.now()}`
+    const righe: string[] = [
+      ...intestazioni,
+      `Content-Type: multipart/mixed; boundary="${confine}"`,
+      '',
+      `--${confine}`,
       'Content-Type: text/plain; charset="UTF-8"',
       '',
       bozza.body,
-    ].filter(Boolean)
+      '',
+    ]
+
+    for (const allegato of allegati) {
+      const base64 = (allegato.contenuto as Buffer).toString('base64').replace(/(.{76})/g, '$1\r\n')
+      righe.push(
+        `--${confine}`,
+        `Content-Type: ${allegato.mimeType}; name="${allegato.filename}"`,
+        'Content-Transfer-Encoding: base64',
+        `Content-Disposition: attachment; filename="${allegato.filename}"`,
+        '',
+        base64,
+        '',
+      )
+    }
+
+    righe.push(`--${confine}--`)
     return Buffer.from(righe.join('\r\n')).toString('base64url')
   }
 

@@ -44,7 +44,7 @@ export function portaSupabase(
           to_emails: messaggio.to,
           subject: messaggio.subject,
           body_text: messaggio.bodyText,
-          attachments: messaggio.attachments,
+          attachments: messaggio.attachments.map(({ contenuto, ...resto }) => resto),
           received_at: messaggio.receivedAt.toISOString(),
           is_request: dati.richiesta,
           linked_request_id: dati.requestId,

@@ -99,6 +99,12 @@ export default async function PaginaPreventivo({ params }: { params: Promise<{ i
         </h1>
         <Badge semaforo={semaforo} />
         <Chip tono="neutro">{preventivo.status}</Chip>
+        <Link
+          href={'/quotes/' + preventivo.id + '/compose'}
+          className="inline-flex h-9 items-center rounded-pill bg-ink px-4 text-meta font-medium text-surface"
+        >
+          Componi email
+        </Link>
         {preventivo.valid_until ? (
           <span className="text-meta text-ink-3">valido fino al {formattaData(preventivo.valid_until)}</span>
         ) : null}
