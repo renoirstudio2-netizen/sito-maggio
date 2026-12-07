@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Sparkle } from 'lucide-react'
 
 import { LoginForm } from '@/components/auth/login-form'
+import { PRIVACY_URL, SUPPORTO_URL } from '@/lib/link-esterni'
 
 export const metadata: Metadata = { title: 'Accedi · Fasterday' }
 
@@ -20,15 +21,27 @@ export default function PaginaLogin() {
 
             <p className="mt-6 text-center text-meta leading-relaxed text-ink-2">
               Proseguendo accetti la nostra{' '}
-              <a href="/privacy" className="underline decoration-ink-3 underline-offset-2">
+              <a
+                href={PRIVACY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-ink-3 underline-offset-2 hover:text-ink"
+              >
                 Privacy Policy
               </a>
               , che regola l&apos;uso del servizio
             </p>
 
-            <div className="mt-auto flex items-center gap-1.5 pt-8 text-meta text-ink-3">
-              <Sparkle size={14} strokeWidth={1.5} aria-hidden />
-              <span>Serve aiuto per accedere?</span>
+            <div className="mt-auto pt-8">
+              <a
+                href={SUPPORTO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-meta text-ink-3 transition hover:text-ink"
+              >
+                <Sparkle size={14} strokeWidth={1.5} aria-hidden />
+                Serve aiuto per accedere?
+              </a>
             </div>
           </div>
         </section>
