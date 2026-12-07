@@ -6,17 +6,32 @@ import { PRIVACY_URL, SUPPORTO_URL } from '@/lib/link-esterni'
 
 export const metadata: Metadata = { title: 'Accedi · Fasterday' }
 
-export default function PaginaLogin() {
+export default async function PaginaLogin({
+  searchParams,
+}: {
+  searchParams: Promise<{ da?: string }>
+}) {
+  const { da } = await searchParams
+  // Dopo l'accesso si torna dove si voleva andare, ma solo su percorsi interni.
+  const destinazione = da && da.startsWith('/') && !da.startsWith('//') ? da : '/'
+
   return (
     <main className="h-dvh w-full overflow-hidden bg-beige p-3">
-      <div className="grid h-full min-h-0 grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        {/* Pannello sinistro: wordmark, email, codice */}
-        <section className="flex h-full min-h-0 items-center justify-center overflow-hidden rounded-card bg-surface px-6 py-8">
-          <div className="flex max-h-full w-full max-w-[360px] flex-col items-center overflow-y-auto py-1">
-            <p className="text-hero font-medium uppercase tracking-[0.14em]">Fasterday</p>
+      <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 lg:grid-cols-2">
+        {/* Pannello sinistro: logo, email, password */}
+        <section className="flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-card bg-surface px-5 py-8 sm:px-6">
+          <div className="flex max-h-full w-full min-w-0 max-w-[360px] flex-col items-center overflow-y-auto overflow-x-hidden py-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="Fasterday"
+              width={209}
+              height={36}
+              className="h-9 w-auto max-w-full object-contain"
+            />
 
-            <div className="mt-9 w-full">
-              <LoginForm />
+            <div className="mt-8 w-full min-w-0">
+              <LoginForm destinazione={destinazione} />
             </div>
 
             <p className="mt-6 text-center text-meta leading-relaxed text-ink-2">

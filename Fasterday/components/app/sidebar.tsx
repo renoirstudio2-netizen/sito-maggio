@@ -46,12 +46,16 @@ export function Sidebar({
       )}
     >
       <div className="flex items-center gap-2 px-4 py-4">
-        {organizzazione.logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={organizzazione.logoUrl} alt={organizzazione.nome} className="h-6 w-auto" />
-        ) : (
-          <span className="text-card font-medium tracking-[0.06em]">FD</span>
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={organizzazione.logoUrl ?? '/logo.png'}
+          alt={organizzazione.nome}
+          className={
+            aperta
+              ? 'h-5 w-auto max-w-[128px] shrink-0 object-contain object-left'
+              : 'h-6 w-6 shrink-0 object-cover object-left'
+          }
+        />
         {aperta ? (
           <span className="truncate text-base text-ink-2">{organizzazione.nome}</span>
         ) : null}
