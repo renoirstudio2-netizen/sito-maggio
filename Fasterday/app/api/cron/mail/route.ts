@@ -15,6 +15,18 @@ import { sincronizza } from '@/lib/mail/sincronizza'
  * se la variabile esiste. Senza secret (in locale) accetta solo da localhost.
  */
 export async function GET(richiesta: NextRequest) {
+  return esegui(richiesta)
+}
+
+/**
+ * pg_net (Supabase) chiama in POST: stessa logica, così il cron ogni 2 minuti
+ * non prende 405.
+ */
+export async function POST(richiesta: NextRequest) {
+  return esegui(richiesta)
+}
+
+async function esegui(richiesta: NextRequest) {
   const segreto = process.env.CRON_SECRET
   const autorizzazione = richiesta.headers.get('authorization')
 
