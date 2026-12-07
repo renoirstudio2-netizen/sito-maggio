@@ -78,17 +78,18 @@ function tipoTs(tipoBase, nomeColonna) {
   if (tipo === 'uuid' || tipo === 'text') return 'string'
   if (tipo === 'timestamptz' || tipo === 'date' || tipo === 'time') return 'string'
   if (tipo === 'boolean') return 'boolean'
+  // Gli array si riconoscono prima dei tipi base: `integer[]` deve dare number[].
+  if (tipo.endsWith('[]')) return `${tipoTs(tipo.slice(0, -2), nomeColonna)}[]`
   if (tipo.startsWith('numeric') || tipo.startsWith('integer') || tipo.startsWith('bigint')) {
     return 'number'
   }
   if (tipo === 'jsonb' || tipo === 'json') return 'Json'
-  if (tipo.endsWith('[]')) return `${tipoTs(tipo.slice(0, -2), nomeColonna)}[]`
   if (tipo.startsWith('int4range')) return 'string'
   throw new Error(`Tipo non mappato: ${tipoBase} (colonna ${nomeColonna})`)
 }
 
 const tabelle = []
-for (const trovato of sql.matchAll(/create table (\w+) \(\n([\s\S]*?)\n\);/g)) {
+for (const trovato of sql.matchAll(/create table (?:if not exists )?(\w+) \(\n([\s\S]*?)\n\);/g)) {
   const nome = trovato[1]
   const colonne = []
 
@@ -112,6 +113,24 @@ for (const trovato of sql.matchAll(/create table (\w+) \(\n([\s\S]*?)\n\);/g)) {
   }
 
   tabelle.push({ nome, colonne })
+}
+
+/* Colonne aggiunte con alter table nelle migrazioni successive. */
+for (const trovato of sql.matchAll(/alter table (\w+)\s+add column (?:if not exists )?(\w+) ([^;]+);/g)) {
+  const [, nomeTabella, nomeColonna, resto] = trovato
+  const tabella = tabelle.find((voce) => voce.nome === nomeTabella)
+  if (!tabella) continue
+  if (tabella.colonne.some((colonna) => colonna.nome === nomeColonna)) continue
+
+  const tipoGrezzo = resto.trim().match(/^(\w+(?:\([\d,\s]+\))?(?:\[\])?)/)[1]
+  const nonNullo = /not null/i.test(resto)
+
+  tabella.colonne.push({
+    nome: nomeColonna,
+    tipo: tipoTs(tipoGrezzo, `${nomeTabella}.${nomeColonna}`),
+    obbligatoria: nonNullo && !/default /i.test(resto),
+    nullable: !nonNullo,
+  })
 }
 
 function bloccoRiga(colonne, modo) {

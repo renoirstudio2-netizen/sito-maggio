@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tipi": "node scripts/genera-tipi.mjs"
+    "tipi": "node scripts/genera-tipi.mjs",
+    "eval": "node scripts/eval.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",

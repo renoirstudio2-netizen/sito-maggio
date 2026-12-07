@@ -493,6 +493,8 @@ export type Database = {
         status: 'pending' | 'approved' | 'sent' | 'skipped'
         created_at: string
         updated_at: string
+        sent_at: string | null
+        created_by_autopilot: boolean
         }
         Insert: {
         id?: string
@@ -503,6 +505,8 @@ export type Database = {
         status?: 'pending' | 'approved' | 'sent' | 'skipped'
         created_at?: string
         updated_at?: string
+        sent_at?: string | null
+        created_by_autopilot?: boolean
         }
         Update: {
         id?: string | null
@@ -513,6 +517,8 @@ export type Database = {
         status?: 'pending' | 'approved' | 'sent' | 'skipped' | null
         created_at?: string | null
         updated_at?: string | null
+        sent_at?: string | null
+        created_by_autopilot?: boolean | null
         }
         Relationships: []
       }
@@ -521,28 +527,31 @@ export type Database = {
         id: string
         organization_id: string
         autopilot: Json
-        followup_days: number
+        followup_days: number[]
         business_hours: Json
         created_at: string
         updated_at: string
+        retention_months: number | null
         }
         Insert: {
         id?: string
         organization_id: string
         autopilot?: Json
-        followup_days?: number
+        followup_days?: number[]
         business_hours?: Json
         created_at?: string
         updated_at?: string
+        retention_months?: number | null
         }
         Update: {
         id?: string | null
         organization_id?: string | null
         autopilot?: Json | null
-        followup_days?: number | null
+        followup_days?: number[] | null
         business_hours?: Json | null
         created_at?: string | null
         updated_at?: string | null
+        retention_months?: number | null
         }
         Relationships: []
       }
@@ -765,6 +774,66 @@ export type Database = {
         thread_id?: string | null
         created_at?: string | null
         updated_at?: string | null
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+        id: string
+        organization_id: string
+        user_id: string
+        role: string
+        content: string
+        strumenti: Json
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        user_id: string
+        role: string
+        content: string
+        strumenti?: Json
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        user_id?: string | null
+        role?: string | null
+        content?: string | null
+        strumenti?: Json | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      eval_runs: {
+        Row: {
+        id: string
+        organization_id: string | null
+        prompt_version: string
+        casi: number
+        metriche: Json
+        superate: boolean
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id?: string | null
+        prompt_version?: string
+        casi?: number
+        metriche?: Json
+        superate?: boolean
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        prompt_version?: string | null
+        casi?: number | null
+        metriche?: Json | null
+        superate?: boolean | null
+        created_at?: string | null
         }
         Relationships: []
       }

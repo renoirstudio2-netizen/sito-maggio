@@ -2,13 +2,27 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 import { chiediJson } from '@/lib/ai/openrouter'
 import { clientAdmin } from '@/lib/db/admin'
+import { inviaFollowup } from '@/lib/mail/invio-followup'
+import { impostazioniOrganizzazione, inOrarioLavorativo } from '@/lib/settings/org'
+
+export const maxDuration = 60
+export const dynamic = 'force-dynamic'
 
 /**
- * Cron dei follow-up (P11).
- * Scrive il testo dei richiami arrivati a scadenza. Non invia nulla: l'invio
- * resta un'azione dell'utente finché l'autopilot non è attivo (regola del piano).
+ * Cron dei follow-up (P11), ogni 15 minuti:
+ * 1. pianifica i richiami ai giorni scelti dall'azienda (3 e 7 di default);
+ * 2. scrive il testo di quelli arrivati a scadenza;
+ * 3. con autopilot attivo invia da solo, ma solo in orario di lavoro lun-ven.
  */
 export async function GET(richiesta: NextRequest) {
+  return esegui(richiesta)
+}
+
+export async function POST(richiesta: NextRequest) {
+  return esegui(richiesta)
+}
+
+async function esegui(richiesta: NextRequest) {
   const segreto = process.env.CRON_SECRET
   if (segreto && richiesta.headers.get('authorization') !== `Bearer ${segreto}`) {
     return NextResponse.json({ errore: 'non autorizzato' }, { status: 401 })
@@ -18,22 +32,62 @@ export async function GET(richiesta: NextRequest) {
   }
 
   const admin = clientAdmin()
-  const adesso = new Date().toISOString()
+  const adesso = new Date()
 
-  const { data: followup } = await admin
+  // 1. Pianificazione: un richiamo per ogni giorno configurato, se manca.
+  const { data: preventivi } = await admin
+    .from('quotes')
+    .select('id, organization_id, sent_at')
+    .eq('status', 'sent')
+    .not('sent_at', 'is', null)
+    .gte('sent_at', new Date(Date.now() - 30 * 86_400_000).toISOString())
+    .limit(100)
+
+  let pianificati = 0
+
+  for (const preventivo of preventivi ?? []) {
+    const impostazioni = await impostazioniOrganizzazione(preventivo.organization_id!)
+
+    const { data: esistenti } = await admin
+      .from('followups')
+      .select('due_at')
+      .eq('quote_id', preventivo.id)
+
+    const gia = new Set(
+      (esistenti ?? []).map((voce) => new Date(voce.due_at).toISOString().slice(0, 10)),
+    )
+
+    for (const giorno of impostazioni.giorniFollowup) {
+      const dovuto = new Date(new Date(preventivo.sent_at!).getTime() + giorno * 86_400_000)
+      if (gia.has(dovuto.toISOString().slice(0, 10))) continue
+
+      await admin.from('followups').insert({
+        organization_id: preventivo.organization_id!,
+        quote_id: preventivo.id,
+        due_at: dovuto.toISOString(),
+        status: 'pending',
+      })
+      pianificati += 1
+    }
+  }
+
+
+  // 2. Testo dei richiami arrivati a scadenza.
+  const { data: daScrivere } = await admin
     .from('followups')
-    .select('id, quote_id, organization_id, due_at, draft_body')
+    .select('id, quote_id, organization_id, due_at')
     .eq('status', 'pending')
     .is('draft_body', null)
-    .lte('due_at', adesso)
+    .lte('due_at', adesso.toISOString())
     .limit(20)
 
   const risultati: Array<Record<string, unknown>> = []
+  let testiScritti = 0
 
-  for (const voce of followup ?? []) {
+  for (const voce of daScrivere ?? []) {
     const { data: preventivo } = await admin
       .from('quotes')
-      .select('id, version, total_cents, opportunity_id, created_at')
+      .select('id, version, opportunity_id, created_at, sent_at')
       .eq('id', voce.quote_id)
       .maybeSingle()
 
@@ -52,12 +106,15 @@ export async function GET(richiesta: NextRequest) {
     const { data: organizzazione } = await admin
       .from('organizations')
       .select('name')
-      .eq('id', voce.organization_id)
+      .eq('id', voce.organization_id!)
       .maybeSingle()
 
     const giorniPassati = Math.max(
       1,
-      Math.round((Date.now() - new Date(preventivo?.created_at ?? adesso).getTime()) / 86_400_000),
+      Math.round(
+        (Date.now() - new Date(preventivo?.sent_at ?? preventivo?.created_at ?? adesso).getTime()) /
+          86_400_000,
+      ),
     )
 
     const risposta = await chiediJson({
@@ -86,11 +143,37 @@ export async function GET(richiesta: NextRequest) {
       if (!testo) throw new Error('testo vuoto')
 
       await admin.from('followups').update({ draft_body: testo }).eq('id', voce.id)
-      risultati.push({ id: voce.id, scritto: true })
+      testiScritti += 1
     } catch {
       risultati.push({ id: voce.id, errore: 'testo non valido' })
     }
   }
 
-  return NextResponse.json({ considerati: followup?.length ?? 0, risultati })
+  // 3. Autopilot: solo dove è acceso e solo in orario di lavoro.
+  let inviati = 0
+
+  const { data: pronti } = await admin
+    .from('followups')
+    .select('id, organization_id')
+    .eq('status', 'pending')
+    .not('draft_body', 'is', null)
+    .lte('due_at', adesso.toISOString())
+    .limit(20)
+
+  const cacheImpostazioni = new Map<string, Awaited<ReturnType<typeof impostazioniOrganizzazione>>>()
+
+  for (const voce of pronti ?? []) {
+    const org = voce.organization_id!
+    const impostazioni = cacheImpostazioni.get(org) ?? (await impostazioniOrganizzazione(org))
+    cacheImpostazioni.set(org, impostazioni)
+
+    if (!impostazioni.autopilotFollowup) continue
+    if (!inOrarioLavorativo(adesso, impostazioni.orario)) continue
+
+    const esito = await inviaFollowup({ admin, followupId: voce.id, organizationId: org, automatico: true })
+    if (esito.ok) inviati += 1
+    else risultati.push({ id: voce.id, errore: esito.errore })
+  }
+
+  return NextResponse.json({ pianificati, testiScritti, inviati, risultati })
 }

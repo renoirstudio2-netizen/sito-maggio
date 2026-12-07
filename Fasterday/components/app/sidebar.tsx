@@ -4,6 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
+  BarChart3,
   BookOpen,
   ChevronLeft,
   FileText,
@@ -21,6 +22,7 @@ import { cn } from '@/lib/utils'
 /** Voci principali. Impostazioni sta in fondo, staccata. */
 const VOCI = [
   { href: '/', etichetta: 'Home', icona: Home },
+  { href: '/dashboard', etichetta: 'Dashboard', icona: BarChart3 },
   { href: '/requests', etichetta: 'Richieste', icona: Inbox },
   { href: '/quotes', etichetta: 'Preventivi', icona: FileText },
   { href: '/pipeline', etichetta: 'Trattative', icona: Waypoints },

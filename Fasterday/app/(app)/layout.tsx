@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 
+import { BannerUe } from '@/components/app/banner-ue'
 import { Sidebar } from '@/components/app/sidebar'
 import { sessioneCorrente } from '@/lib/auth/sessione'
 
@@ -17,7 +18,12 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
         organizzazione={{ nome: sessione.organizzazione.name, logoUrl: sessione.organizzazione.logo_url }}
         utente={{ email: sessione.utente.email, iniziale }}
       />
-      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        {children}
+        <div className="mt-auto">
+          <BannerUe />
+        </div>
+      </div>
     </div>
   )
 }

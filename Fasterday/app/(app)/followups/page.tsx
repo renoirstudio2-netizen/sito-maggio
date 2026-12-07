@@ -8,7 +8,7 @@ import { sessioneCorrente } from '@/lib/auth/sessione'
 import { clientServer } from '@/lib/db/server'
 import { daQuanto, formattaData } from '@/lib/format'
 
-import { approvaFollowup, saltaFollowup } from './actions'
+import { approvaFollowup, approvaTutti, saltaFollowup } from './actions'
 
 export const metadata: Metadata = { title: 'Follow-up · Fasterday' }
 
@@ -29,6 +29,29 @@ export default async function PaginaFollowup() {
     .limit(50)
 
   const followup = data ?? []
+
+  // Numeri della fascia alta: quanti aspettano, quanti sono partiti, quanti hanno
+  // riportato il cliente al tavolo (preventivo accettato dopo un richiamo).
+  const { data: inviati } = await supabase
+    .from('followups')
+    .select('quote_id')
+    .eq('organization_id', org)
+    .eq('status', 'sent')
+
+  const quoteInviati = Array.from(new Set((inviati ?? []).map((voce) => voce.quote_id)))
+
+  const { count: recuperati } = quoteInviati.length
+    ? await supabase
+        .from('quotes')
+        .select('id', { count: 'exact', head: true })
+        .eq('organization_id', org)
+        .eq('status', 'accepted')
+        .in('id', quoteInviati)
+    : { count: 0 }
+
+  const pronti = followup.filter(
+    (voce) => Boolean(voce.draft_body) && new Date(voce.due_at).getTime() <= Date.now(),
+  )
 
   const preventivi = new Map<string, { version: number; cliente: string | null }>()
   if (followup.length) {
@@ -64,6 +87,45 @@ export default async function PaginaFollowup() {
           follow-up si chiude da sé.
         </p>
       </header>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <Card>
+          <CardContent className="flex flex-col gap-1 p-4">
+            <span className="text-meta text-ink-2">In attesa del tuo ok</span>
+            <span className="tabular text-hero font-medium">{followup.length}</span>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="flex flex-col gap-1 p-4">
+            <span className="text-meta text-ink-2">Già inviati</span>
+            <span className="tabular text-hero font-medium">{quoteInviati.length}</span>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="flex flex-col gap-1 p-4">
+            <span className="text-meta text-ink-2">Recuperati</span>
+            <span className="tabular text-hero font-medium">{recuperati ?? 0}</span>
+            <span className="text-meta text-ink-3">preventivi accettati dopo un richiamo</span>
+          </CardContent>
+        </Card>
+      </div>
+
+      {pronti.length > 1 ? (
+        <form
+          action={async () => {
+            'use server'
+            await approvaTutti(pronti.map((voce) => voce.id))
+          }}
+          className="mt-4"
+        >
+          <button
+            type="submit"
+            className="inline-flex h-9 items-center rounded-pill bg-ink px-4 text-meta font-medium text-surface transition hover:bg-ink/90"
+          >
+            Approva e invia i {pronti.length} pronti
+          </button>
+        </form>
+      ) : null}
 
       <div className="mt-5 flex flex-col gap-3">
         {followup.length === 0 ? (
