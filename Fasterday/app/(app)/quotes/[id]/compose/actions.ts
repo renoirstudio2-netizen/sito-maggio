@@ -6,8 +6,7 @@ import { sessioneCorrente } from '@/lib/auth/sessione'
 import { cifraToken, decifraToken } from '@/lib/crypto'
 import { clientServer } from '@/lib/db/server'
 import type { BozzaEmail, TokenMail } from '@/lib/mail/connector'
-import { GmailConnector } from '@/lib/mail/google'
-import { GraphConnector } from '@/lib/mail/microsoft'
+import { creaConnettore } from '@/lib/mail/factory'
 import { riscriviTesto, testoPreventivo, type SchedaPreventivo } from '@/lib/mail/testo'
 import { datiPreventivo } from '@/lib/pdf/dati'
 import { renderPreventivoPdf } from '@/lib/pdf/preventivo'
@@ -141,8 +140,7 @@ export async function inviaOra(dati: {
   if (!account) return { ok: false, errore: 'Nessuna casella collegata: vai in Impostazioni → Caselle.' }
 
   const token = decifraToken<TokenMail>(account.tokens_encrypted)
-  const connettore =
-    account.provider === 'gmail' ? new GmailConnector(token) : new GraphConnector(token)
+  const connettore = creaConnettore(account.provider, token, account.email)
 
   const preventivo = await datiPreventivo(dati.quoteId, base.organizzazioneId)
   if (!preventivo) return { ok: false, errore: 'Preventivo non trovato.' }

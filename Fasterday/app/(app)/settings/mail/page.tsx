@@ -5,6 +5,8 @@ import { ShieldCheck } from 'lucide-react'
 
 import { IconaProvider } from '@/components/mail/icona-provider'
 import { PulsanteScollega } from '@/components/settings/pulsante-scollega'
+
+import { collegaImap } from './actions'
 import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import { sessioneCorrente } from '@/lib/auth/sessione'
@@ -125,9 +127,73 @@ export default async function PaginaCaselle({
               <IconaProvider provider="imap" lato={44} />
               <p className="text-base font-medium">Altra casella (IMAP)</p>
               <p className="flex-1 text-meta text-ink-2">{PERMESSI.imap.spiegazione}</p>
-              <span className="mt-auto inline-flex h-10 items-center justify-center rounded-pill border border-line bg-surface px-4 text-base text-ink-3">
-                In arrivo
-              </span>
+              <details className="mt-auto">
+                <summary className="inline-flex h-10 w-full cursor-pointer list-none items-center justify-center rounded-pill border border-line bg-surface px-4 text-base text-ink">
+                  Collega altra casella
+                </summary>
+                <form action={collegaImap} className="mt-3 flex flex-col gap-2">
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="nome@azienda.it"
+                    aria-label="Indirizzo email"
+                    className="h-10 rounded-input bg-ink/[0.04] px-3 text-base text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  />
+                  <input
+                    name="host"
+                    required
+                    placeholder="imaps.aruba.it"
+                    aria-label="Server IMAP"
+                    className="h-10 rounded-input bg-ink/[0.04] px-3 text-base text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  />
+                  <div className="flex gap-2">
+                    <input
+                      name="port"
+                      defaultValue="993"
+                      inputMode="numeric"
+                      aria-label="Porta IMAP"
+                      className="h-10 w-1/2 rounded-input bg-ink/[0.04] px-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    />
+                    <input
+                      name="smtpPort"
+                      defaultValue="465"
+                      inputMode="numeric"
+                      aria-label="Porta SMTP"
+                      className="h-10 w-1/2 rounded-input bg-ink/[0.04] px-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    />
+                  </div>
+                  <input
+                    name="username"
+                    required
+                    placeholder="utente (spesso l'email)"
+                    aria-label="Utente"
+                    className="h-10 rounded-input bg-ink/[0.04] px-3 text-base text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  />
+                  <input
+                    name="password"
+                    type="password"
+                    required
+                    placeholder="password o password per le app"
+                    aria-label="Password"
+                    className="h-10 rounded-input bg-ink/[0.04] px-3 text-base text-ink placeholder:text-ink-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  />
+                  <label className="flex items-center gap-2 text-meta text-ink-2">
+                    <input name="secure" type="checkbox" defaultChecked />
+                    Connessione cifrata (SSL/TLS)
+                  </label>
+                  <button
+                    type="submit"
+                    className="inline-flex h-10 items-center justify-center rounded-pill bg-ink px-4 text-base font-medium text-surface transition hover:bg-ink/90"
+                  >
+                    Verifica e collega
+                  </button>
+                  <p className="text-meta text-ink-3">
+                    Per Gmail e Outlook serve una «password per le app»: si crea nelle impostazioni
+                    di sicurezza dell&apos;account.
+                  </p>
+                </form>
+              </details>
             </CardContent>
           </Card>
         </div>

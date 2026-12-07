@@ -3,8 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { cifraToken, decifraToken } from '@/lib/crypto'
 import { clientAdmin } from '@/lib/db/admin'
 import type { TokenMail } from '@/lib/mail/connector'
-import { GmailConnector } from '@/lib/mail/google'
-import { GraphConnector } from '@/lib/mail/microsoft'
+import { creaConnettore } from '@/lib/mail/factory'
 import { portaSupabase } from '@/lib/mail/porta-supabase'
 import { sincronizza } from '@/lib/mail/sincronizza'
 
@@ -40,8 +39,7 @@ export async function GET(richiesta: NextRequest) {
   for (const casella of caselle ?? []) {
     try {
       const token = decifraToken<TokenMail>(casella.tokens_encrypted)
-      const connettore =
-        casella.provider === 'gmail' ? new GmailConnector(token) : new GraphConnector(token)
+      const connettore = creaConnettore(casella.provider, token, casella.email)
 
       const esito = await sincronizza({
         connettore,

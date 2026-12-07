@@ -6,8 +6,7 @@ import { sessioneCorrente } from '@/lib/auth/sessione'
 import { decifraToken } from '@/lib/crypto'
 import { clientServer } from '@/lib/db/server'
 import type { TokenMail } from '@/lib/mail/connector'
-import { GmailConnector } from '@/lib/mail/google'
-import { GraphConnector } from '@/lib/mail/microsoft'
+import { creaConnettore } from '@/lib/mail/factory'
 
 export type Risultato = { ok: boolean; errore?: string }
 
@@ -75,7 +74,7 @@ export async function approvaFollowup(id: string): Promise<Risultato> {
   if (!account) return { ok: false, errore: 'Nessuna casella collegata.' }
 
   const token = decifraToken<TokenMail>(account.tokens_encrypted)
-  const connettore = account.provider === 'gmail' ? new GmailConnector(token) : new GraphConnector(token)
+  const connettore = creaConnettore(account.provider, token, account.email)
 
   try {
     await connettore.send(

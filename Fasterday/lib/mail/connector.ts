@@ -49,6 +49,7 @@ export type TokenMail = {
   password?: string
   host?: string
   port?: number
+  smtpPort?: number
   secure?: boolean
 }
 
@@ -83,6 +84,9 @@ export interface MailConnector {
 
   /** Revoca i permessi e cancella i dati locali dell'account. */
   disconnect(): Promise<void>
+
+  /** Token eventualmente rinfrescati durante l'uso: il chiamante li risalva cifrati. */
+  readonly tokenAggiornato?: TokenMail
 }
 
 /** Permessi minimi chiesti a ogni provider, spiegati in italiano prima del consenso. */
