@@ -43,18 +43,17 @@ export async function middleware(richiesta: NextRequest) {
     },
   })
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const claims = (await supabase.auth.getClaims()).data?.claims
 
-  if (!user && !pubblica) {
+  if (!claims) {
+    if (pubblica) return risposta
     const destinazione = richiesta.nextUrl.clone()
     destinazione.pathname = '/login'
     destinazione.searchParams.set('da', percorso)
     return NextResponse.redirect(destinazione)
   }
 
-  if (user && percorso === '/login') {
+  if (percorso === '/login') {
     const destinazione = richiesta.nextUrl.clone()
     destinazione.pathname = '/'
     destinazione.search = ''

@@ -22,20 +22,28 @@ export type Sessione =
 export const sessioneCorrente = cache(async (): Promise<Sessione> => {
   const supabase = await clientServer()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  /*
+   * getClaims verifica la firma del token in locale (chiavi JWKS): niente giro
+   * sul server di autenticazione. Prima c'era getUser(), che costava 300-400 ms
+   * a ogni navigazione — sommato al middleware, quasi un secondo solo per
+   * capire chi sei.
+   */
+  const claims = (await supabase.auth.getClaims()).data?.claims
 
-  if (!user) return { stato: 'anonimo' }
+  if (!claims?.sub) return { stato: 'anonimo' }
 
-  const metadati = (user.user_metadata ?? {}) as { nome?: string; full_name?: string }
+  const metadati = (claims.user_metadata ?? {}) as { nome?: string; full_name?: string }
   const nome = (metadati.nome ?? metadati.full_name ?? '').trim() || null
-  const utente: Utente = { id: user.id, email: user.email ?? null, nome }
+  const utente: Utente = {
+    id: claims.sub,
+    email: typeof claims.email === 'string' ? claims.email : null,
+    nome,
+  }
 
   const { data: appartenenza } = await supabase
     .from('memberships')
     .select('role, organization:organizations(*)')
-    .eq('user_id', user.id)
+    .eq('user_id', utente.id)
     .order('created_at', { ascending: true })
     .limit(1)
     .maybeSingle()
