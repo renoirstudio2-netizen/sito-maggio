@@ -9,7 +9,13 @@ import { clientBrowser } from '@/lib/db/client'
 
 type Passo = 'email' | 'password'
 
-export function LoginForm({ destinazione = '/' }: { destinazione?: string }) {
+function destinazioneDaUrl(): string {
+  if (typeof window === 'undefined') return '/'
+  const da = new URLSearchParams(window.location.search).get('da')
+  return da && da.startsWith('/') && !da.startsWith('//') ? da : '/'
+}
+
+export function LoginForm() {
   const router = useRouter()
   const supabase = React.useMemo(() => clientBrowser(), [])
 
@@ -48,7 +54,7 @@ export function LoginForm({ destinazione = '/' }: { destinazione?: string }) {
     const accesso = await supabase.auth.signInWithPassword({ email: email.trim(), password })
 
     if (!accesso.error) {
-      router.replace(destinazione)
+      router.replace(destinazioneDaUrl())
       router.refresh()
       return
     }
@@ -58,7 +64,7 @@ export function LoginForm({ destinazione = '/' }: { destinazione?: string }) {
       const iscrizione = await supabase.auth.signUp({ email: email.trim(), password })
 
       if (!iscrizione.error && iscrizione.data.session) {
-        router.replace(destinazione)
+        router.replace(destinazioneDaUrl())
         router.refresh()
         return
       }

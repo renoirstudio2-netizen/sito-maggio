@@ -9,6 +9,9 @@ import { clientServer } from '@/lib/db/server'
 
 export const metadata: Metadata = { title: 'Invia una richiesta · Fasterday' }
 
+/** Nome e logo cambiano di rado: la pagina si rigenera ogni minuto. */
+export const revalidate = 60
+
 type InfoOrganizzazione = { nome: string; logo_url: string | null; slug: string }
 
 /** Chiamata RPC tipizzata: le funzioni pubbliche non stanno nei tipi generati. */

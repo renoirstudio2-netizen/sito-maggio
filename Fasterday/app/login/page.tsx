@@ -6,15 +6,11 @@ import { PRIVACY_URL, SUPPORTO_URL } from '@/lib/link-esterni'
 
 export const metadata: Metadata = { title: 'Accedi · Fasterday' }
 
-export default async function PaginaLogin({
-  searchParams,
-}: {
-  searchParams: Promise<{ da?: string }>
-}) {
-  const { da } = await searchParams
-  // Dopo l'accesso si torna dove si voleva andare, ma solo su percorsi interni.
-  const destinazione = da && da.startsWith('/') && !da.startsWith('//') ? da : '/'
-
+/**
+ * Pagina statica: nessun dato dal server, quindi arriva dal CDN.
+ * Il ritorno al percorso richiesto (`?da=`) lo gestisce il modulo nel browser.
+ */
+export default function PaginaLogin() {
   return (
     <main className="h-dvh w-full overflow-hidden bg-beige p-3">
       <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 lg:grid-cols-2">
@@ -31,7 +27,7 @@ export default async function PaginaLogin({
             />
 
             <div className="mt-8 w-[340px] max-w-full">
-              <LoginForm destinazione={destinazione} />
+              <LoginForm />
             </div>
 
             <p className="mt-6 w-[340px] max-w-full text-center text-meta leading-relaxed text-ink-2">
