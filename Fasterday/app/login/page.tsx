@@ -18,23 +18,23 @@ export default async function PaginaLogin({
   return (
     <main className="h-dvh w-full overflow-hidden bg-beige p-3">
       <div className="grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 lg:grid-cols-2">
-        {/* Pannello sinistro: logo, email, password */}
-        <section className="flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-card bg-surface px-5 py-8 sm:px-6">
-          <div className="flex max-h-full w-full min-w-0 max-w-[360px] flex-col items-center overflow-y-auto overflow-x-hidden py-1">
+        {/* Pannello sinistro: la colonna è larga quanto il suo contenuto */}
+        <section className="flex h-full min-h-0 min-w-0 items-center justify-center rounded-card bg-surface px-6 py-8">
+          <div className="flex w-fit max-w-full flex-col items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="Fasterday"
-              width={209}
-              height={36}
-              className="h-9 w-auto max-w-full object-contain"
+              width={186}
+              height={32}
+              className="h-8 w-auto max-w-full object-contain"
             />
 
-            <div className="mt-8 w-full min-w-0">
+            <div className="mt-8 w-[340px] max-w-full">
               <LoginForm destinazione={destinazione} />
             </div>
 
-            <p className="mt-6 text-center text-meta leading-relaxed text-ink-2">
+            <p className="mt-6 w-[340px] max-w-full text-center text-meta leading-relaxed text-ink-2">
               Proseguendo accetti la nostra{' '}
               <a
                 href={PRIVACY_URL}
@@ -47,7 +47,7 @@ export default async function PaginaLogin({
               , che regola l&apos;uso del servizio
             </p>
 
-            <div className="mt-auto pt-8">
+            <div className="pt-8">
               <a
                 href={SUPPORTO_URL}
                 target="_blank"
