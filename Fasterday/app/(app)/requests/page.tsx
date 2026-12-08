@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
+import { AggiungiRichiesta } from '@/components/requests/aggiungi-richiesta'
 import { TabellaRichieste, type RichiestaView } from '@/components/requests/tabella-richieste'
 import { sessioneCorrente } from '@/lib/auth/sessione'
 import { clientServer } from '@/lib/db/server'
@@ -80,11 +81,15 @@ export default async function PaginaRichieste({
 
   return (
     <main className="mx-auto w-full max-w-[1100px] px-5 py-8 md:px-8">
-      <header>
-        <h1 className="text-page font-medium">Richieste</h1>
-        <p className="mt-1 max-w-[56ch] text-base text-ink-2">
-          Ogni messaggio diventa un&apos;opportunità. Il modello legge, il codice calcola, tu approvi.
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-page font-medium">Richieste</h1>
+          <p className="mt-1 max-w-[56ch] text-base text-ink-2">
+            Ogni messaggio diventa un&apos;opportunità. Il modello legge, il codice calcola, tu
+            approvi.
+          </p>
+        </div>
+        <AggiungiRichiesta />
       </header>
 
       <nav className="mt-5 flex items-center gap-1.5">
