@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ArrowUp, Loader2, Paperclip, Sparkles } from 'lucide-react'
 
 import { Chip } from '@/components/ui/chip'
@@ -21,6 +22,7 @@ type Scambio = { domanda: string; risposta: string; azioni: Azione[] }
  * Le risposte arrivano con i pulsanti per aprire subito la schermata giusta.
  */
 export function PromptBox() {
+  const router = useRouter()
   const [valore, setValore] = React.useState('')
   const [inCorso, setInCorso] = React.useState(false)
   const [scambi, setScambi] = React.useState<Scambio[]>([])
@@ -40,10 +42,21 @@ export function PromptBox() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messaggio: pulita }),
       })
-      const dati = (await risposta.json()) as { risposta?: string; azioni?: Azione[]; errore?: string }
+      const dati = (await risposta.json()) as {
+        risposta?: string
+        azioni?: Azione[]
+        conversazione?: string
+        errore?: string
+      }
 
       if (!risposta.ok || !dati.risposta) {
         setErrore(dati.errore ?? 'Non riesco a rispondere adesso.')
+        return
+      }
+
+      // Come in Claude: il primo messaggio apre la conversazione a schermo pieno.
+      if (dati.conversazione) {
+        router.push(`/chat/${dati.conversazione}`)
         return
       }
 

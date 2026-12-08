@@ -786,6 +786,7 @@ export type Database = {
         content: string
         strumenti: Json
         created_at: string
+        conversation_id: string | null
         }
         Insert: {
         id?: string
@@ -795,6 +796,7 @@ export type Database = {
         content: string
         strumenti?: Json
         created_at?: string
+        conversation_id?: string | null
         }
         Update: {
         id?: string | null
@@ -804,6 +806,7 @@ export type Database = {
         content?: string | null
         strumenti?: Json | null
         created_at?: string | null
+        conversation_id?: string | null
         }
         Relationships: []
       }
@@ -834,6 +837,36 @@ export type Database = {
         metriche?: Json | null
         superate?: boolean | null
         created_at?: string | null
+        }
+        Relationships: []
+      }
+      conversations: {
+        Row: {
+        id: string
+        organization_id: string
+        user_id: string
+        title: string
+        pinned: boolean
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        user_id: string
+        title?: string
+        pinned?: boolean
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        user_id?: string | null
+        title?: string | null
+        pinned?: boolean | null
+        created_at?: string | null
+        updated_at?: string | null
         }
         Relationships: []
       }

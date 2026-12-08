@@ -46,6 +46,31 @@ export async function POST(richiesta: NextRequest) {
 
   const supabase = await clientServer()
   const org = sessione.organizzazione.id
+
+  // Conversazione: se non c'è, si crea adesso con un titolo preso dalla domanda.
+  let conversazioneId = corpo.data.conversazione ?? null
+  if (conversazioneId) {
+    const { data: esistente } = await supabase
+      .from('conversations')
+      .select('id')
+      .eq('id', conversazioneId)
+      .maybeSingle()
+    if (!esistente) conversazioneId = null
+  }
+
+  if (!conversazioneId) {
+    const { data: nuova } = await supabase
+      .from('conversations')
+      .insert({
+        organization_id: org,
+        user_id: sessione.utente.id,
+        title: corpo.data.messaggio.slice(0, 60),
+      })
+      .select('id')
+      .single()
+    conversazioneId = nuova?.id ?? null
+  }
+
   const contesto = {
     organizzazioneId: org,
     utenteId: sessione.utente.id,
@@ -72,17 +97,30 @@ export async function POST(richiesta: NextRequest) {
     const azioni = esito.tipo === 'eseguito' ? (esito.esito.azioni ?? []) : []
 
     await supabase.from('chat_messages').insert([
-      { organization_id: org, user_id: sessione.utente.id, role: 'utente', content: 'Confermo' },
+      {
+        organization_id: org,
+        user_id: sessione.utente.id,
+        role: 'utente',
+        content: 'Confermo',
+        conversation_id: conversazioneId,
+      },
       {
         organization_id: org,
         user_id: sessione.utente.id,
         role: 'agente',
         content: testo,
+        conversation_id: conversazioneId,
         strumenti: { conferma: corpo.data.conferma, esito: testo },
       },
     ] as unknown as Array<import('@/lib/db/types').Inserimento<'chat_messages'>>)
 
-    return NextResponse.json({ risposta: testo, azioni, passi: [], conferma: null })
+    return NextResponse.json({
+      conversazione: conversazioneId,
+      risposta: testo,
+      azioni,
+      passi: [],
+      conferma: null,
+    })
   }
 
   const { data: storia } = await supabase
@@ -108,17 +146,27 @@ export async function POST(richiesta: NextRequest) {
       user_id: sessione.utente.id,
       role: 'utente',
       content: corpo.data.messaggio,
+      conversation_id: conversazioneId,
     },
     {
       organization_id: org,
       user_id: sessione.utente.id,
       role: 'agente',
       content: esito.testo,
+      conversation_id: conversazioneId,
       strumenti: { passi: esito.passi, conferma: esito.conferma },
     },
   ] as unknown as Array<import('@/lib/db/types').Inserimento<'chat_messages'>>)
 
+  if (conversazioneId) {
+    await supabase
+      .from('conversations')
+      .update({ updated_at: new Date().toISOString() })
+      .eq('id', conversazioneId)
+  }
+
   return NextResponse.json({
+    conversazione: conversazioneId,
     risposta: esito.testo,
     azioni: esito.azioni,
     passi: esito.passi,
