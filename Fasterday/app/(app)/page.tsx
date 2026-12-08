@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { ArrowRight, Inbox, MailCheck, FileText, Wallet } from 'lucide-react'
 
+import { CronologiaChat } from '@/components/chat/cronologia'
 import { PromptBox } from '@/components/app/prompt-box'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import { sessioneCorrente } from '@/lib/auth/sessione'
+import { clientServer } from '@/lib/db/server'
 import { riepilogoHome } from '@/lib/db/query-home'
 import { daQuanto, formattaEuro } from '@/lib/format'
 
@@ -23,6 +25,15 @@ function saluto(adesso: Date) {
 export default async function Home() {
   const sessione = await sessioneCorrente()
   if (sessione.stato !== 'ok') return null
+
+  const supabase = await clientServer()
+  const { data: conversazioni } = await supabase
+    .from('conversations')
+    .select('id, title, pinned, updated_at')
+    .eq('user_id', sessione.utente.id)
+    .order('pinned', { ascending: false })
+    .order('updated_at', { ascending: false })
+    .limit(30)
 
   const riepilogo = await riepilogoHome(sessione.organizzazione.id)
   // Il saluto usa il nome dato in onboarding; se manca, la parte prima della chiocciola.
@@ -61,13 +72,18 @@ export default async function Home() {
 
   return (
     <main className="mx-auto w-full max-w-[1100px] px-5 py-8 md:px-8">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-hero font-medium">
-          {saluto(new Date())}, {nome}
-        </h1>
-        <p className="text-hero font-medium text-ink-3">
-          Ecco cosa succede oggi nel tuo reparto commerciale
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-hero font-medium">
+            {saluto(new Date())}, {nome}
+          </h1>
+          <p className="text-hero font-medium text-ink-3">
+            Ecco cosa succede oggi nel tuo reparto commerciale
+          </p>
+        </div>
+        {sessione.stato === 'ok' ? (
+          <CronologiaChat conversazioni={conversazioni ?? []} />
+        ) : null}
       </header>
 
       <div className="mt-7">

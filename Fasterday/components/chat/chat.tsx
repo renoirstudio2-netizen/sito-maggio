@@ -3,7 +3,7 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowDown, ArrowUp, History, Loader2, Pencil, Pin, Plus, Square, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, History, Loader2, Paperclip, Pencil, Pin, Plus, Square, Trash2 } from 'lucide-react'
 
 import { eliminaConversazione, fissaConversazione } from '@/app/(app)/chat/actions'
 
@@ -75,7 +75,7 @@ export function Chat({
     nodo.style.height = `${Math.min(nodo.scrollHeight, 192)}px`
   }
 
-  async function invia(domanda: string, soloRigenera = false) {
+  async function invia(domanda: string, soloRigenera = false, soloRisposta = false) {
     const pulita = domanda.trim()
     if (!pulita || inCorso) return
 
@@ -99,7 +99,12 @@ export function Chat({
       const risposta = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messaggio: pulita, conversazione: conversazioneId, pagina: '/chat' }),
+        body: JSON.stringify({
+          messaggio: pulita,
+          conversazione: conversazioneId,
+          pagina: '/chat',
+          soloRisposta,
+        }),
         signal: controller.signal,
       })
       const dati = (await risposta.json()) as {
@@ -168,6 +173,18 @@ export function Chat({
   const visibili = conversazioni.filter((voce) =>
     voce.title.toLowerCase().includes(cerca.toLowerCase()),
   )
+
+  // Chat appena aperta dalla home: la domanda c'è già, manca la risposta.
+  const avviata = React.useRef(false)
+  React.useEffect(() => {
+    if (avviata.current) return
+    const ultimo = elenco[elenco.length - 1]
+    if (!ultimo) return
+    if (ultimo.role === 'utente') {
+      avviata.current = true
+      void invia(ultimo.content, false, true)
+    }
+  }, [elenco])
 
   return (
     <div className="relative flex h-[calc(100dvh-0px)] flex-col">
@@ -352,6 +369,36 @@ export function Chat({
       <div className="border-t border-line bg-bg px-5 pb-4 pt-3 md:px-8">
         <div className="mx-auto w-full max-w-[720px]">
           <div className="flex items-end gap-2 rounded-card border border-line bg-surface p-2">
+            <label
+              aria-label="Allega un file"
+              className="mb-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-pill text-ink-3 hover:text-ink"
+            >
+              <Paperclip size={15} strokeWidth={1.5} aria-hidden />
+              <input
+                type="file"
+                multiple
+                accept=".pdf,.xlsx,.xls,.docx,.txt,.md,.csv,.eml"
+                onChange={async (evento) => {
+                  const files = evento.target.files
+                  if (!files?.length) return
+                  for (const file of Array.from(files).slice(0, 3)) {
+                    const modulo = new FormData()
+                    modulo.append('file', file)
+                    const risposta = await fetch('/api/richieste/file', {
+                      method: 'POST',
+                      body: modulo,
+                    })
+                    const dati = (await risposta.json()) as { testo?: string; errore?: string }
+                    if (dati.testo) {
+                      setTesto((prima) => `${prima}\n\n[Allegato: ${file.name}]\n${dati.testo}`.trim())
+                    } else {
+                      setErrore(`${file.name}: ${dati.errore ?? 'non leggibile'}`)
+                    }
+                  }
+                }}
+                className="hidden"
+              />
+            </label>
             <textarea
               ref={area}
               value={testo}

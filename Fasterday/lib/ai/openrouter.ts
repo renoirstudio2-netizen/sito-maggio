@@ -23,11 +23,16 @@ const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 export type Compito = 'agent' | 'extract' | 'classify' | 'write'
 
 const PREDEFINITI: Record<Compito, string> = {
-  agent: 'anthropic/claude-sonnet-4.5',
-  extract: 'anthropic/claude-sonnet-4.5',
-  classify: 'nvidia/nemotron-3.5-lightning:free',
-  write: 'anthropic/claude-sonnet-4.5',
+  // 550B: ragiona e parla italiano molto meglio del "lightning".
+  agent: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+  extract: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+  write: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+  // Per classificare basta poco e serve veloce.
+  classify: 'google/gemma-4-31b-it:free',
 }
+
+/** Usato se il modello scelto non esiste più o è stato ritirato. */
+export const MODELLO_DI_RIPIEGO = 'nvidia/nemotron-3.5-lightning:free'
 
 export function modelloPer(compito: Compito): string {
   const daEnv = {
@@ -38,8 +43,6 @@ export function modelloPer(compito: Compito): string {
   }[compito]
 
   if (daEnv) return daEnv
-  // Retrocompatibilità: se c'è solo OPENROUTER_MODEL, vale per il compito base.
-  if (process.env.OPENROUTER_MODEL && compito !== 'classify') return process.env.OPENROUTER_MODEL
   return PREDEFINITI[compito]
 }
 
@@ -59,18 +62,32 @@ export function messaggioErrore(codice: number): string {
   return `Errore OpenRouter (${codice}).`
 }
 
+/**
+ * Alcuni modelli incapsulano il JSON in ```json … ``` oppure aggiungono testo
+ * attorno. Qui si tiene solo l'oggetto: senza questo, JSON.parse esplode.
+ */
+function senzaRecinti(testo: string): string {
+  const pulito = testo.trim()
+  const inizio = pulito.indexOf('{')
+  const fine = pulito.lastIndexOf('}')
+  if (inizio === -1 || fine === -1 || fine < inizio) return pulito
+  return pulito.slice(inizio, fine + 1)
+}
+
 /** Chiede al modello un oggetto JSON e lo restituisce come stringa. */
 export async function chiediJson(grezzo: {
   sistema: string
   utente: string
   maxTokens?: number
   compito?: Compito
+  ripiego?: boolean
 }): Promise<{ ok: true; testo: string } | { ok: false; errore: string; codice?: number }> {
   const chiave = process.env.OPENROUTER_API_KEY
   if (!chiave) return { ok: false, errore: 'OPENROUTER_API_KEY non configurata.' }
 
   const compito = grezzo.compito ?? 'extract'
-  const modello = modelloPer(compito)
+  // Se il modello preferito è stato ritirato (400/404), si riprova col ripiego.
+  const modello = grezzo.ripiego ? MODELLO_DI_RIPIEGO : modelloPer(compito)
   // I modelli di ragionamento consumano token anche per pensare.
   const tetto = grezzo.maxTokens ?? (compito === 'classify' ? 1200 : 4000)
 
@@ -97,6 +114,9 @@ export async function chiediJson(grezzo: {
     })
 
     if (!risposta.ok) {
+      if ([400, 404].includes(risposta.status) && !grezzo.ripiego) {
+        return chiediJson({ ...grezzo, ripiego: true })
+      }
       return { ok: false, errore: messaggioErrore(risposta.status), codice: risposta.status }
     }
 
@@ -108,9 +128,12 @@ export async function chiediJson(grezzo: {
     if (corpo.error?.message) return { ok: false, errore: corpo.error.message }
 
     const testo = corpo.choices?.[0]?.message?.content
-    if (!testo) return { ok: false, errore: 'Risposta vuota dal modello.' }
+    if (!testo) {
+      if (!grezzo.ripiego) return chiediJson({ ...grezzo, ripiego: true })
+      return { ok: false, errore: 'Risposta vuota dal modello.' }
+    }
 
-    return { ok: true, testo }
+    return { ok: true, testo: senzaRecinti(testo) }
   } catch (errore) {
     return {
       ok: false,

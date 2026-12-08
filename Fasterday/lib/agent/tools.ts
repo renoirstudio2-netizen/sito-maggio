@@ -164,9 +164,9 @@ const searchPriceList: Definizione = {
   nome: 'search_price_list',
   descrizione: 'Cerca nel listino: prodotti e prezzi per quantità.',
   rischio: 'basso',
-  schema: z.object({ testo: z.string().min(1) }),
+  schema: z.object({ testo: z.string().optional() }),
   async esegui(contesto, argomenti) {
-    const { testo } = argomenti as { testo: string }
+    const { testo } = argomenti as { testo?: string }
     const admin = clientAdmin()
 
     const { data: prodotti } = await admin
@@ -176,18 +176,30 @@ const searchPriceList: Definizione = {
       .eq('active', true)
       .limit(200)
 
-    const trovati = (prodotti ?? []).filter((prodotto) =>
-      normalizza(`${prodotto.sku} ${prodotto.name}`).includes(normalizza(testo)),
-    )
-    const ids = trovati.map((prodotto) => prodotto.id)
+    const { data: prezzi } = await admin
+      .from('price_entries')
+      .select('product_id, unit_price_cents, min_qty')
+      .eq('organization_id', contesto.organizzazioneId)
+      .order('min_qty')
 
-    const { data: prezzi } = ids.length
-      ? await admin
-          .from('price_entries')
-          .select('product_id, unit_price_cents, min_qty')
-          .in('product_id', ids)
-          .order('min_qty')
-      : { data: [] as Array<{ product_id: string; unit_price_cents: number; min_qty: number }> }
+    const base = new Map<string, number>()
+    for (const voce of prezzi ?? []) {
+      if (Number(voce.min_qty) <= 1 && !base.has(voce.product_id)) {
+        base.set(voce.product_id, voce.unit_price_cents)
+      }
+    }
+
+    // Senza testo: classifica per prezzo. Serve a «qual è il più economico?».
+    let trovati = (prodotti ?? []).filter((prodotto) =>
+      testo ? normalizza(`${prodotto.sku} ${prodotto.name}`).includes(normalizza(testo)) : true,
+    )
+
+    if (!testo) {
+      trovati = [...trovati]
+        .filter((prodotto) => base.has(prodotto.id))
+        .sort((a, b) => (base.get(a.id) ?? 0) - (base.get(b.id) ?? 0))
+        .slice(0, 10)
+    }
 
     return {
       testo: trovati.length

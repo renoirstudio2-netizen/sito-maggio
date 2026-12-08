@@ -10,10 +10,12 @@ import { consentito } from '@/lib/rate-limit'
 export const maxDuration = 60
 
 const Corpo = z.object({
-  messaggio: z.string().trim().min(2).max(600),
+  messaggio: z.string().trim().min(1).max(8000),
   pagina: z.string().max(120).optional(),
   entita: z.string().max(120).optional(),
   conversazione: z.string().uuid().optional(),
+  /** true quando il messaggio dell'utente è già salvato (chat appena aperta). */
+  soloRisposta: z.boolean().optional(),
   conferma: z
     .object({
       strumento: z.string().min(1),
@@ -44,6 +46,7 @@ export async function POST(richiesta: NextRequest) {
     return NextResponse.json({ errore: 'Scrivi una domanda.' }, { status: 400 })
   }
 
+  const domanda = corpo.data.messaggio
   const supabase = await clientServer()
   const org = sessione.organizzazione.id
 
@@ -140,23 +143,29 @@ export async function POST(richiesta: NextRequest) {
     })),
   })
 
-  await supabase.from('chat_messages').insert([
-    {
-      organization_id: org,
-      user_id: sessione.utente.id,
-      role: 'utente',
-      content: corpo.data.messaggio,
-      conversation_id: conversazioneId,
-    },
-    {
-      organization_id: org,
-      user_id: sessione.utente.id,
-      role: 'agente',
-      content: esito.testo,
-      conversation_id: conversazioneId,
-      strumenti: { passi: esito.passi, conferma: esito.conferma },
-    },
-  ] as unknown as Array<import('@/lib/db/types').Inserimento<'chat_messages'>>)
+  await supabase.from('chat_messages').insert(
+    [
+      ...(corpo.data.soloRisposta
+        ? []
+        : [
+            {
+              organization_id: org,
+              user_id: sessione.utente.id,
+              role: 'utente',
+              content: corpo.data.messaggio,
+              conversation_id: conversazioneId,
+            },
+          ]),
+      {
+        organization_id: org,
+        user_id: sessione.utente.id,
+        role: 'agente',
+        content: esito.testo,
+        conversation_id: conversazioneId,
+        strumenti: { passi: esito.passi, conferma: esito.conferma },
+      },
+    ] as unknown as Array<import('@/lib/db/types').Inserimento<'chat_messages'>>,
+  )
 
   if (conversazioneId) {
     await supabase
