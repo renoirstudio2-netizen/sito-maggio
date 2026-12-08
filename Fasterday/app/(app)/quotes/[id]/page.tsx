@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 
 import { AzioniPreventivo, type RigaView } from '@/components/quotes/azioni-preventivo'
+import { OpzioniPreventivo } from '@/components/quotes/opzioni-preventivo'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
@@ -43,6 +44,13 @@ export default async function PaginaPreventivo({ params }: { params: Promise<{ i
       .eq('id', preventivo.opportunity_id)
       .maybeSingle(),
   ])
+
+  const { data: opzioni } = await supabase
+    .from('quote_options')
+    .select('id, livello, nome, perche, total_cents, margin_bps')
+    .eq('quote_id', id)
+    .eq('organization_id', org)
+    .order('livello')
 
   const [{ data: richiesta }, { data: cliente }] = await Promise.all([
     opportunita?.request_id
@@ -154,6 +162,17 @@ export default async function PaginaPreventivo({ params }: { params: Promise<{ i
         Margine {preventivo.margin_bps !== null ? formattaPuntiBase(preventivo.margin_bps) : '—'} ·{' '}
         imponibile {formattaEuro(preventivo.subtotal_cents)} · IVA {formattaEuro(preventivo.vat_cents)}
       </p>
+      <OpzioniPreventivo
+        quoteId={preventivo.id}
+        opzioni={(opzioni ?? []).map((voce) => ({
+          id: voce.id,
+          livello: voce.livello,
+          nome: voce.nome,
+          perche: voce.perche,
+          totalCents: voce.total_cents,
+          marginBps: voce.margin_bps,
+        }))}
+      />
     </main>
   )
 }

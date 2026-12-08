@@ -534,6 +534,7 @@ export type Database = {
         retention_months: number | null
         stage_automation: Json
         confidence_threshold: number
+        stale_days: number
         }
         Insert: {
         id?: string
@@ -546,6 +547,7 @@ export type Database = {
         retention_months?: number | null
         stage_automation?: Json
         confidence_threshold?: number
+        stale_days?: number
         }
         Update: {
         id?: string | null
@@ -558,6 +560,7 @@ export type Database = {
         retention_months?: number | null
         stage_automation?: Json | null
         confidence_threshold?: number | null
+        stale_days?: number | null
         }
         Relationships: []
       }
@@ -914,6 +917,219 @@ export type Database = {
         confidenza?: number | null
         automatico?: boolean | null
         annullata?: boolean | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      price_list_versions: {
+        Row: {
+        id: string
+        organization_id: string
+        source_name: string
+        product_count: number
+        snapshot: Json
+        note: string | null
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        source_name?: string
+        product_count?: number
+        snapshot?: Json
+        note?: string | null
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        source_name?: string | null
+        product_count?: number | null
+        snapshot?: Json | null
+        note?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      import_maps: {
+        Row: {
+        id: string
+        organization_id: string
+        supplier: string
+        mapping: Json
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        supplier?: string
+        mapping?: Json
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        supplier?: string | null
+        mapping?: Json | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      sequences: {
+        Row: {
+        id: string
+        organization_id: string
+        name: string
+        active: boolean
+        approval_mode: string
+        daily_limit: number
+        created_at: string
+        updated_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        name: string
+        active?: boolean
+        approval_mode?: string
+        daily_limit?: number
+        created_at?: string
+        updated_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        name?: string | null
+        active?: boolean | null
+        approval_mode?: string | null
+        daily_limit?: number | null
+        created_at?: string | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      sequence_steps: {
+        Row: {
+        id: string
+        sequence_id: string
+        position: number
+        delay_days: number
+        subject: string | null
+        body: string
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        sequence_id: string
+        position?: number
+        delay_days?: number
+        subject?: string | null
+        body?: string
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        sequence_id?: string | null
+        position?: number | null
+        delay_days?: number | null
+        subject?: string | null
+        body?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      sequence_enrollments: {
+        Row: {
+        id: string
+        organization_id: string
+        sequence_id: string
+        quote_id: string
+        step: number
+        status: string
+        next_at: string | null
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        sequence_id: string
+        quote_id: string
+        step?: number
+        status?: string
+        next_at?: string | null
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        sequence_id?: string | null
+        quote_id?: string | null
+        step?: number | null
+        status?: string | null
+        next_at?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      quote_documents: {
+        Row: {
+        quote_id: string
+        organization_id: string
+        document: Json
+        updated_at: string
+        }
+        Insert: {
+        quote_id: string
+        organization_id: string
+        document?: Json
+        updated_at?: string
+        }
+        Update: {
+        quote_id?: string | null
+        organization_id?: string | null
+        document?: Json | null
+        updated_at?: string | null
+        }
+        Relationships: []
+      }
+      quote_options: {
+        Row: {
+        id: string
+        organization_id: string
+        quote_id: string
+        livello: string
+        nome: string
+        perche: string
+        righe: Json
+        total_cents: number
+        margin_bps: number | null
+        attiva: boolean
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        quote_id: string
+        livello: string
+        nome?: string
+        perche?: string
+        righe?: Json
+        total_cents?: number
+        margin_bps?: number | null
+        attiva?: boolean
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        quote_id?: string | null
+        livello?: string | null
+        nome?: string | null
+        perche?: string | null
+        righe?: Json | null
+        total_cents?: number | null
+        margin_bps?: number | null
+        attiva?: boolean | null
         created_at?: string | null
         }
         Relationships: []

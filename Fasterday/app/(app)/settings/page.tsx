@@ -7,7 +7,7 @@ import { sessioneCorrente } from '@/lib/auth/sessione'
 import { clientServer } from '@/lib/db/server'
 import { impostazioniOrganizzazione } from '@/lib/settings/org'
 
-import { eliminaCliente, salvaImpostazioni } from './actions'
+import { eliminaCliente, salvaAutomazione, salvaImpostazioni } from './actions'
 
 export const metadata: Metadata = { title: 'Impostazioni · Fasterday' }
 
@@ -34,6 +34,19 @@ export default async function PaginaImpostazioni() {
 
   const titolare = sessione.ruolo === 'owner'
 
+  const { data: rigaImpostazioni } = await supabase
+    .from('settings')
+    .select('stage_automation, confidence_threshold, stale_days')
+    .eq('organization_id', org)
+    .maybeSingle()
+
+  const automazione = (rigaImpostazioni?.stage_automation ?? {}) as Record<string, string>
+  const impostazioniConAutomazione = {
+    ...impostazioni,
+    confidenza: rigaImpostazioni?.confidence_threshold,
+    fermaDopo: rigaImpostazioni?.stale_days,
+  }
+
   return (
     <main className="mx-auto w-full max-w-[900px] px-5 py-8 md:px-8">
       <h1 className="text-page font-medium">Impostazioni</h1>
@@ -54,6 +67,82 @@ export default async function PaginaImpostazioni() {
           </Link>
         ))}
       </section>
+
+      <Card className="mt-6">
+        <CardContent className="p-5">
+          <h2 className="text-card font-medium">Trattative automatiche</h2>
+          <p className="mt-1 max-w-[56ch] text-meta text-ink-2">
+            Quando arriva una risposta, Fasterday legge l&apos;intento e può spostare la trattativa.
+            Sotto la soglia di confidenza propone soltanto, senza toccare niente.
+          </p>
+
+          <form
+            action={async (formData) => {
+              await salvaAutomazione(formData)
+            }}
+            className="mt-4 flex flex-col gap-3"
+          >
+            <div className="grid gap-2 sm:grid-cols-2">
+              {[
+                { fase: 'quote_sent', etichetta: 'Preventivo inviato' },
+                { fase: 'negotiation', etichetta: 'Negoziazione' },
+                { fase: 'won', etichetta: 'Vinta' },
+                { fase: 'lost', etichetta: 'Persa' },
+              ].map((voce) => (
+                <label key={voce.fase} className="flex items-center justify-between gap-2 text-base">
+                  <span>{voce.etichetta}</span>
+                  <select
+                    name={`fase_${voce.fase}`}
+                    defaultValue={automazione[voce.fase] ?? 'suggerisci'}
+                    disabled={!titolare}
+                    className="h-9 rounded-input bg-ink/[0.04] px-2 text-meta text-ink focus-visible:outline-none"
+                  >
+                    <option value="automatico">automatico</option>
+                    <option value="suggerisci">suggerisci</option>
+                  </select>
+                </label>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <label htmlFor="soglia" className="text-meta text-ink-2">
+                Soglia di confidenza
+              </label>
+              <input
+                id="soglia"
+                name="soglia"
+                type="number"
+                step="0.05"
+                min="0"
+                max="1"
+                defaultValue={Number(impostazioniConAutomazione.confidenza ?? 0.85)}
+                disabled={!titolare}
+                className="h-9 w-24 rounded-input bg-ink/[0.04] px-3 text-base text-ink focus-visible:outline-none"
+              />
+              <label htmlFor="fermaDopo" className="ml-2 text-meta text-ink-2">
+                «Ferma» dopo (giorni)
+              </label>
+              <input
+                id="fermaDopo"
+                name="fermaDopo"
+                type="number"
+                min={1}
+                max={60}
+                defaultValue={Number(impostazioniConAutomazione.fermaDopo ?? 5)}
+                disabled={!titolare}
+                className="h-9 w-20 rounded-input bg-ink/[0.04] px-3 text-base text-ink focus-visible:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={!titolare}
+                className="inline-flex h-9 items-center rounded-pill bg-ink px-4 text-meta font-medium text-surface disabled:opacity-40"
+              >
+                Salva
+              </button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
 
       <Card className="mt-6">
         <CardContent className="p-5">

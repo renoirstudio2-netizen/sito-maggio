@@ -7,6 +7,50 @@ import { clientServer } from '@/lib/db/server'
 
 export type Risultato = { ok: boolean; errore?: string }
 
+export type FaseAutomatica = 'automatico' | 'suggerisci'
+
+/**
+ * P20 · Come si comporta Fasterday sulle fasi e con quale soglia.
+ * Solo il titolare: cambia il comportamento di tutta l'azienda.
+ */
+export async function salvaAutomazione(formData: FormData): Promise<Risultato> {
+  const sessione = await sessioneCorrente()
+  if (sessione.stato !== 'ok') return { ok: false, errore: 'Sessione non valida.' }
+  if (sessione.ruolo !== 'owner') {
+    return { ok: false, errore: 'Solo il titolare può cambiare l’automazione.' }
+  }
+
+  const soglia = Number(formData.get('soglia') ?? 0.85)
+  const fermaDopo = Number(formData.get('fermaDopo') ?? 5)
+
+  if (!Number.isFinite(soglia) || soglia < 0 || soglia > 1) {
+    return { ok: false, errore: 'La soglia va fra 0 e 1 (0,85 = 85%).' }
+  }
+
+  const stage_automation: Record<string, FaseAutomatica> = {}
+  for (const fase of ['quote_sent', 'negotiation', 'won', 'lost']) {
+    const scelta = String(formData.get(`fase_${fase}`) ?? 'suggerisci')
+    stage_automation[fase] = scelta === 'automatico' ? 'automatico' : 'suggerisci'
+  }
+
+  const supabase = await clientServer()
+  const { error } = await supabase.from('settings').upsert(
+    {
+      organization_id: sessione.organizzazione.id,
+      stage_automation: stage_automation as never,
+      confidence_threshold: soglia,
+      stale_days: Number.isFinite(fermaDopo) ? Math.max(1, Math.min(60, fermaDopo)) : 5,
+    },
+    { onConflict: 'organization_id' },
+  )
+
+  if (error) return { ok: false, errore: error.message }
+
+  revalidatePath('/settings')
+  revalidatePath('/pipeline')
+  return { ok: true }
+}
+
 /**
  * Autopilot, giorni dei richiami e ritenzione.
  * Solo il titolare: sono scelte che valgono per tutta l'azienda.
