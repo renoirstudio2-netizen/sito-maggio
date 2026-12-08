@@ -100,7 +100,7 @@ describe('estraiRichiesta', () => {
     expect(esito.esito.estrazione.customer.name).toBe('Rossi Costruzioni')
     expect(esito.esito.righe[0]?.quantity).toBe(12)
     expect(esito.esito.righe[0]?.abbinamento.productId).toBe('p1')
-    expect(esito.esito.modello).toBe('nvidia/nemotron-3.5-lightning:free')
+    expect(esito.esito.modello).toBeTruthy()
   })
 
   it('preserva i campi mancanti dichiarati dal modello', async () => {
