@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation'
 
 import { AzioniPreventivo, type RigaView } from '@/components/quotes/azioni-preventivo'
 import { OpzioniPreventivo } from '@/components/quotes/opzioni-preventivo'
+import { creaLink } from './link'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
@@ -51,6 +52,29 @@ export default async function PaginaPreventivo({ params }: { params: Promise<{ i
     .eq('quote_id', id)
     .eq('organization_id', org)
     .order('livello')
+
+  const { data: linkPubblico } = await supabase
+    .from('public_quote_links')
+    .select('id, token, revoked_at')
+    .eq('quote_id', id)
+    .eq('organization_id', org)
+    .is('revoked_at', null)
+    .maybeSingle()
+
+  const { data: eventiPubblici } = linkPubblico
+    ? await supabase
+        .from('public_quote_events')
+        .select('id, tipo, nome, testo, created_at')
+        .eq('link_id', linkPubblico.id)
+        .order('created_at', { ascending: false })
+        .limit(20)
+    : { data: [] as Array<{ id: string; tipo: string; nome: string | null; testo: string | null; created_at: string }> }
+
+  const aperture = (eventiPubblici ?? []).filter((evento) => evento.tipo === 'apertura').length
+  const accettazione = (eventiPubblici ?? []).find((evento) => evento.tipo === 'accettazione')
+  const modificaRichiesta = (eventiPubblici ?? []).find(
+    (evento) => evento.tipo === 'richiesta_modifica',
+  )
 
   const [{ data: richiesta }, { data: cliente }] = await Promise.all([
     opportunita?.request_id
@@ -168,6 +192,57 @@ export default async function PaginaPreventivo({ params }: { params: Promise<{ i
         Margine {preventivo.margin_bps !== null ? formattaPuntiBase(preventivo.margin_bps) : '—'} ·{' '}
         imponibile {formattaEuro(preventivo.subtotal_cents)} · IVA {formattaEuro(preventivo.vat_cents)}
       </p>
+      <section className="mt-6 rounded-card border border-line bg-surface p-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-card font-medium">Preventivo vivo</h2>
+            <p className="mt-1 max-w-[52ch] text-meta text-ink-2">
+              Un link da mandare al cliente: apre il preventivo, accetta o chiede una modifica.
+              {aperture ? ` Aperto ${aperture} ${aperture === 1 ? 'volta' : 'volte'}.` : ''}
+              {accettazione
+                ? ` Accettato da ${accettazione.nome ?? 'cliente'}.`
+                : modificaRichiesta
+                  ? ' Ha chiesto una modifica.'
+                  : ''}
+            </p>
+          </div>
+          <form
+            action={async () => {
+              'use server'
+              await creaLink(preventivo.id)
+            }}
+          >
+            <button
+              type="submit"
+              className="inline-flex h-9 items-center rounded-pill bg-ink px-4 text-meta font-medium text-surface"
+            >
+              {linkPubblico ? 'Rigenera link' : 'Crea link pubblico'}
+            </button>
+          </form>
+        </div>
+
+        {linkPubblico ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <code className="min-w-0 flex-1 truncate rounded-input bg-ink/[0.04] px-3 py-2 text-meta text-ink-2">
+              /q/{linkPubblico.token}
+            </code>
+            <Link
+              href={`/q/${linkPubblico.token}`}
+              target="_blank"
+              className="text-meta text-ink underline decoration-ink-3 underline-offset-2"
+            >
+              Apri come lo vede il cliente
+            </Link>
+          </div>
+        ) : null}
+
+        {modificaRichiesta?.testo ? (
+          <p className="mt-3 whitespace-pre-wrap rounded-input bg-[#FF9500]/10 p-3 text-meta text-[#9E5C00]">
+            {modificaRichiesta.testo}
+          </p>
+        ) : null}
+      </section>
+
       <OpzioniPreventivo
         quoteId={preventivo.id}
         opzioni={(opzioni ?? []).map((voce) => ({

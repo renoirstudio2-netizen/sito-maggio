@@ -235,5 +235,11 @@ async function esegui(richiesta: NextRequest) {
     else risultati.push({ id: voce.id, errore: esito.errore })
   }
 
+  // P28: le correzioni ripetute diventano proposte da approvare.
+  for (const organizzazione of [...new Set((preventivi ?? []).map((voce) => voce.organization_id!))]) {
+    const { generaProposteDaCorrezioni } = await import('@/lib/impara/correzioni')
+    await generaProposteDaCorrezioni(organizzazione)
+  }
+
   return NextResponse.json({ pianificati, testiScritti, inviati, risultati })
 }

@@ -8,6 +8,7 @@ import {
   BookOpen,
   ChevronLeft,
   FileText,
+  GraduationCap,
   Home,
   MailCheck,
   Inbox,
@@ -32,6 +33,7 @@ const VOCI = [
   { href: '/knowledge', etichetta: 'Memoria aziendale', icona: BookOpen },
   { href: '/followups', etichetta: 'Follow-up', icona: MailCheck },
   { href: '/uscita', etichetta: 'Uscita', icona: Send },
+  { href: '/impara', etichetta: 'Impara', icona: GraduationCap },
 ]
 
 const IMPOSTAZIONI = { href: '/settings', etichetta: 'Impostazioni', icona: Settings }

@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { normalizza } from '@/lib/ai/abbinamento'
 import { clientAdmin } from '@/lib/db/admin'
+import { registraCorrezione } from '@/lib/impara/correzioni'
 
 export type Rischio = 'basso' | 'medio' | 'alto'
 
@@ -673,6 +674,17 @@ const updateQuoteLine: Definizione = {
     await scriviLog(contesto, 'riga_modificata_da_agente', 'quote_lines', voce.id, {
       da: { qty: voce.qty, prezzo: voce.unit_price_cents },
       a: { qty: nuovaQty, prezzo: nuovoPrezzo },
+    })
+
+    // P28: la correzione diventa un segnale per le proposte future.
+    await registraCorrezione({
+      organizzazioneId: contesto.organizzazioneId,
+      utenteId: contesto.utenteId,
+      entita: 'quote_lines',
+      entitaId: voce.id,
+      campo: `prezzo ${voce.description}`,
+      prima: String(voce.unit_price_cents),
+      dopo: String(nuovoPrezzo),
     })
 
     return {

@@ -1134,6 +1134,144 @@ export type Database = {
         }
         Relationships: []
       }
+      public_quote_links: {
+        Row: {
+        id: string
+        organization_id: string
+        quote_id: string
+        token: string
+        expires_at: string | null
+        revoked_at: string | null
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        quote_id: string
+        token: string
+        expires_at?: string | null
+        revoked_at?: string | null
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        quote_id?: string | null
+        token?: string | null
+        expires_at?: string | null
+        revoked_at?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      public_quote_events: {
+        Row: {
+        id: string
+        organization_id: string
+        link_id: string
+        tipo: string
+        opzione: string | null
+        nome: string | null
+        testo: string | null
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        link_id: string
+        tipo: string
+        opzione?: string | null
+        nome?: string | null
+        testo?: string | null
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        link_id?: string | null
+        tipo?: string | null
+        opzione?: string | null
+        nome?: string | null
+        testo?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      correction_events: {
+        Row: {
+        id: string
+        organization_id: string
+        user_id: string | null
+        entita: string
+        entita_id: string | null
+        campo: string
+        prima: string | null
+        dopo: string | null
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        user_id?: string | null
+        entita: string
+        entita_id?: string | null
+        campo: string
+        prima?: string | null
+        dopo?: string | null
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        user_id?: string | null
+        entita?: string | null
+        entita_id?: string | null
+        campo?: string | null
+        prima?: string | null
+        dopo?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
+      learning_proposals: {
+        Row: {
+        id: string
+        organization_id: string
+        tipo: string
+        descrizione: string
+        payload: Json
+        esempi: Json
+        occorrenze: number
+        stato: string
+        snooze_until: string | null
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        tipo: string
+        descrizione: string
+        payload?: Json
+        esempi?: Json
+        occorrenze?: number
+        stato?: string
+        snooze_until?: string | null
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        tipo?: string | null
+        descrizione?: string | null
+        payload?: Json | null
+        esempi?: Json | null
+        occorrenze?: number | null
+        stato?: string | null
+        snooze_until?: string | null
+        created_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: {
