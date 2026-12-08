@@ -9,9 +9,11 @@ import {
   ChevronLeft,
   FileText,
   Home,
+  MailCheck,
   Inbox,
   LogOut,
   PanelLeft,
+  Send,
   Settings,
   Users,
   Waypoints,
@@ -28,6 +30,8 @@ const VOCI = [
   { href: '/pipeline', etichetta: 'Trattative', icona: Waypoints },
   { href: '/customers', etichetta: 'Clienti', icona: Users },
   { href: '/knowledge', etichetta: 'Memoria aziendale', icona: BookOpen },
+  { href: '/followups', etichetta: 'Follow-up', icona: MailCheck },
+  { href: '/uscita', etichetta: 'Uscita', icona: Send },
 ]
 
 const IMPOSTAZIONI = { href: '/settings', etichetta: 'Impostazioni', icona: Settings }

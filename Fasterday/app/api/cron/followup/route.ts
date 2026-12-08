@@ -72,7 +72,66 @@ async function esegui(richiesta: NextRequest) {
   }
 
 
-  // 2. Testo dei richiami arrivati a scadenza.
+  // 1bis. Sequenze (P22): chi è in coda diventa un follow-up da approvare.
+  const { data: inCoda } = await admin
+    .from('sequence_enrollments')
+    .select('id, sequence_id, quote_id, step, next_at, organization_id')
+    .eq('status', 'attivo')
+    .lte('next_at', adesso.toISOString())
+    .limit(20)
+
+  for (const iscrizione of inCoda ?? []) {
+    const { data: passo } = await admin
+      .from('sequence_steps')
+      .select('body, position, delay_days')
+      .eq('sequence_id', iscrizione.sequence_id)
+      .eq('position', iscrizione.step)
+      .maybeSingle()
+
+    if (!passo) {
+      await admin
+        .from('sequence_enrollments')
+        .update({ status: 'completato' })
+        .eq('id', iscrizione.id)
+      continue
+    }
+
+    const { data: esistente } = await admin
+      .from('followups')
+      .select('id')
+      .eq('quote_id', iscrizione.quote_id)
+      .eq('status', 'pending')
+      .maybeSingle()
+
+    if (!esistente) {
+      await admin.from('followups').insert({
+        organization_id: iscrizione.organization_id ?? null,
+        quote_id: iscrizione.quote_id,
+        due_at: new Date().toISOString(),
+        draft_body: passo.body,
+        status: 'pending',
+      })
+    }
+
+    const prossimo = iscrizione.step + 1
+    const { data: passoDopo } = await admin
+      .from('sequence_steps')
+      .select('delay_days')
+      .eq('sequence_id', iscrizione.sequence_id)
+      .eq('position', prossimo)
+      .maybeSingle()
+
+    await admin
+      .from('sequence_enrollments')
+      .update({
+        step: prossimo,
+        status: passoDopo ? 'attivo' : 'completato',
+        next_at: passoDopo
+          ? new Date(Date.now() + passoDopo.delay_days * 86_400_000).toISOString()
+          : null,
+      })
+      .eq('id', iscrizione.id)
+  }
   const { data: daScrivere } = await admin
     .from('followups')
     .select('id, quote_id, organization_id, due_at')
