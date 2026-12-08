@@ -108,6 +108,12 @@ export default async function PaginaPreventivo({ params }: { params: Promise<{ i
         <Badge semaforo={semaforo} />
         <Chip tono="neutro">{preventivo.status}</Chip>
         <Link
+          href={`/quotes/${preventivo.id}/editor`}
+          className="inline-flex h-9 items-center rounded-pill border border-line bg-surface px-4 text-meta font-medium text-ink"
+        >
+          Editor
+        </Link>
+        <Link
           href={'/quotes/' + preventivo.id + '/compose'}
           className="inline-flex h-9 items-center rounded-pill bg-ink px-4 text-meta font-medium text-surface"
         >
