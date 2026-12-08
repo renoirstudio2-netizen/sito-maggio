@@ -22,6 +22,8 @@ export type PortaSincronizzazione = {
   ): Promise<void>
   creaRichiesta(messaggio: MessaggioEmail): Promise<string>
   statoThread(threadId: string): Promise<StatoThread>
+  /** P20: legge la risposta e decide se spostare la trattativa. */
+  valutaRisposta?(messaggio: MessaggioEmail): Promise<void>
   rispostaCliente(threadId: string, azione: { annullaFollowup: boolean; spostaInNegoziazione: boolean; notifica: string }): Promise<void>
 }
 
@@ -80,6 +82,8 @@ export async function sincronizza(dati: {
         spostaInNegoziazione: azione.spostaInNegoziazione,
         notifica: azione.notifica,
       })
+      // P20: la risposta può anche far vincere o perdere la trattativa.
+      await dati.porta.valutaRisposta?.(messaggio)
       await dati.porta.salvaMessaggio(messaggio, {
         richiesta: false,
         requestId: null,

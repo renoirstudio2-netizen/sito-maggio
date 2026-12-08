@@ -590,7 +590,309 @@ const draftEmail: Definizione = {
   },
 }
 
-/* ------------------------------------------------ REGISTRO ED ESECUZIONE */
+const updateQuoteLine: Definizione = {
+  nome: 'update_quote_line',
+  descrizione: 'Cambia quantità o prezzo di una riga di preventivo, con i totali ricalcolati.',
+  rischio: 'medio',
+  schema: z.object({
+    preventivo: z.string().uuid(),
+    riga: z.number().int().min(0),
+    quantita: z.number().min(0).optional(),
+    prezzoCents: z.number().int().min(0).optional(),
+  }),
+  async esegui(contesto, argomenti) {
+    const { preventivo, riga, quantita, prezzoCents } = argomenti as {
+      preventivo: string
+      riga: number
+      quantita?: number
+      prezzoCents?: number
+    }
+    const admin = clientAdmin()
+
+    const { data: quote } = await admin
+      .from('quotes')
+      .select('id, status')
+      .eq('id', preventivo)
+      .eq('organization_id', contesto.organizzazioneId)
+      .maybeSingle()
+
+    if (!quote) return { testo: 'Preventivo non trovato.', dati: { ok: false } }
+    if (quote.status === 'sent' || quote.status === 'accepted') {
+      return {
+        testo: 'Il preventivo è già partito: non si tocca, va creata una nuova versione.',
+        dati: { ok: false },
+      }
+    }
+
+    const { data: righe } = await admin
+      .from('quote_lines')
+      .select('id, description, qty, unit_price_cents, position')
+      .eq('quote_id', preventivo)
+      .order('position')
+
+    const voce = (righe ?? [])[riga]
+    if (!voce) return { testo: `La riga ${riga + 1} non esiste.`, dati: { ok: false } }
+
+    const nuovaQty = quantita ?? Number(voce.qty)
+    const nuovoPrezzo = prezzoCents ?? voce.unit_price_cents
+    const totale = Math.round(nuovaQty * nuovoPrezzo)
+
+    await admin
+      .from('quote_lines')
+      .update({
+        qty: nuovaQty,
+        unit_price_cents: nuovoPrezzo,
+        line_total_cents: totale,
+        source: { ...(voce as unknown as { source?: Record<string, unknown> }).source, modificato_da: 'agente' } as never,
+      })
+      .eq('id', voce.id)
+
+    const totalePreventivo = (righe ?? []).reduce((somma, corrente) => {
+      const qt = corrente.id === voce.id ? nuovaQty : Number(corrente.qty)
+      const prezzo = corrente.id === voce.id ? nuovoPrezzo : corrente.unit_price_cents
+      return somma + Math.round(qt * prezzo)
+    }, 0)
+
+    await admin
+      .from('quotes')
+      .update({ subtotal_cents: totalePreventivo, total_cents: totalePreventivo })
+      .eq('id', preventivo)
+
+    await scriviLog(contesto, 'riga_modificata_da_agente', 'quote_lines', voce.id, {
+      da: { qty: voce.qty, prezzo: voce.unit_price_cents },
+      a: { qty: nuovaQty, prezzo: nuovoPrezzo },
+    })
+
+    return {
+      testo: `Riga ${riga + 1} «${voce.description}»: ${nuovaQty} × ${euro(nuovoPrezzo)} = ${euro(totale)}. Totale preventivo ${euro(totalePreventivo)}.`,
+      dati: { ok: true, totalePreventivo },
+      azioni: [{ etichetta: 'Apri preventivo', href: `/quotes/${preventivo}` }],
+      proposta: {
+        prima: `${voce.qty} × ${euro(voce.unit_price_cents)}`,
+        dopo: `${nuovaQty} × ${euro(nuovoPrezzo)}`,
+      },
+    }
+  },
+}
+
+const linkCustomer: Definizione = {
+  nome: 'link_customer',
+  descrizione: 'Aggancia una richiesta al cliente giusto.',
+  rischio: 'basso',
+  schema: z.object({ richiesta: z.string().uuid(), cliente: z.string().min(1) }),
+  async esegui(contesto, argomenti) {
+    const { richiesta, cliente } = argomenti as { richiesta: string; cliente: string }
+    const admin = clientAdmin()
+    const clienti = await nomiClienti(contesto.organizzazioneId)
+    const trovato = [...clienti.entries()].find(([, nome]) =>
+      normalizza(nome).includes(normalizza(cliente)),
+    )
+    if (!trovato) return { testo: `Cliente «${cliente}» non trovato.`, dati: { ok: false } }
+
+    await admin
+      .from('requests')
+      .update({ customer_id: trovato[0] })
+      .eq('id', richiesta)
+      .eq('organization_id', contesto.organizzazioneId)
+
+    await admin
+      .from('opportunities')
+      .update({ customer_id: trovato[0] })
+      .eq('request_id', richiesta)
+      .eq('organization_id', contesto.organizzazioneId)
+
+    return {
+      testo: `Richiesta agganciata a ${trovato[1]}.`,
+      dati: { ok: true, cliente: trovato[1] },
+      azioni: [{ etichetta: 'Apri richieste', href: '/requests' }],
+    }
+  },
+}
+
+const applyDiscount: Definizione = {
+  nome: 'apply_discount',
+  descrizione: 'Imposta lo sconto abituale di un cliente (percentuale) per i prossimi preventivi.',
+  rischio: 'alto',
+  schema: z.object({ cliente: z.string().min(1), percentuale: z.number().min(0).max(60) }),
+  async esegui(contesto, argomenti) {
+    const { cliente, percentuale } = argomenti as { cliente: string; percentuale: number }
+    const admin = clientAdmin()
+    const clienti = await nomiClienti(contesto.organizzazioneId)
+    const trovato = [...clienti.entries()].find(([, nome]) =>
+      normalizza(nome).includes(normalizza(cliente)),
+    )
+    if (!trovato) return { testo: `Cliente «${cliente}» non trovato.`, dati: { ok: false } }
+
+    const bps = Math.round(percentuale * 100)
+
+    const { data: esistenti } = await admin
+      .from('pricing_rules')
+      .select('id, params')
+      .eq('organization_id', contesto.organizzazioneId)
+      .eq('type', 'customer_discount')
+      .limit(50)
+
+    const regola = (esistenti ?? []).find(
+      (voce) => (voce.params as { customer_id?: string } | null)?.customer_id === trovato[0],
+    )
+
+    if (regola) {
+      await admin
+        .from('pricing_rules')
+        .update({ params: { customer_id: trovato[0], discount_bps: bps } as never, active: true })
+        .eq('id', regola.id)
+    } else {
+      await admin.from('pricing_rules').insert({
+        organization_id: contesto.organizzazioneId,
+        type: 'customer_discount',
+        params: { customer_id: trovato[0], discount_bps: bps } as never,
+        priority: 100,
+        active: true,
+      })
+    }
+
+    await scriviLog(contesto, 'sconto_cliente_da_agente', 'pricing_rules', regola?.id ?? null, {
+      cliente: trovato[1],
+      percentuale,
+    })
+
+    return {
+      testo: `Sconto ${percentuale}% impostato per ${trovato[1]}.`,
+      dati: { ok: true, cliente: trovato[1], percentuale },
+      azioni: [{ etichetta: 'Regole', href: '/knowledge' }],
+      proposta: { prima: regola ? 'sconto precedente' : 'nessuno sconto', dopo: `${percentuale}%` },
+    }
+  },
+}
+
+const createFollowupSequence: Definizione = {
+  nome: 'create_followup_sequence',
+  descrizione: 'Programma i richiami per i preventivi inviati e senza risposta.',
+  rischio: 'medio',
+  schema: z.object({ giorni: z.array(z.number().int().min(1).max(60)).min(1).max(5).optional() }),
+  async esegui(contesto, argomenti) {
+    const { giorni } = argomenti as { giorni?: number[] }
+    const admin = clientAdmin()
+    const passi = giorni ?? [3, 7]
+
+    const { data: preventivi } = await admin
+      .from('quotes')
+      .select('id, sent_at')
+      .eq('organization_id', contesto.organizzazioneId)
+      .eq('status', 'sent')
+      .not('sent_at', 'is', null)
+      .limit(50)
+
+    let creati = 0
+    for (const preventivo of preventivi ?? []) {
+      const { data: esistente } = await admin
+        .from('followups')
+        .select('id')
+        .eq('quote_id', preventivo.id)
+        .eq('status', 'pending')
+        .maybeSingle()
+      if (esistente) continue
+
+      await admin.from('followups').insert({
+        organization_id: contesto.organizzazioneId,
+        quote_id: preventivo.id,
+        due_at: new Date(
+          new Date(preventivo.sent_at!).getTime() + passi[0] * 86_400_000,
+        ).toISOString(),
+        status: 'pending',
+      })
+      creati += 1
+    }
+
+    return {
+      testo: `${creati} richiami programmati (${passi.join(' e ')} giorni). Restano da approvare.`,
+      dati: { ok: true, creati, giorni: passi },
+      azioni: [{ etichetta: 'Follow-up', href: '/followups' }],
+    }
+  },
+}
+
+const pauseSequence: Definizione = {
+  nome: 'pause_sequence',
+  descrizione: 'Mette in pausa i richiami in attesa, per un cliente o per tutti.',
+  rischio: 'medio',
+  schema: z.object({ cliente: z.string().optional() }),
+  async esegui(contesto, argomenti) {
+    const { cliente } = argomenti as { cliente?: string }
+    const admin = clientAdmin()
+
+    const { data: inAttesa } = await admin
+      .from('followups')
+      .select('id, quote_id')
+      .eq('organization_id', contesto.organizzazioneId)
+      .eq('status', 'pending')
+
+    let daFermare = inAttesa ?? []
+
+    if (cliente) {
+      const clienti = await nomiClienti(contesto.organizzazioneId)
+      const trovato = [...clienti.entries()].find(([, nome]) =>
+        normalizza(nome).includes(normalizza(cliente)),
+      )
+      if (!trovato) return { testo: `Cliente «${cliente}» non trovato.`, dati: { ok: false } }
+
+      const { data: trattative } = await admin
+        .from('opportunities')
+        .select('id')
+        .eq('organization_id', contesto.organizzazioneId)
+        .eq('customer_id', trovato[0])
+
+      const ids = (trattative ?? []).map((voce) => voce.id)
+      const { data: quoteCliente } = ids.length
+        ? await admin.from('quotes').select('id').in('opportunity_id', ids)
+        : { data: [] as Array<{ id: string }> }
+
+      const ammessi = new Set((quoteCliente ?? []).map((voce) => voce.id))
+      daFermare = daFermare.filter((voce) => ammessi.has(voce.quote_id))
+    }
+
+    for (const voce of daFermare) {
+      await admin.from('followups').update({ status: 'skipped' }).eq('id', voce.id)
+    }
+
+    return {
+      testo: `${daFermare.length} richiami in pausa${cliente ? ` per ${cliente}` : ''}.`,
+      dati: { ok: true, fermati: daFermare.length },
+      azioni: [{ etichetta: 'Follow-up', href: '/followups' }],
+    }
+  },
+}
+
+const getMailThread: Definizione = {
+  nome: 'get_mail_thread',
+  descrizione: 'Legge le ultime email di un cliente (oggetto, data, mittente).',
+  rischio: 'basso',
+  schema: z.object({ cliente: z.string().min(1) }),
+  async esegui(contesto, argomenti) {
+    const { cliente } = argomenti as { cliente: string }
+    const admin = clientAdmin()
+    const { data } = await admin
+      .from('mail_messages')
+      .select('subject, from_email, received_at, is_request')
+      .eq('organization_id', contesto.organizzazioneId)
+      .ilike('from_email', `%${cliente}%`)
+      .order('received_at', { ascending: false })
+      .limit(10)
+
+    return {
+      testo: (data ?? []).length
+        ? (data ?? [])
+            .map(
+              (voce) =>
+                `${voce.received_at.slice(0, 10)} · ${voce.from_email} · ${voce.subject ?? 'senza oggetto'}`,
+            )
+            .join('\n')
+        : `Nessuna email da «${cliente}».`,
+      dati: data ?? [],
+      azioni: [{ etichetta: 'Richieste', href: '/requests' }],
+    }
+  },
+}
 
 export const REGISTRO: Definizione[] = [
   searchOpportunities,
@@ -603,8 +905,14 @@ export const REGISTRO: Definizione[] = [
   getActivityLog,
   describeApp,
   updateOpportunityStage,
+  updateQuoteLine,
   updatePriceEntry,
   draftEmail,
+  linkCustomer,
+  applyDiscount,
+  createFollowupSequence,
+  pauseSequence,
+  getMailThread,
 ]
 
 export function trovaTool(nome: string): Definizione | undefined {

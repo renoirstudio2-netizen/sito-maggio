@@ -47,6 +47,32 @@ export default async function PaginaTrattative() {
         .order('created_at', { ascending: false })
     : { data: [] as Array<{ id: string; opportunity_id: string; status: string }> }
 
+  // P20: le mosse recenti decise da Fasterday, per il badge e per Annulla.
+  const { data: mosse } = elenco.length
+    ? await supabase
+        .from('opportunity_moves')
+        .select('id, opportunity_id, a_stage, motivo, automatico, created_at')
+        .eq('organization_id', org)
+        .eq('annullata', false)
+        .gte('created_at', new Date(Date.now() - 7 * 86_400_000).toISOString())
+        .order('created_at', { ascending: false })
+    : { data: [] as Array<{ id: string; opportunity_id: string; a_stage: string; motivo: string; automatico: boolean }> }
+
+  const mossaPerOpportunita = new Map<
+    string,
+    { id: string; fase: string; motivo: string; automatico: boolean }
+  >()
+  for (const mossa of mosse ?? []) {
+    if (!mossaPerOpportunita.has(mossa.opportunity_id)) {
+      mossaPerOpportunita.set(mossa.opportunity_id, {
+        id: mossa.id,
+        fase: mossa.a_stage,
+        motivo: mossa.motivo ?? '',
+        automatico: mossa.automatico,
+      })
+    }
+  }
+
   const ultimoPreventivo = new Map<string, string>()
   for (const preventivo of preventivi ?? []) {
     if (!ultimoPreventivo.has(preventivo.opportunity_id)) {
@@ -64,6 +90,7 @@ export default async function PaginaTrattative() {
       Math.floor((Date.now() - new Date(voce.updated_at).getTime()) / 86_400_000),
     ),
     preventivoId: ultimoPreventivo.get(voce.id) ?? null,
+    mossa: mossaPerOpportunita.get(voce.id) ?? null,
   }))
 
   const totaleAperto = schede

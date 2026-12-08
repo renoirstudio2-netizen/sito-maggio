@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react'
 
 import { formattaEuro } from '@/lib/format'
 
-import { cambiaFase, type Fase } from '@/app/(app)/pipeline/actions'
+import { annullaMovimento, cambiaFase, type Fase } from '@/app/(app)/pipeline/actions'
 
 export type SchedaTrattativa = {
   id: string
@@ -14,6 +14,8 @@ export type SchedaTrattativa = {
   fase: Fase
   giorniFermo: number
   preventivoId: string | null
+  /** P20: se c'è, la mossa l'ha decisa Fasterday e si può annullare. */
+  mossa?: { id: string; fase: string; motivo: string; automatico: boolean } | null
 }
 
 const COLONNE: Array<{ fase: Fase; titolo: string }> = [
@@ -156,6 +158,39 @@ export function Kanban({ trattative }: { trattative: SchedaTrattativa[] }) {
                       ) : null}
                       <span className="text-meta text-ink-3">fermo da {scheda.giorniFermo}g</span>
                     </div>
+
+                    {scheda.mossa ? (
+                      <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">
+                        <span
+                          className={`rounded-pill px-2 py-0.5 text-meta ${
+                            scheda.mossa.automatico
+                              ? 'bg-[#34C759]/12 text-[#207B37]'
+                              : 'bg-[#FF9500]/12 text-[#9E5C00]'
+                          }`}
+                          title={scheda.mossa.motivo}
+                        >
+                          {scheda.mossa.automatico ? 'Spostata da Fasterday' : 'Fasterday propone'}
+                        </span>
+                        {scheda.mossa.automatico ? (
+                          <form
+                            action={async () => {
+                              await annullaMovimento(scheda.mossa!.id)
+                            }}
+                          >
+                            <button
+                              type="submit"
+                              className="text-meta text-ink-2 underline decoration-ink-3 underline-offset-2"
+                            >
+                              Annulla
+                            </button>
+                          </form>
+                        ) : (
+                          <span className="text-meta text-ink-3">
+                            conferma spostandola a mano
+                          </span>
+                        )}
+                      </div>
+                    ) : null}
                   </article>
                 ))
               )}

@@ -532,6 +532,8 @@ export type Database = {
         created_at: string
         updated_at: string
         retention_months: number | null
+        stage_automation: Json
+        confidence_threshold: number
         }
         Insert: {
         id?: string
@@ -542,6 +544,8 @@ export type Database = {
         created_at?: string
         updated_at?: string
         retention_months?: number | null
+        stage_automation?: Json
+        confidence_threshold?: number
         }
         Update: {
         id?: string | null
@@ -552,6 +556,8 @@ export type Database = {
         created_at?: string | null
         updated_at?: string | null
         retention_months?: number | null
+        stage_automation?: Json | null
+        confidence_threshold?: number | null
         }
         Relationships: []
       }
@@ -867,6 +873,48 @@ export type Database = {
         pinned?: boolean | null
         created_at?: string | null
         updated_at?: string | null
+        }
+        Relationships: []
+      }
+      opportunity_moves: {
+        Row: {
+        id: string
+        organization_id: string
+        opportunity_id: string
+        da_stage: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost' | null
+        a_stage: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost'
+        motivo: string
+        fonte: string
+        confidenza: number | null
+        automatico: boolean
+        annullata: boolean
+        created_at: string
+        }
+        Insert: {
+        id?: string
+        organization_id: string
+        opportunity_id: string
+        da_stage?: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost' | null
+        a_stage: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost'
+        motivo?: string
+        fonte?: string
+        confidenza?: number | null
+        automatico?: boolean
+        annullata?: boolean
+        created_at?: string
+        }
+        Update: {
+        id?: string | null
+        organization_id?: string | null
+        opportunity_id?: string | null
+        da_stage?: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost' | null
+        a_stage?: 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' | 'lost' | null
+        motivo?: string | null
+        fonte?: string | null
+        confidenza?: number | null
+        automatico?: boolean | null
+        annullata?: boolean | null
+        created_at?: string | null
         }
         Relationships: []
       }

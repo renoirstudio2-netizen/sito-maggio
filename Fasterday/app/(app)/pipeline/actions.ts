@@ -9,6 +9,18 @@ export type Fase = 'new' | 'in_progress' | 'quote_sent' | 'negotiation' | 'won' 
 
 export type Risultato = { ok: boolean; errore?: string }
 
+/** P20 · Annulla uno spostamento deciso da Fasterday. */
+export async function annullaMovimento(moveId: string): Promise<Risultato> {
+  const sessione = await sessioneCorrente()
+  if (sessione.stato !== 'ok') return { ok: false, errore: 'Sessione non valida.' }
+
+  const { annullaSpostamento } = await import('@/lib/pipeline/muovi')
+  const esito = await annullaSpostamento(sessione.organizzazione.id, moveId)
+
+  revalidatePath('/pipeline')
+  return esito.ok ? { ok: true } : { ok: false, errore: 'Spostamento non trovato.' }
+}
+
 /**
  * Sposta una trattativa di colonna (drag and drop o menu).
  * Se finisce in «persa» accetta il motivo, che serve alla dashboard.

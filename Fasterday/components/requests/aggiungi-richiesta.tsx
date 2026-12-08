@@ -120,24 +120,25 @@ export function AggiungiRichiesta() {
     setInCorso(true)
     setErrore(null)
 
-    const ammessi = /\.(txt|md|csv|eml)$/i
-    const testi: string[] = []
-    const scartati: string[] = []
+    const letti: string[] = []
+    const problemi: string[] = []
 
     for (const file of Array.from(files)) {
-      if (!ammessi.test(file.name)) {
-        scartati.push(file.name)
+      const modulo = new FormData()
+      modulo.append('file', file)
+
+      const risposta = await fetch('/api/richieste/file', { method: 'POST', body: modulo })
+      const dati = (await risposta.json()) as { testo?: string; errore?: string; letto?: boolean }
+
+      if (!risposta.ok || !dati.letto || !dati.testo) {
+        problemi.push(`${file.name}: ${dati.errore ?? 'non leggibile'}`)
         continue
       }
-      testi.push(await file.text())
+      letti.push(dati.testo)
     }
 
-    setTesto((prima) => [prima, ...testi].filter(Boolean).join('\n\n'))
-    if (scartati.length) {
-      setErrore(
-        `Testo letto da ${testi.length} file. Non ancora supportati: ${scartati.join(', ')} (PDF, Excel, Word e immagini arrivano con il mappatore).`,
-      )
-    }
+    setTesto((prima) => [prima, ...letti].filter(Boolean).join('\n\n'))
+    if (problemi.length) setErrore(problemi.join(' · '))
     setInCorso(false)
   }
 
@@ -200,11 +201,11 @@ export function AggiungiRichiesta() {
               <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-card border border-dashed border-line bg-ink/[0.02] p-6 text-center">
                 <Upload size={20} strokeWidth={1.5} className="text-ink-3" aria-hidden />
                 <span className="text-base text-ink">Trascina qui i file, o clicca</span>
-                <span className="text-meta text-ink-3">TXT, MD, CSV, EML per ora</span>
+                <span className="text-meta text-ink-3">PDF, Excel, Word, TXT, CSV, EML</span>
                 <input
                   type="file"
                   multiple
-                  accept=".txt,.md,.csv,.eml"
+                  accept=".pdf,.xlsx,.xls,.docx,.txt,.md,.csv,.eml"
                   onChange={(evento) => void carica(evento.target.files)}
                   className="hidden"
                 />

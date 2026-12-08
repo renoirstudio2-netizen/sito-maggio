@@ -203,5 +203,39 @@ export function portaSupabase(
         diff: { threadId, notifica: azione.notifica },
       })
     },
+
+    /**
+     * P20: la risposta del cliente può spostare la trattativa.
+     * Si passa dall'opportunità collegata al thread, mai da un ID indovinato.
+     */
+    async valutaRisposta(messaggio) {
+      const { data: collegati } = await admin
+        .from('mail_messages')
+        .select('linked_request_id')
+        .eq('mail_account_id', accountId)
+        .eq('thread_id', messaggio.threadId)
+        .not('linked_request_id', 'is', null)
+        .limit(1)
+
+      const requestId = collegati?.[0]?.linked_request_id ?? null
+      if (!requestId) return
+
+      const { data: opportunita } = await admin
+        .from('opportunities')
+        .select('id')
+        .eq('organization_id', organizzazioneId)
+        .eq('request_id', requestId)
+        .maybeSingle()
+
+      if (!opportunita) return
+
+      const { valutaRispostaCliente } = await import('@/lib/pipeline/muovi')
+      await valutaRispostaCliente({
+        organizzazioneId,
+        opportunitaId: opportunita.id,
+        testo: messaggio.bodyText,
+        fonte: `email ${messaggio.from.email}`,
+      })
+    },
   } as PortaSincronizzazione
 }
