@@ -27,8 +27,8 @@ const PREDEFINITI: Record<Compito, string> = {
   agent: 'nvidia/nemotron-3-ultra-550b-a55b:free',
   extract: 'nvidia/nemotron-3-ultra-550b-a55b:free',
   write: 'nvidia/nemotron-3-ultra-550b-a55b:free',
-  // Per classificare basta poco e serve veloce.
-  classify: 'google/gemma-4-31b-it:free',
+  // Per classificare serve velocità, ma se è a corto di quota si usa l'Ultra.
+  classify: 'nvidia/nemotron-3-ultra-550b-a55b:free',
 }
 
 /** Usato se il modello scelto non esiste più o è stato ritirato. */
