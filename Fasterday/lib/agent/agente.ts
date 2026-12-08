@@ -7,6 +7,8 @@ export type Passo = {
   strumento: string
   argomenti: Record<string, unknown>
   esito: string
+  /** Dati strutturati per i blocchi visivi della chat. */
+  dati?: unknown
 }
 
 export type RispostaAgente = {
@@ -128,6 +130,7 @@ export async function rispondi(dati: {
       strumento: letto.strumento,
       argomenti: (letto.argomenti ?? {}) as Record<string, unknown>,
       esito: esito.esito.testo,
+      dati: esito.esito.dati,
     })
     risultati.push(`${letto.strumento} → ${esito.esito.testo}`)
 

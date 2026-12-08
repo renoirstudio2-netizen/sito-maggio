@@ -19,6 +19,8 @@ export type Messaggio = {
       descrizione: string
       argomenti: Record<string, unknown>
     } | null
+    /** P18: liste di dati in forma tabellare (es. trattative, listino). */
+    tabelle?: Array<{ titolo: string; righe: Record<string, unknown>[] }> | null
   } | null
   created_at: string
 }
@@ -88,11 +90,15 @@ export function Chat({
     const controller = new AbortController()
     abort.current = controller
 
-    if (!soloRigenera) {
-      setElenco((prima) => [
-        ...prima,
-        { id: `l-${Date.now()}`, role: 'utente', content: pulita, created_at: '' },
-      ])
+    if (!soloRigenera && !soloRisposta) {
+      // Non si aggiunge se l'ultimo è già lo stesso messaggio: evita i doppi.
+      const ultimo = elenco[elenco.length - 1]
+      if (ultimo?.role !== 'utente' || ultimo.content !== pulita) {
+        setElenco((prima) => [
+          ...prima,
+          { id: `l-${Date.now()}`, role: 'utente', content: pulita, created_at: '' },
+        ])
+      }
     }
 
     try {
@@ -112,6 +118,7 @@ export function Chat({
         azioni?: Azione[]
         passi?: Array<{ strumento: string; esito: string }>
         conferma?: Messaggio['strumenti'] extends null ? never : NonNullable<Messaggio['strumenti']>['conferma']
+        tabelle?: Array<{ titolo: string; righe: Record<string, unknown>[] }>
         errore?: string
       }
 
@@ -126,7 +133,11 @@ export function Chat({
           id: `r-${Date.now()}`,
           role: 'agente',
           content: dati.risposta!,
-          strumenti: { passi: dati.passi, conferma: dati.conferma ?? null },
+          strumenti: {
+            passi: dati.passi,
+            conferma: dati.conferma ?? null,
+            tabelle: dati.tabelle ?? null,
+          },
           created_at: '',
         },
       ])
@@ -175,6 +186,7 @@ export function Chat({
   )
 
   // Chat appena aperta dalla home: la domanda c'è già, manca la risposta.
+  // `soloRisposta` evita di duplicare il messaggio già salvato.
   const avviata = React.useRef(false)
   React.useEffect(() => {
     if (avviata.current) return
@@ -182,7 +194,7 @@ export function Chat({
     if (!ultimo) return
     if (ultimo.role === 'utente') {
       avviata.current = true
-      void invia(ultimo.content, false, true)
+      void invia(ultimo.content, true, true)
     }
   }, [elenco])
 
@@ -292,6 +304,40 @@ export function Chat({
               >
                 {messaggio.content}
               </div>
+
+              {messaggio.strumenti?.tabelle?.length ? (
+                messaggio.strumenti.tabelle.map((tabella) => (
+                  <div key={tabella.titolo} className="mt-2 overflow-x-auto rounded-card border border-line bg-surface">
+                    <p className="px-3 pt-2 text-meta text-ink-3">{tabella.titolo}</p>
+                    <table className="w-full text-meta">
+                      <thead className="bg-ink/[0.03]">
+                        <tr>
+                          {tabella.righe[0] ? (
+                            Object.keys(tabella.righe[0]).map((colonna) => (
+                              <th key={colonna} className="px-3 py-1 text-left font-medium text-ink-2">
+                                {colonna.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ')}
+                              </th>
+                            ))
+                          ) : (
+                            <th className="px-3 py-1 text-left font-medium text-ink-2">—</th>
+                          )}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tabella.righe.map((riga, indice) => (
+                          <tr key={indice} className="border-t border-line/60">
+                            {Object.values(riga).map((cella, colonna) => (
+                              <td key={colonna} className="px-3 py-1 text-ink-2">
+                                {String(cella ?? '')}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ))
+              ) : null}
 
               {messaggio.strumenti?.conferma ? (
                 <div className="mt-2 rounded-card border border-line bg-surface p-3">

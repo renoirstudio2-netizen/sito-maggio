@@ -40,6 +40,38 @@ export default async function PaginaChat({ params }: { params: Promise<{ id: str
       .limit(50),
   ])
 
+  let elencoMessaggi = messaggi ?? []
+
+  /*
+   * Le chat vecchie nascono prima della colonna conversation_id: i messaggi
+   * hanno l'id a null. Se la conversazione risulta vuota si recuperano
+   * quelli dell'utente scritti nel giro di 5 minuti da quando la chat esiste.
+   */
+  if (elencoMessaggi.length === 0 && conversazione) {
+    const { data: orari } = await supabase
+      .from('conversations')
+      .select('created_at, updated_at')
+      .eq('id', id)
+      .maybeSingle()
+
+    if (orari) {
+      const inizio = new Date(new Date(orari.created_at).getTime() - 5 * 60_000).toISOString()
+      const fine = new Date(new Date(orari.updated_at).getTime() + 5 * 60_000).toISOString()
+
+      const { data: recuperati } = await supabase
+        .from('chat_messages')
+        .select('id, role, content, strumenti, created_at')
+        .eq('user_id', sessione.utente.id)
+        .is('conversation_id', null)
+        .gte('created_at', inizio)
+        .lte('created_at', fine)
+        .order('created_at')
+        .limit(50)
+
+      elencoMessaggi = recuperati ?? []
+    }
+  }
+
   return (
     <Chat
       conversazioneId={id}

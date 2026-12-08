@@ -174,11 +174,21 @@ export async function POST(richiesta: NextRequest) {
       .eq('id', conversazioneId)
   }
 
+  // P18 · Se una fase ha restituito una lista, in chat appare come tabella.
+  const tabelle = esito.passi
+    .filter((passo) => Array.isArray(passo.dati))
+    .slice(0, 1)
+    .map((passo) => ({
+      titolo: passo.strumento.replace(/_/g, ' '),
+      righe: (passo.dati as unknown[]).slice(0, 10) as Record<string, unknown>[],
+    }))
+
   return NextResponse.json({
     conversazione: conversazioneId,
     risposta: esito.testo,
     azioni: esito.azioni,
     passi: esito.passi,
+    tabelle,
     conferma: esito.conferma,
   })
 }

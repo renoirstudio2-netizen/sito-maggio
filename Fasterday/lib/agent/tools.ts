@@ -906,6 +906,85 @@ const getMailThread: Definizione = {
   },
 }
 
+const updateRule: Definizione = {
+  nome: 'update_rule',
+  descrizione: 'Modifica o attiva/disattiva una regola commerciale esistente. Chiede conferma.',
+  rischio: 'alto',
+  schema: z.object({
+    tipo: z
+      .enum(['customer_discount', 'volume_tier', 'shipping', 'surcharge', 'margin_floor'])
+      .optional(),
+    id: z.string().uuid().optional(),
+    percentuale: z.number().min(0).max(100).optional(),
+    attiva: z.boolean().optional(),
+    parametri: z.record(z.string(), z.unknown()).optional(),
+  }),
+  async esegui(contesto, argomenti) {
+    const { tipo, id, percentuale, attiva, parametri } = argomenti as {
+      tipo?: 'customer_discount' | 'volume_tier' | 'shipping' | 'surcharge' | 'margin_floor'
+      id?: string
+      percentuale?: number
+      attiva?: boolean
+      parametri?: Record<string, unknown>
+    }
+    const admin = clientAdmin()
+
+    let trovata = id ? { id } : null
+    if (!trovata && tipo) {
+      const { data } = await admin
+        .from('pricing_rules')
+        .select('id, params, active')
+        .eq('organization_id', contesto.organizzazioneId)
+        .eq('type', tipo)
+        .order('priority')
+        .limit(1)
+      trovata = (data ?? [])[0] ?? null
+    }
+
+    if (!trovata) {
+      return { testo: 'Non ho trovato la regola da aggiornare.', dati: { ok: false } }
+    }
+
+    const { data: regola } = await admin
+      .from('pricing_rules')
+      .select('id, type, params, active')
+      .eq('id', trovata.id)
+      .eq('organization_id', contesto.organizzazioneId)
+      .maybeSingle()
+
+    if (!regola) return { testo: 'Regola non trovata.', dati: { ok: false } }
+
+    const nuovi: Record<string, unknown> = {
+      ...((regola.params ?? {}) as Record<string, unknown>),
+      ...(parametri ?? {}),
+    }
+    if (percentuale !== undefined) nuovi.discount_bps = Math.round(percentuale * 100)
+
+    await admin
+      .from('pricing_rules')
+      .update({ params: nuovi as never, active: attiva ?? regola.active })
+      .eq('id', regola.id)
+      .eq('organization_id', contesto.organizzazioneId)
+
+    await scriviLog(contesto, 'regola_modificata_da_agente', 'pricing_rules', regola.id, {
+      tipo: regola.type,
+      prima: regola.params,
+      dopo: nuovi,
+      attiva: attiva ?? regola.active,
+    })
+
+    return {
+      testo: `Regola ${regola.type} aggiornata${attiva !== undefined ? (attiva ? ' e riattivata' : ' e disattivata') : ''}.`,
+      dati: { ok: true, tipo: regola.type, prima: regola.params, dopo: nuovi },
+      azioni: [{ etichetta: 'Regole', href: '/knowledge' }],
+      proposta: {
+        prima: JSON.stringify(regola.params),
+        dopo: JSON.stringify(nuovi),
+      },
+    }
+  },
+}
+
 export const REGISTRO: Definizione[] = [
   searchOpportunities,
   pipelineStats,
@@ -919,6 +998,7 @@ export const REGISTRO: Definizione[] = [
   updateOpportunityStage,
   updateQuoteLine,
   updatePriceEntry,
+  updateRule,
   draftEmail,
   linkCustomer,
   applyDiscount,
