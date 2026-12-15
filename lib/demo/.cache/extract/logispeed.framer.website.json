@@ -1,0 +1,50 @@
+{
+  "versione": 1,
+  "dominio": "logispeed.framer.website",
+  "creato_il": "2026-12-04T13:04:58.407Z",
+  "valore": {
+    "config": {
+      "slug": "logispeed",
+      "domain": "logispeed.framer.website",
+      "status": "bozza",
+      "created_at": "2026-12-04T13:04:58.404Z",
+      "client": {
+        "name": "Logispeed Trasporti",
+        "tagline": "Trasporti e Logistica Logispeed.",
+        "description": "Trasporti e Logistica Logispeed. Colleghiamo l'Europa all'Africa senza alcun limite.",
+        "highlights": [
+          "2 5 +",
+          "Anni di attività",
+          "4 2 , 0 0 0 +"
+        ],
+        "sources": [
+          "https://logispeed.framer.website/"
+        ],
+        "logo": {
+          "path": "/demo/logispeed/logo.png",
+          "width": 1290,
+          "height": 285
+        },
+        "colors": {
+          "primary": "#fc2e00",
+          "onPrimary": "#111111"
+        }
+      }
+    },
+    "testo": {
+      "valore": "Diamo i numeri 25+ Anni di attività 42,000+ Spedizione effettuate 4.9 Recensione media \"Logispeed è l'unica azienda, che mi fa stare sicuro quando spedisco per il Marocco\" Karim Chiama Ora - Ritiro a domicilio Veniamo fino a casa tua per ritirare i pacchi da spedire in Marocco. Spediamo in tutto il mondo Non solo in Nord Africa, anche in tutto il resto del mondo. Assicurazione su ogni pacco. La nostra assicurazione è di serie. Copre ogni danno accidentale o eventuale smarrimento. Tracking Spedizioni Tieni traccia delle tue spedizioni in tempo reale. È necessaria una password per accedere. Accedi - Galleria - - - - - - - - - - - - - - - - - - - - In quale città vi trovate? Al momento ci troviamo a Montecatini Terme, in quasi tutte le città del Marocco. A breve apriremo punti vendita anche a Bologna e Torino. Se mi trovi fuori dalla Toscana come posso spedire? Ritiriamo il pacco in tutta Italia,direttamente da casa tua. Senza qualsiasi problema. Quanto costa? Il nostro prezzo per il Marocco è € 2,50 al chilo( Valido solo per i colli sopra i 20 Kg). Se invece il tuo pacco è sotto i 20 Kg, si applica la tariffa fissa di € 50. Medicinali e lettere sono gratuiti. Per le città che non sono Casablanca, si applica una ulteriore tariffa di €10 al prezzo totale. Quanto ci mette la mia merce ad arrivare in Marocco? Mediamente dalla partenza alla consegna in Marocco intercorrono 7 giorni. E per spedire in Italia? Le consegne nazionali, vengono effettuate entro 24/48 ore. Se qualcosa si rompe? Tutta la tua merce è assicurata con noi. In caso di smarrimento e rottura accidentale, copriamo i danni. Come vi posso contattare? Ci trovi su WhatsApp al numero 3205712331. Su TikTok, su Facebook e su Instagram. info@logispeed.it P.IVA: Via G. Matteotti 196A, Pieve a Nievole, 51018. 1 Minuto dal casello autostradale di Montecatini Terme. Socials Instagram Facebook TikTok Logispeed Servizi Clienti Galleria FAQs Create a free website with Framer, the website builder loved by startups, designers and agencies.",
+      "parole": 347,
+      "troncato": false
+    },
+    "fonti": [
+      "https://logispeed.framer.website/"
+    ],
+    "avvisi": [],
+    "profiloExa": null,
+    "marchio": {
+      "origine": "branding",
+      "url": "https://framerusercontent.com/images/nMVjuV5EQvMLRwpnx02jQR5sKfo.png?width=1290&height=285",
+      "filePath": "/Users/amine/Documents/GitHub/sito-maggio/public/demo/logispeed/logo.png"
+    }
+  }
+}

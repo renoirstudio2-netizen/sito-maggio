@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/28thj1nxnjwam.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/_next/static/chunks/151kh-dy2u0j1.js"
+c:"/_next/static/chunks/0yb_petndaktm.js"
+d:"/_next/static/chunks/0cfutsvb8vvn1.js"
+e:I[15469,["$2","$b","$c","$d"],"LoginForm"]
+f:I[5014,["$2","$b","$c","$d"],"default"]
+10:I[97367,["$2"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+18:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/3ptki711xxi-k.css","style"]
+:HL["/_next/static/chunks/36-03txhr2w03.css","style"]
+:HL["/logo.png","image"]
+:HL["/login.jpg","image"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"h-dvh w-full overflow-hidden bg-beige p-3","children":["$","div",null,{"className":"grid h-full min-h-0 min-w-0 grid-cols-1 gap-3 lg:grid-cols-2","children":[["$","section",null,{"className":"flex h-full min-h-0 min-w-0 items-center justify-center rounded-card bg-surface px-6 py-8","children":["$","div",null,{"className":"flex w-fit max-w-full flex-col items-center","children":[["$","img",null,{"src":"/logo.png","alt":"Fasterday","width":186,"height":32,"className":"h-8 w-auto max-w-full object-contain"}],["$","div",null,{"className":"mt-8 w-[340px] max-w-full","children":["$","$Le",null,{}]}],["$","p",null,{"className":"mt-6 w-[340px] max-w-full text-center text-meta leading-relaxed text-ink-2","children":["Proseguendo accetti la nostra"," ",["$","a",null,{"href":"https://www.renoir.site/privacy","target":"_blank","rel":"noopener noreferrer","className":"underline decoration-ink-3 underline-offset-2 hover:text-ink","children":"Privacy Policy"}],", che regola l'uso del servizio"]}],["$","div",null,{"className":"pt-8","children":["$","a",null,{"href":"https://cal.com/amineatrenoir/supporto","target":"_blank","rel":"noopener noreferrer","className":"inline-flex items-center gap-1.5 text-meta text-ink-3 transition hover:text-ink","children":[["$","$Lf",null,{"icon":{"name":"sparkle","size":24,"node":[["path",{"d":"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z","key":"1s2grr"}]]},"size":14,"strokeWidth":1.5,"aria-hidden":true}],"Serve aiuto per accedere?"]}]}]]}]}],["$","section",null,{"className":"relative hidden h-full overflow-hidden rounded-card lg:block","children":["$","img",null,{"src":"/login.jpg","alt":"Ufficio luminoso al mattino","className":"h-full w-full object-cover"}]}]]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/151kh-dy2u0j1.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0yb_petndaktm.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/0cfutsvb8vvn1.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$6"}}]]
+7:[["children",{"s":"login","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ptki711xxi-k.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/36-03txhr2w03.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/28thj1nxnjwam.js","async":true}]],["$","html",null,{"lang":"it","className":"QdK6GW_variable","children":["$","body",null,{"className":"min-h-dvh bg-bg text-base text-ink antialiased","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Accedi · Fasterday"}],["$","meta","1",{"name":"description","content":"L'AI pensata per gli uffici commerciali"}],["$","link","2",{"rel":"icon","href":"/icon.jpg?icon.1g4g_o--nizpu.jpg","sizes":"512x512","type":"image/jpeg"}],["$","link","3",{"rel":"apple-touch-icon","href":"/apple-icon.jpg?apple-icon.3zaggao45z3pg.jpg","sizes":"180x180","type":"image/jpeg"}],["$","$L18","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$6"}},"u":"$@1a","b":"WAg6ZQm2nWUACwHoHWNFx"}
+12:null
+6:180
+1a:true
+6:C
+8:"$undefined"
+5:"$undefined"
+19:"$undefined"
+13:"$undefined"

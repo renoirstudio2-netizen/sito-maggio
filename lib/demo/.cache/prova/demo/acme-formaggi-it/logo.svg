@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64">
+  
+  
+  
+  <rect width="240" height="64" fill="#ffffff"/>
+  <path d="M8 8h60v48H8z" fill="#e63946"/>
+  <a>
+    <text x="80" y="40" fill="#e63946">Acme</text>
+  </a>
+</svg>

@@ -1,0 +1,65 @@
+{
+  "node": {
+    "4007c0fd2045991751f5170b92f4988d05da281064": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_2",
+      "filename": "app/(app)/followups/page.tsx"
+    },
+    "40353163fdb8f576440bc0c25dfb543acd95ce1452": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/(app)/followups/page.tsx"
+    },
+    "40422a0212a4d0f6d2a32fb7d47a6d3e352e400821": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "app/(app)/followups/page.tsx"
+    },
+    "4028191ab9f4a9ca48d0034f76ef724cb1fc638d74": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "exportedName": "saltaFollowup",
+      "filename": "app/(app)/followups/actions.ts"
+    },
+    "4028d4e90fe36be4dd2d34fa05f0df36601fc1f3bb": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "exportedName": "approvaTutti",
+      "filename": "app/(app)/followups/actions.ts"
+    },
+    "4050c1f6e4b98131824ea5a38cc25bc9198fafc6aa": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "exportedName": "approvaFollowup",
+      "filename": "app/(app)/followups/actions.ts"
+    }
+  },
+  "edge": {}
+}

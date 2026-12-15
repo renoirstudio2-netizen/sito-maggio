@@ -1,0 +1,75 @@
+{
+  "node": {
+    "00e13861f44e5d1271b43b1efb5281d66320967e70": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "app/(app)/impara/page.tsx"
+    },
+    "4011c3907e55553b9104b48c8e9f796396a447228b": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_2",
+      "filename": "app/(app)/impara/page.tsx"
+    },
+    "4042fdca958e5a6a3502567da9806a2f35fd2faec0": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/(app)/impara/page.tsx"
+    },
+    "4053e544f497d29a0f8fdf78f303c07523b41d6b89": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_3",
+      "filename": "app/(app)/impara/page.tsx"
+    },
+    "00d34c157267f7d80039227208b7e4530b1e9ca779": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "analizzaCorrezioni",
+      "filename": "app/(app)/impara/actions.ts"
+    },
+    "407666e0af2179c1275e75428f5de5d3e6cc6edc9b": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "accettaPropostaPassato",
+      "filename": "app/(app)/impara/actions.ts"
+    },
+    "604440b9e5664073595422ad1abedcba19bd4494cb": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "exportedName": "decidiProposta",
+      "filename": "app/(app)/impara/actions.ts"
+    }
+  },
+  "edge": {}
+}

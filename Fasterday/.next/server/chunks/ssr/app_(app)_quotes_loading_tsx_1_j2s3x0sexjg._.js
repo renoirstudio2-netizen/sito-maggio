@@ -1,0 +1,3 @@
+module.exports=[12351,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"mx-auto w-full max-w-[1100px] animate-pulse px-5 py-8 md:px-8",children:[(0,b.jsx)("div",{className:"h-7 w-48 rounded-input bg-ink/[0.06]"}),(0,b.jsx)("div",{className:"mt-2 h-4 w-72 rounded-input bg-ink/[0.04]"}),(0,b.jsx)("div",{className:"mt-6 flex flex-col gap-2",children:[0,1,2,3].map(a=>(0,b.jsx)("div",{className:"h-[76px] rounded-card bg-ink/[0.04]"},a))})]})}])},8315,function(a){a.n(a.i(12351))}];
+
+//# sourceMappingURL=app_%28app%29_quotes_loading_tsx_1_j2s3x0sexjg._.js.map

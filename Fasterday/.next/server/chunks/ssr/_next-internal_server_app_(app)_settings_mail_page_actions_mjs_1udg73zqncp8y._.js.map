@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../.next-internal/server/app/%28app%29/settings/mail/page/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {scollegaCasella as '4016502a589db2056cfd77bedfd8222fbdd6dc675e'} from 'ACTIONS_MODULE0'\nexport {scollegaCasella as '4016502a589db2056cfd77bedfd8222fbdd6dc675e'} from 'ACTIONS_MODULE0'\nexport {collegaImap as '403eea61f9b97b060626ae09c9e9febd60d0241b14'} from 'ACTIONS_MODULE0'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 163}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

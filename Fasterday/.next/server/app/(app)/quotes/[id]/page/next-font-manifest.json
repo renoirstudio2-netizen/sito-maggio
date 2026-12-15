@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/app/(app)/quotes/[id]/page": [
+      "static/media/Aeonik_Regular-s.p.1czb2xdwsyt_1.woff2",
+      "static/media/Aeonik_Medium-s.p.2kkwq1v7mpzsa.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

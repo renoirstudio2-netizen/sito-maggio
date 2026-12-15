@@ -1,0 +1,3 @@
+{
+  "/api/mail/callback/[provider]/route": "app/api/mail/callback/[provider]/route.js"
+}

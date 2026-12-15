@@ -1,0 +1,25 @@
+{
+  "node": {
+    "4016502a589db2056cfd77bedfd8222fbdd6dc675e": {
+      "workers": {
+        "app/(app)/settings/mail/page": {
+          "moduleId": 46035,
+          "async": false
+        }
+      },
+      "exportedName": "scollegaCasella",
+      "filename": "app/(app)/settings/mail/actions.ts"
+    },
+    "403eea61f9b97b060626ae09c9e9febd60d0241b14": {
+      "workers": {
+        "app/(app)/settings/mail/page": {
+          "moduleId": 46035,
+          "async": false
+        }
+      },
+      "exportedName": "collegaImap",
+      "filename": "app/(app)/settings/mail/actions.ts"
+    }
+  },
+  "edge": {}
+}

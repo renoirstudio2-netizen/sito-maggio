@@ -1,0 +1,25 @@
+{
+  "node": {
+    "401aee2ee3fd261af452a1c2fb7ef3da8f205530d1": {
+      "workers": {
+        "app/(app)/pipeline/page": {
+          "moduleId": 65645,
+          "async": false
+        }
+      },
+      "exportedName": "annullaMovimento",
+      "filename": "app/(app)/pipeline/actions.ts"
+    },
+    "70357adf09bfa3ad51714ab368122ba3da57556fe1": {
+      "workers": {
+        "app/(app)/pipeline/page": {
+          "moduleId": 65645,
+          "async": false
+        }
+      },
+      "exportedName": "cambiaFase",
+      "filename": "app/(app)/pipeline/actions.ts"
+    }
+  },
+  "edge": {}
+}

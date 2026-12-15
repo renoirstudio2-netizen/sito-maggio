@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0053a55ff5a06c3fa7b7d5eb4905b228e0b755e4d6": {
+      "workers": {
+        "app/(app)/uscita/page": {
+          "moduleId": 30611,
+          "async": false
+        }
+      },
+      "exportedName": "creaSequenzaStandard",
+      "filename": "app/(app)/uscita/actions.ts"
+    },
+    "40f7834812c0905f682ebf882b4cb27781aa56dbd4": {
+      "workers": {
+        "app/(app)/uscita/page": {
+          "moduleId": 30611,
+          "async": false
+        }
+      },
+      "exportedName": "iscriviPreventiviInviati",
+      "filename": "app/(app)/uscita/actions.ts"
+    },
+    "60b9dc130218850065980bd10789d1a9101483f3a7": {
+      "workers": {
+        "app/(app)/uscita/page": {
+          "moduleId": 30611,
+          "async": false
+        }
+      },
+      "exportedName": "cambiaStatoSequenza",
+      "filename": "app/(app)/uscita/actions.ts"
+    }
+  },
+  "edge": {}
+}

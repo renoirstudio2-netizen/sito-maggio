@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[22747,a=>{var b=a.i(24389),c=a.i(39360);a.s(["f",0,function(){let a="https://rarfnsfmhjjbbummxqbk.supabase.co",d=process.env.SUPABASE_SERVICE_ROLE_KEY;if(!a||!d)throw Error("Serve SUPABASE_SERVICE_ROLE_KEY per le operazioni privilegiate");return(0,b.f)(a,d,{global:{fetch:c.d},auth:{persistSession:!1,autoRefreshToken:!1}})}])},38339,a=>{let b=new Map;a.s(["f",0,function(a,c,d){let e=Date.now(),f=b.get(a);return!f||f.scade<e?(b.set(a,{conteggio:1,scade:e+d}),!0):!(f.conteggio>=c)&&(f.conteggio+=1,!0)}])}];})()
+
+//# sourceMappingURL=lib_000pbk63jaqng._.js.map

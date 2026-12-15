@@ -1,0 +1,10 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/auth/callback/route.js")
+R.c("server/chunks/[root-of-the-server]__0kntt9rjbxxsc._.js")
+R.c("server/chunks/node_modules_next_0mfo826eex_a5._.js")
+R.c("server/chunks/_0xwtmthx2jtsb._.js")
+R.c("server/chunks/[root-of-the-server]__0l-pcjbbronfa._.js")
+R.c("server/chunks/node_modules_@supabase_supabase-js_dist_index_mjs_0u-n9p7vv2xad._.js")
+R.c("server/chunks/_1tnmqb6-3nxh6._.js")
+R.c("server/chunks/_next-internal_server_app_auth_callback_route_actions_mjs_1o2em0nnz471p._.js")
+R.m(76907)
+module.exports=R.m(76907).exports

@@ -1,0 +1,15 @@
+{
+  "node": {
+    "6035a68310b5c8c0bec6ac17e205018ab26c988894": {
+      "workers": {
+        "app/(app)/quotes/[id]/editor/page": {
+          "moduleId": 54813,
+          "async": false
+        }
+      },
+      "exportedName": "salvaDocumento",
+      "filename": "app/(app)/quotes/[id]/editor/actions.ts"
+    }
+  },
+  "edge": {}
+}

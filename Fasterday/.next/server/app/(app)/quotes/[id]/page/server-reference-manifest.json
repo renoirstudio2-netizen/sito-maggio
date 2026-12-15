@@ -1,0 +1,65 @@
+{
+  "node": {
+    "404a36c1dee10fd6ac7f57f13e06eba62d44e68339": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/(app)/quotes/[id]/page.tsx"
+    },
+    "40c943634e455236c1719db87d467aa3dd4e3aa8e8": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "exportedName": "aggiornaRiga",
+      "filename": "app/(app)/quotes/actions.ts"
+    },
+    "60fe3296d7059eeea09f5596e635e606353dabded8": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "exportedName": "cambiaStatoPreventivo",
+      "filename": "app/(app)/quotes/actions.ts"
+    },
+    "4050e6ea673de7b672b73313481a090c487b8521bf": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "components/quotes/opzioni-preventivo.tsx"
+    },
+    "4038845b8005772b539fe78f3cc901a56190fe8093": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "exportedName": "generaOpzioni",
+      "filename": "app/(app)/quotes/[id]/opzioni.ts"
+    },
+    "4059a74cd0dfa12424c9fff53d6e26212d63df5334": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "exportedName": "creaLink",
+      "filename": "app/(app)/quotes/[id]/link.ts"
+    }
+  },
+  "edge": {}
+}

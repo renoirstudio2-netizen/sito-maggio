@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cron/mail/route.js")
+R.c("server/chunks/lib_pipeline_muovi_ts_0n7jqayn31bci._.js")
+R.c("server/chunks/[root-of-the-server]__1vexonaopi6a7._.js")
+R.c("server/chunks/lib_mail_google_ts_1inaepdgvhtj0._.js")
+R.c("server/chunks/[root-of-the-server]__0gel8bt3i-eju._.js")
+R.c("server/chunks/_00ywadml21cwe._.js")
+R.c("server/chunks/node_modules_@supabase_supabase-js_dist_index_mjs_0u-n9p7vv2xad._.js")
+R.c("server/chunks/[root-of-the-server]__0l-pcjbbronfa._.js")
+R.c("server/chunks/node_modules_next_0mfo826eex_a5._.js")
+R.c("server/chunks/_08mitqvf3njkn._.js")
+R.c("server/chunks/_next-internal_server_app_api_cron_mail_route_actions_mjs_1bwv3m0xj3ra-._.js")
+R.m(92187)
+module.exports=R.m(92187).exports

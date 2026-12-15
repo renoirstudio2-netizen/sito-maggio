@@ -1,0 +1,13 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/mail/oauth/[provider]/route.js")
+R.c("server/chunks/[root-of-the-server]__0lb3rkdxxy91k._.js")
+R.c("server/chunks/[root-of-the-server]__0kntt9rjbxxsc._.js")
+R.c("server/chunks/node_modules_next_0mfo826eex_a5._.js")
+R.c("server/chunks/_0ddlypqbc3xqm._.js")
+R.c("server/chunks/[root-of-the-server]__0l-pcjbbronfa._.js")
+R.c("server/chunks/_1tnmqb6-3nxh6._.js")
+R.c("server/chunks/node_modules_@supabase_supabase-js_dist_index_mjs_0u-n9p7vv2xad._.js")
+R.c("server/chunks/_0-3e6o0n5ranl._.js")
+R.c("server/chunks/lib_mail_google_ts_1inaepdgvhtj0._.js")
+R.c("server/chunks/1oeh_server_app_api_mail_oauth_[provider]_route_actions_mjs_0kxpwu1ibp225._.js")
+R.m(25247)
+module.exports=R.m(25247).exports

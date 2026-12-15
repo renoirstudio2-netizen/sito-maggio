@@ -1,0 +1,45 @@
+{
+  "node": {
+    "60010a1b472e30a6d8e8122b8c25a8f335401cf978": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/q/[token]/page.tsx"
+    },
+    "601b180cf087188c9bda02159cfc47474434a1c92d": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_1",
+      "filename": "app/q/[token]/page.tsx"
+    },
+    "407db98a6e57640280e894ba00200103ca648c12de": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "exportedName": "accettaPreventivo",
+      "filename": "app/q/[token]/actions.ts"
+    },
+    "40fcaa6f46c11c45d0b7c4ce39f1e4d5850de9e6c9": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "exportedName": "chiediModifica",
+      "filename": "app/q/[token]/actions.ts"
+    }
+  },
+  "edge": {}
+}

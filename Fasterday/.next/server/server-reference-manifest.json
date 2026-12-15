@@ -1,0 +1,574 @@
+{
+  "node": {
+    "40d293db94a482799edac031d801f9965191f213b9": {
+      "workers": {
+        "app/(app)/chat/[id]/page": {
+          "moduleId": 45829,
+          "async": false
+        },
+        "app/(app)/page": {
+          "moduleId": 51668,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/chat/actions.ts",
+      "exportedName": "eliminaConversazione"
+    },
+    "60ccc5ced25fcc0f53c9b73e48f740ae034cc08356": {
+      "workers": {
+        "app/(app)/chat/[id]/page": {
+          "moduleId": 45829,
+          "async": false
+        },
+        "app/(app)/page": {
+          "moduleId": 51668,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/chat/actions.ts",
+      "exportedName": "fissaConversazione"
+    },
+    "4007c0fd2045991751f5170b92f4988d05da281064": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/followups/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_2"
+    },
+    "40353163fdb8f576440bc0c25dfb543acd95ce1452": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/followups/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "40422a0212a4d0f6d2a32fb7d47a6d3e352e400821": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/followups/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_1"
+    },
+    "4028191ab9f4a9ca48d0034f76ef724cb1fc638d74": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/followups/actions.ts",
+      "exportedName": "saltaFollowup"
+    },
+    "4028d4e90fe36be4dd2d34fa05f0df36601fc1f3bb": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/followups/actions.ts",
+      "exportedName": "approvaTutti"
+    },
+    "4050c1f6e4b98131824ea5a38cc25bc9198fafc6aa": {
+      "workers": {
+        "app/(app)/followups/page": {
+          "moduleId": 54814,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/followups/actions.ts",
+      "exportedName": "approvaFollowup"
+    },
+    "00e13861f44e5d1271b43b1efb5281d66320967e70": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_1"
+    },
+    "4011c3907e55553b9104b48c8e9f796396a447228b": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_2"
+    },
+    "4042fdca958e5a6a3502567da9806a2f35fd2faec0": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "4053e544f497d29a0f8fdf78f303c07523b41d6b89": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_3"
+    },
+    "00d34c157267f7d80039227208b7e4530b1e9ca779": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/actions.ts",
+      "exportedName": "analizzaCorrezioni"
+    },
+    "407666e0af2179c1275e75428f5de5d3e6cc6edc9b": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/actions.ts",
+      "exportedName": "accettaPropostaPassato"
+    },
+    "604440b9e5664073595422ad1abedcba19bd4494cb": {
+      "workers": {
+        "app/(app)/impara/page": {
+          "moduleId": 923,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/impara/actions.ts",
+      "exportedName": "decidiProposta"
+    },
+    "400f291f94d6ece3c1952f847f33a187cebe84a36b": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/knowledge/actions.ts",
+      "exportedName": "salvaCondizioni"
+    },
+    "4022aa144332fcb1a7e436cef2b26e5d59968fa8da": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/knowledge/actions.ts",
+      "exportedName": "eliminaRegola"
+    },
+    "4083f68cbf56dc1cc254742a66bc4a0bce2eb08ca6": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/knowledge/actions.ts",
+      "exportedName": "salvaRegola"
+    },
+    "40d7e821c31fff79f60b6888574172e5f717bf07b4": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/knowledge/actions.ts",
+      "exportedName": "simula"
+    },
+    "40a05d77b54af13650d07d0337227fd27a85a07772": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/knowledge/actions.ts",
+      "exportedName": "aggiornaProdotto"
+    },
+    "401aee2ee3fd261af452a1c2fb7ef3da8f205530d1": {
+      "workers": {
+        "app/(app)/pipeline/page": {
+          "moduleId": 65645,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/pipeline/actions.ts",
+      "exportedName": "annullaMovimento"
+    },
+    "70357adf09bfa3ad51714ab368122ba3da57556fe1": {
+      "workers": {
+        "app/(app)/pipeline/page": {
+          "moduleId": 65645,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/pipeline/actions.ts",
+      "exportedName": "cambiaFase"
+    },
+    "404a36c1dee10fd6ac7f57f13e06eba62d44e68339": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "40c943634e455236c1719db87d467aa3dd4e3aa8e8": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/actions.ts",
+      "exportedName": "aggiornaRiga"
+    },
+    "60fe3296d7059eeea09f5596e635e606353dabded8": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/actions.ts",
+      "exportedName": "cambiaStatoPreventivo"
+    },
+    "4050e6ea673de7b672b73313481a090c487b8521bf": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "filename": "components/quotes/opzioni-preventivo.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "4038845b8005772b539fe78f3cc901a56190fe8093": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/opzioni.ts",
+      "exportedName": "generaOpzioni"
+    },
+    "4059a74cd0dfa12424c9fff53d6e26212d63df5334": {
+      "workers": {
+        "app/(app)/quotes/[id]/page": {
+          "moduleId": 29410,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/link.ts",
+      "exportedName": "creaLink"
+    },
+    "4008d15be7f7001221cdafb487737de2bc81a355e1": {
+      "workers": {
+        "app/(app)/quotes/[id]/compose/page": {
+          "moduleId": 79918,
+          "async": true
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/compose/actions.ts",
+      "exportedName": "inviaOra"
+    },
+    "40bf9cef3c3f463ce240eaf960f7501b7e3e2001a4": {
+      "workers": {
+        "app/(app)/quotes/[id]/compose/page": {
+          "moduleId": 79918,
+          "async": true
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/compose/actions.ts",
+      "exportedName": "preparaBozza"
+    },
+    "70eb2421eb5cb257a2b527ecfe9764429683e86972": {
+      "workers": {
+        "app/(app)/quotes/[id]/compose/page": {
+          "moduleId": 79918,
+          "async": true
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/compose/actions.ts",
+      "exportedName": "riscrivi"
+    },
+    "6035a68310b5c8c0bec6ac17e205018ab26c988894": {
+      "workers": {
+        "app/(app)/quotes/[id]/editor/page": {
+          "moduleId": 54813,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/[id]/editor/actions.ts",
+      "exportedName": "salvaDocumento"
+    },
+    "404795ce693ad1095c039c746e90b99226bf29c7c7": {
+      "workers": {
+        "app/(app)/requests/page": {
+          "moduleId": 6187,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/requests/azioni-manuale.ts",
+      "exportedName": "salvaRichiestaManuale"
+    },
+    "40efdea660ba0bc96aad5ee619df88d624d96d661d": {
+      "workers": {
+        "app/(app)/requests/page": {
+          "moduleId": 6187,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/requests/actions.ts",
+      "exportedName": "estraiRequest"
+    },
+    "40a14ffaecf8dd9f5f1efb63a268fd6f48a2d41f63": {
+      "workers": {
+        "app/(app)/requests/page": {
+          "moduleId": 6187,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/quotes/actions.ts",
+      "exportedName": "preparaPreventivo"
+    },
+    "40dd62733bc91888a96eff30cae67a8d9a143a781f": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/settings/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "404c64692cb713d2a34b1902cf09093c20db9b3378": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/settings/actions.ts",
+      "exportedName": "salvaImpostazioni"
+    },
+    "407bb3dc8816491705227058a00e99b54f597ef936": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/settings/actions.ts",
+      "exportedName": "eliminaCliente"
+    },
+    "40946b648f9384908408e9fe23278c5f988dbb69ae": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/settings/actions.ts",
+      "exportedName": "salvaAutomazione"
+    },
+    "4016502a589db2056cfd77bedfd8222fbdd6dc675e": {
+      "workers": {
+        "app/(app)/settings/mail/page": {
+          "moduleId": 46035,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/settings/mail/actions.ts",
+      "exportedName": "scollegaCasella"
+    },
+    "403eea61f9b97b060626ae09c9e9febd60d0241b14": {
+      "workers": {
+        "app/(app)/settings/mail/page": {
+          "moduleId": 46035,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/settings/mail/actions.ts",
+      "exportedName": "collegaImap"
+    },
+    "0053a55ff5a06c3fa7b7d5eb4905b228e0b755e4d6": {
+      "workers": {
+        "app/(app)/uscita/page": {
+          "moduleId": 30611,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/uscita/actions.ts",
+      "exportedName": "creaSequenzaStandard"
+    },
+    "40f7834812c0905f682ebf882b4cb27781aa56dbd4": {
+      "workers": {
+        "app/(app)/uscita/page": {
+          "moduleId": 30611,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/uscita/actions.ts",
+      "exportedName": "iscriviPreventiviInviati"
+    },
+    "60b9dc130218850065980bd10789d1a9101483f3a7": {
+      "workers": {
+        "app/(app)/uscita/page": {
+          "moduleId": 30611,
+          "async": false
+        }
+      },
+      "filename": "app/(app)/uscita/actions.ts",
+      "exportedName": "cambiaStatoSequenza"
+    },
+    "40a5fea6aea6c914d7d4ed5e15445ccdb1c3853d73": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "analizzaListino"
+    },
+    "404e52c438709bd1a9c8de6f7ca1ef84da53b759ea": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "caricaLogo"
+    },
+    "4037735daea52a737b3db3f596d91655bd7712552e": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "confermaListino"
+    },
+    "4095007f100fc119486259283a6c008339e41216ea": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "creaAzienda"
+    },
+    "005c97951aec5cecd303d57e75ef432255189cea87": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "creaRichiestaProva"
+    },
+    "4012f483875f2c81bac47f8e7f33cda04bc4cb008e": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "salvaNome"
+    },
+    "40f6240d6bc75da7c402c848e3070db78e460e705f": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "filename": "app/onboarding/actions.ts",
+      "exportedName": "salvaRegole"
+    },
+    "60010a1b472e30a6d8e8122b8c25a8f335401cf978": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "filename": "app/q/[token]/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "601b180cf087188c9bda02159cfc47474434a1c92d": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "filename": "app/q/[token]/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_1"
+    },
+    "407db98a6e57640280e894ba00200103ca648c12de": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "filename": "app/q/[token]/actions.ts",
+      "exportedName": "accettaPreventivo"
+    },
+    "40fcaa6f46c11c45d0b7c4ce39f1e4d5850de9e6c9": {
+      "workers": {
+        "app/q/[token]/page": {
+          "moduleId": 99930,
+          "async": false
+        }
+      },
+      "filename": "app/q/[token]/actions.ts",
+      "exportedName": "chiediModifica"
+    },
+    "409019102feff0e481eb5d144ad78a5d62330841c6": {
+      "workers": {
+        "app/r/[slug]/page": {
+          "moduleId": 68334,
+          "async": false
+        }
+      },
+      "filename": "app/r/[slug]/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "gNdMfYUUjs4ien2DAEz2RIQGL7sFvRzZ2BHgZFi68jk="
+}

@@ -1,0 +1,47 @@
+{
+  "versione": 1,
+  "dominio": "renoir.site",
+  "creato_il": "2026-12-04T12:52:45.590Z",
+  "valore": {
+    "config": {
+      "slug": "renoir",
+      "domain": "renoir.site",
+      "status": "bozza",
+      "created_at": "2026-12-04T12:52:45.586Z",
+      "client": {
+        "name": "Renoir",
+        "tagline": "Costruiamo sistemi che automatizzano i vostri processi aziendali, e formiamo i tuoi dipendenti a usare l'AI.",
+        "description": "Costruiamo sistemi che automatizzano i vostri processi aziendali, e formiamo i tuoi dipendenti a usare l'AI.",
+        "highlights": [],
+        "sources": [
+          "https://renoir.site/"
+        ],
+        "logo": {
+          "path": "/demo/renoir/logo.jpg",
+          "width": 1920,
+          "height": 1920
+        },
+        "colors": {
+          "primary": "#0a0a0a",
+          "onPrimary": "#ffffff",
+          "secondary": "#212121"
+        }
+      }
+    },
+    "testo": {
+      "valore": "Servizi Clienti Soluzioni Risultati Contattaci Costruiamo soluzioni AI su misura per te. Costruiamo sistemi che automatizzano i vostri processi aziendali, e formiamo i tuoi dipendenti a usare l'AI. Contattaci Scopri di più Posti liberi fino al 12 Dicembre Scelti da più di 25 PMI LMA Apps ByteForge Renoirèilpartnercheportal'AIdentrolatuaazienda:formalepersonechelauserannoognigiornoecostruisceisistemicherimuovonoillavororipetitivo. Servizi Cosa Facciamo Lavoriamo su due aspetti: Le persone e i processi aziendali. Entrambi i percorsi sono personalizzabili, e possono essere fatti in contemporanea. Agenti AI Costruiamo sistemi che si integrano nel vostro ecosistema: Gestionali, ERP, Sistemi di prenotazioni, Servizio clienti e molto altro. Completamente su misura. Nessun template. Soluzioni ampie: Dal Customer Service fino all'officina. Model Agnostic: OpenAI, Anthropic, Google. Per ogni task scegliamo il modello giusto. Sicurezza dei dati di primo livello. Conformi al GDPR. Scopri di più Formazione Veniamo nei vostri uffici. Oppure anche a distanza. Tutto il materiale formativo, rimane a voi. Puoi completamente personalizzare il tuo percorso. Hackatons, AI Upskilling, Corsi brevi o lunghi. Tutto incluso. Fino a €200.000 euro di sconti partner sui migliori strumenti AI. Ampia scelta tra cui scegliere. Scopri di più Soluzioni AI di altissimo livello. Per ogni compito. Renoir porta Agenti AI e sistemi di frontiera, dentro il lavoro quotidiano della tua azienda. Dal trovare in automatico nuovi clienti, fino a scrivere quei preventivi che rubano solo tempo al team. Vendite e Go to Market Trova, qualifica e segue nuovi clienti Servizio Clienti Risponde ai clienti, anche fuori orario HR & Assunzioni Seleziona, forma e supporta il team Amministrazione Crea documenti, fatture e preventivi Marketing AI per campagne e contenuti Fabbricazione Per prevenire difetti produttivi e ritardi Logistica Ottimizza consegne e scorte. Fornitura AI per confrontare fornitori e ordini Impatto Le aziende dopo Renoir Il mondo delle PMI italiane sta vivendo la sua trasformazione più significativa degli ultimi anni. Le aziende che hanno adottato l'AI per prime stanno già vedendo risultati concreti. Scopri di più Ore risparmiate a settimana da ogni dipendente 7+ Denaro annuo liberato per team di 10 persone € 120,000 Tempo risparmiato nelle attività manuali 93% Il tempo per ripagare l'investimento 2,8 Mesi Riduzione del ciclo di vendita delle PMI B2B 42% Visione La nostra missione Le PMI italiane sono la pietra su cui poggia quasi tutta la nostra economia. La nostra visione è dare a ogni PMI italiana gli strumenti per concentrarsi su ciò che conta davvero: crescere, servire i clienti e competere ad alto livello. Usando l'AI per eliminare i compiti ripetitivi e semplificando i processi complessi, aiutiamo le aziende a perdere meno tempo in attività manuali e a usare le persone al livello più alto del loro valore. Amine Ben Maarouf Founder & CEO Sicurezza - Dal giorno 0. Sempre attenti. Sempre protetti. I tuoi dati aziendali sono in mani sicure. Renoir applica standard rigorosi di protezione, privacy e governance per aiutarti a integrare l’AI nei tuoi processi con la massima tranquillità. GDPR Dettagli - Dati custoditi nell' UE Dettagli - 2026 AI Act Compliant Dettagli - Consulente Privacy su Chiamata NIST CSF Compliant Dettagli - Data Officer Esterno Renoir - AI Studio Via Libertà, Pieve a Nievole, 51018, Italia. P.IVA: 02108880473 Contatti amine@renoir.site +39 352 0209232 Soluzioni AI per vendite Gestionali su misura Human Resources Customer Service Back Office Marketing Fabbricazione Sistemi Logistica Fornitura e Stock Azienda About Careers Legal Privacy Cookies Terms and Conditions renoir Create a free website with Framer, the website builder loved by startups, designers and agencies. We use cookies to personalize content, run ads, and analyze traffic. 404: NOT\\ FOUND This page doesn’t exist It may have been moved, removed, or never existed. 404 NOT\\ FOUND iad1::6hhsp-1796388760967-d3cb3bf3883a View DocumentationCopy Debug Prompt",
+      "parole": 601,
+      "troncato": false
+    },
+    "fonti": [
+      "https://renoir.site/"
+    ],
+    "avvisi": [],
+    "profiloExa": null,
+    "marchio": {
+      "origine": "apple-touch-icon",
+      "url": "https://www.renoir.site/assets/framerusercontent.com/images/g2kYWHmQJgyqftl6LrPq66aL0.jpg",
+      "filePath": "/Users/amine/Documents/GitHub/sito-maggio/public/demo/renoir/logo.jpg"
+    }
+  }
+}

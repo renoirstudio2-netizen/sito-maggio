@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../lib/db/admin.ts"],"sourcesContent":["import { createClient } from '@supabase/supabase-js'\n\nimport { fetchMisurato } from '@/lib/perf'\n\nimport type { Database } from './types'\n\n/**\n * Client con chiave di servizio: bypassa la RLS.\n * Solo server (Route Handler, Server Action, cron). Mai importarlo in un\n * componente client: la chiave non deve finire nel bundle.\n */\nexport function clientAdmin() {\n  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL\n  const chiave = process.env.SUPABASE_SERVICE_ROLE_KEY\n\n  if (!url || !chiave) {\n    throw new Error('Serve SUPABASE_SERVICE_ROLE_KEY per le operazioni privilegiate')\n  }\n\n  return createClient<Database>(url, chiave, {\n    global: { fetch: fetchMisurato },\n    auth: { persistSession: false, autoRefreshToken: false },\n  })\n}\n"],"names":["clientAdmin","url","process","env","SUPABASE_URL","chiave","SUPABASE_SERVICE_ROLE_KEY","Error","global","fetch","auth","persistSession","autoRefreshToken"],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA,OAEA,EAAA,EAAA,CAAA,CAAA,kBASO,SAASA,EACd,IAAMC,EAAM,IAAA,uCACNI,EAASH,EADqCA,MAC7BC,EADqCA,CAClC,CAACG,CADoC,CAACF,YAAY,WACxB,CAEpD,GAAI,CAACH,GAAO,CAACI,EACX,MAAUE,AAAJ,AADa,MACH,kEAGlB,MAAO,CAAA,EAAA,EAAA,CAAY,EAAWN,EAAKI,EAAQ,CACzCG,OAAQ,CAAEC,MAAO,EAAA,CAAa,AAAC,EAC/BC,KAAM,CAAEC,gBAAgB,EAAOC,kBAAkB,CAAM,CACzD,EACF"}},
+    {"offset": {"line": 0, "column": 356}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 363}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 429}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

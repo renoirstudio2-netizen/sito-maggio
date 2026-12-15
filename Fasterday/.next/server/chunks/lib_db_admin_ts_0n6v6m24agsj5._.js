@@ -1,0 +1,3 @@
+module.exports=[22747,a=>{"use strict";var b=a.i(24389),c=a.i(39360);a.s(["f",0,function(){let a="https://rarfnsfmhjjbbummxqbk.supabase.co",d=process.env.SUPABASE_SERVICE_ROLE_KEY;if(!a||!d)throw Error("Serve SUPABASE_SERVICE_ROLE_KEY per le operazioni privilegiate");return(0,b.f)(a,d,{global:{fetch:c.d},auth:{persistSession:!1,autoRefreshToken:!1}})}])}];
+
+//# sourceMappingURL=lib_db_admin_ts_0n6v6m24agsj5._.js.map

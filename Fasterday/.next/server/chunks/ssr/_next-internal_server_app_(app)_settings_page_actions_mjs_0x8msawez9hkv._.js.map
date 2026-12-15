@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../.next-internal/server/app/%28app%29/settings/page/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {$$RSC_SERVER_ACTION_0 as '40dd62733bc91888a96eff30cae67a8d9a143a781f'} from 'ACTIONS_MODULE0'\nexport {salvaImpostazioni as '404c64692cb713d2a34b1902cf09093c20db9b3378'} from 'ACTIONS_MODULE1'\nexport {eliminaCliente as '407bb3dc8816491705227058a00e99b54f597ef936'} from 'ACTIONS_MODULE1'\nexport {salvaAutomazione as '40946b648f9384908408e9fe23278c5f988dbb69ae'} from 'ACTIONS_MODULE1'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 292}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

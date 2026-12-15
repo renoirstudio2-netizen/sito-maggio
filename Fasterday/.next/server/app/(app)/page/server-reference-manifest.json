@@ -1,0 +1,25 @@
+{
+  "node": {
+    "40d293db94a482799edac031d801f9965191f213b9": {
+      "workers": {
+        "app/(app)/page": {
+          "moduleId": 51668,
+          "async": false
+        }
+      },
+      "exportedName": "eliminaConversazione",
+      "filename": "app/(app)/chat/actions.ts"
+    },
+    "60ccc5ced25fcc0f53c9b73e48f740ae034cc08356": {
+      "workers": {
+        "app/(app)/page": {
+          "moduleId": 51668,
+          "async": false
+        }
+      },
+      "exportedName": "fissaConversazione",
+      "filename": "app/(app)/chat/actions.ts"
+    }
+  },
+  "edge": {}
+}

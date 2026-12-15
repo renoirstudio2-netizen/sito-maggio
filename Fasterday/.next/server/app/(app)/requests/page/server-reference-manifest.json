@@ -1,0 +1,35 @@
+{
+  "node": {
+    "404795ce693ad1095c039c746e90b99226bf29c7c7": {
+      "workers": {
+        "app/(app)/requests/page": {
+          "moduleId": 6187,
+          "async": false
+        }
+      },
+      "exportedName": "salvaRichiestaManuale",
+      "filename": "app/(app)/requests/azioni-manuale.ts"
+    },
+    "40efdea660ba0bc96aad5ee619df88d624d96d661d": {
+      "workers": {
+        "app/(app)/requests/page": {
+          "moduleId": 6187,
+          "async": false
+        }
+      },
+      "exportedName": "estraiRequest",
+      "filename": "app/(app)/requests/actions.ts"
+    },
+    "40a14ffaecf8dd9f5f1efb63a268fd6f48a2d41f63": {
+      "workers": {
+        "app/(app)/requests/page": {
+          "moduleId": 6187,
+          "async": false
+        }
+      },
+      "exportedName": "preparaPreventivo",
+      "filename": "app/(app)/quotes/actions.ts"
+    }
+  },
+  "edge": {}
+}

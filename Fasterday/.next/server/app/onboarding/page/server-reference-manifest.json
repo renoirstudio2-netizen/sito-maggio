@@ -1,0 +1,75 @@
+{
+  "node": {
+    "40a5fea6aea6c914d7d4ed5e15445ccdb1c3853d73": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "analizzaListino",
+      "filename": "app/onboarding/actions.ts"
+    },
+    "404e52c438709bd1a9c8de6f7ca1ef84da53b759ea": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "caricaLogo",
+      "filename": "app/onboarding/actions.ts"
+    },
+    "4037735daea52a737b3db3f596d91655bd7712552e": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "confermaListino",
+      "filename": "app/onboarding/actions.ts"
+    },
+    "4095007f100fc119486259283a6c008339e41216ea": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "creaAzienda",
+      "filename": "app/onboarding/actions.ts"
+    },
+    "005c97951aec5cecd303d57e75ef432255189cea87": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "creaRichiestaProva",
+      "filename": "app/onboarding/actions.ts"
+    },
+    "4012f483875f2c81bac47f8e7f33cda04bc4cb008e": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "salvaNome",
+      "filename": "app/onboarding/actions.ts"
+    },
+    "40f6240d6bc75da7c402c848e3070db78e460e705f": {
+      "workers": {
+        "app/onboarding/page": {
+          "moduleId": 41714,
+          "async": false
+        }
+      },
+      "exportedName": "salvaRegole",
+      "filename": "app/onboarding/actions.ts"
+    }
+  },
+  "edge": {}
+}

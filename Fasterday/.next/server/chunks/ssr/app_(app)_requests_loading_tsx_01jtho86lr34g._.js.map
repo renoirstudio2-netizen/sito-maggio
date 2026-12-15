@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../app/%28app%29/requests/loading.tsx"],"sourcesContent":["export default function Caricamento() {\n  return (\n    <main className=\"mx-auto w-full max-w-[1100px] animate-pulse px-5 py-8 md:px-8\">\n      <div className=\"h-7 w-48 rounded-input bg-ink/[0.06]\" />\n      <div className=\"mt-2 h-4 w-72 rounded-input bg-ink/[0.04]\" />\n      <div className=\"mt-6 flex flex-col gap-2\">\n        {[0, 1, 2, 3].map((indice) => (\n          <div key={indice} className=\"h-[76px] rounded-card bg-ink/[0.04]\" />\n        ))}\n      </div>\n    </main>\n  )\n}\n"],"names":["Caricamento","className","map","indice"],"mappings":"iCAAe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,OAAA,CAAKC,UAAU,0EACd,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,yCACf,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,8CACf,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,oCACZ,CAAC,EAAG,EAAG,EAAG,EAAE,CAACC,GAAG,CAAC,AAACC,GACjB,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAiBF,UAAU,uCAAlBE,QAKpB"}},
+    {"offset": {"line": 0, "column": 490}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 497}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 524}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

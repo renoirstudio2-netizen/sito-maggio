@@ -1,0 +1,55 @@
+{
+  "node": {
+    "400f291f94d6ece3c1952f847f33a187cebe84a36b": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "exportedName": "salvaCondizioni",
+      "filename": "app/(app)/knowledge/actions.ts"
+    },
+    "4022aa144332fcb1a7e436cef2b26e5d59968fa8da": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "exportedName": "eliminaRegola",
+      "filename": "app/(app)/knowledge/actions.ts"
+    },
+    "4083f68cbf56dc1cc254742a66bc4a0bce2eb08ca6": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "exportedName": "salvaRegola",
+      "filename": "app/(app)/knowledge/actions.ts"
+    },
+    "40d7e821c31fff79f60b6888574172e5f717bf07b4": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "exportedName": "simula",
+      "filename": "app/(app)/knowledge/actions.ts"
+    },
+    "40a05d77b54af13650d07d0337227fd27a85a07772": {
+      "workers": {
+        "app/(app)/knowledge/page": {
+          "moduleId": 43165,
+          "async": false
+        }
+      },
+      "exportedName": "aggiornaProdotto",
+      "filename": "app/(app)/knowledge/actions.ts"
+    }
+  },
+  "edge": {}
+}

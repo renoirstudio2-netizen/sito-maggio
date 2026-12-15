@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/28thj1nxnjwam.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/_next/static/chunks/2-1daziie4kj-.js"
+c:I[22016,["$2","$b"],""]
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+13:"$Sreact.suspense"
+14:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/3ptki711xxi-k.css","style"]
+:HL["/_next/static/chunks/36-03txhr2w03.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto w-full max-w-[720px] px-5 py-12 md:px-8","children":[["$","h1",null,{"className":"text-page font-medium","children":"Termini di servizio"}],["$","p",null,{"className":"mt-2 text-meta text-ink-3","children":"Ultimo aggiornamento: dicembre 2026"}],["$","div",null,{"className":"mt-6 flex flex-col gap-4 text-base leading-relaxed text-ink-2","children":[["$","section",null,{"children":[["$","h2",null,{"className":"text-card font-medium text-ink","children":"Cos'è Fasterday"}],["$","p",null,{"className":"mt-1","children":"Uno strumento per uffici commerciali: legge le richieste, prepara i preventivi e segue i richiami. Non è un servizio di posta elettronica: usa la casella che colleghi tu."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-card font-medium text-ink","children":"Responsabilità dell'azienda"}],["$","p",null,{"className":"mt-1","children":"I preventivi preparati da Fasterday vanno controllati e approvati prima dell'invio. L'azienda risponde di prezzi, sconti e condizioni che decide di mandare al cliente."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-card font-medium text-ink","children":"Cosa non facciamo"}],["$","p",null,{"className":"mt-1","children":"Non inviamo email senza approvazione, salvo che l'azienda accenda l'autopilot dei follow-up. Non inventiamo prezzi: il motore li calcola dai dati dell'azienda."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-card font-medium text-ink","children":"Disponibilità"}],["$","p",null,{"className":"mt-1","children":"Cerchiamo di restare sempre acceso, ma non garantiamo l'assenza di interruzioni. Manutenzioni programmate vengono comunicate quando possibile."}]]}],["$","section",null,{"children":[["$","h2",null,{"className":"text-card font-medium text-ink","children":"Dati e recesso"}],["$","p",null,{"className":"mt-1","children":"Puoi esportare i tuoi dati e chiudere l'account quando vuoi. Alla chiusura i dati vengono eliminati secondo i tempi indicati nella privacy."}]]}]]}],["$","p",null,{"className":"mt-8 text-meta text-ink-3","children":["$","$Lc",null,{"href":"/privacy","className":"underline decoration-ink-3 underline-offset-2","children":"Informativa privacy"}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2-1daziie4kj-.js","async":true}]],"$Ld"]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"termini","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ptki711xxi-k.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/36-03txhr2w03.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/28thj1nxnjwam.js","async":true}]],["$","html",null,{"lang":"it","className":"QdK6GW_variable","children":["$","body",null,{"className":"min-h-dvh bg-bg text-base text-ink antialiased","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Termini · Fasterday"}],["$","meta","1",{"name":"description","content":"L'AI pensata per gli uffici commerciali"}],["$","link","2",{"rel":"icon","href":"/icon.jpg?icon.1g4g_o--nizpu.jpg","sizes":"512x512","type":"image/jpeg"}],["$","link","3",{"rel":"apple-touch-icon","href":"/apple-icon.jpg?apple-icon.3zaggao45z3pg.jpg","sizes":"180x180","type":"image/jpeg"}],["$","$L14","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$6"}},"u":"$@16","b":"WAg6ZQm2nWUACwHoHWNFx"}
+17:I[97367,["$2"],"OutletBoundary"]
+d:["$","$L17",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]
+6:180
+18:null
+16:true
+6:C
+8:"$undefined"
+5:"$undefined"
+15:"$undefined"
+e:"$undefined"

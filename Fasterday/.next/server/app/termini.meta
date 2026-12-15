@@ -1,0 +1,33 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "180",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/termini/layout,_N_T_/termini/page,_N_T_/termini"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/termini/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/f0b8518f123e24442b2f1fcbe07230cdfc9d943b2bfff333fe579d6746bd3fc6/$/termini",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/termini/page"
+    },
+    "isFallback": false
+  }
+}

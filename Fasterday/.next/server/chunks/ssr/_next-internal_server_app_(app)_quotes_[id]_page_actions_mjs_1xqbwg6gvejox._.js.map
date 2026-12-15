@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../.next-internal/server/app/%28app%29/quotes/%5Bid%5D/page/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {$$RSC_SERVER_ACTION_0 as '404a36c1dee10fd6ac7f57f13e06eba62d44e68339'} from 'ACTIONS_MODULE0'\nexport {aggiornaRiga as '40c943634e455236c1719db87d467aa3dd4e3aa8e8'} from 'ACTIONS_MODULE1'\nexport {cambiaStatoPreventivo as '60fe3296d7059eeea09f5596e635e606353dabded8'} from 'ACTIONS_MODULE1'\nexport {$$RSC_SERVER_ACTION_0 as '4050e6ea673de7b672b73313481a090c487b8521bf'} from 'ACTIONS_MODULE2'\nexport {generaOpzioni as '4038845b8005772b539fe78f3cc901a56190fe8093'} from 'ACTIONS_MODULE3'\nexport {creaLink as '4059a74cd0dfa12424c9fff53d6e26212d63df5334'} from 'ACTIONS_MODULE4'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,OAEA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 439}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

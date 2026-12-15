@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/chat": {
+      "maxDuration": 60
+    },
+    "/api/chat/nuova": {
+      "maxDuration": 20
+    },
+    "/api/cron/followup": {
+      "maxDuration": 60
+    },
+    "/api/cron/mail": {
+      "maxDuration": 60
+    },
+    "/api/estrai": {
+      "maxDuration": 60
+    },
+    "/api/eval": {
+      "maxDuration": 300
+    },
+    "/api/knowledge/import": {
+      "maxDuration": 60
+    },
+    "/api/knowledge/import/applica": {
+      "maxDuration": 120
+    },
+    "/api/richieste/file": {
+      "maxDuration": 60
+    }
+  }
+}

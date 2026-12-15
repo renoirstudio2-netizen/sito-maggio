@@ -1,0 +1,15 @@
+{
+  "node": {
+    "409019102feff0e481eb5d144ad78a5d62330841c6": {
+      "workers": {
+        "app/r/[slug]/page": {
+          "moduleId": 68334,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/r/[slug]/page.tsx"
+    }
+  },
+  "edge": {}
+}

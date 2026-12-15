@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../.next-internal/server/app/%28app%29/followups/page/actions.mjs%20%28server%20actions%20loader%29"],"sourcesContent":["export {$$RSC_SERVER_ACTION_2 as '4007c0fd2045991751f5170b92f4988d05da281064'} from 'ACTIONS_MODULE0'\nexport {$$RSC_SERVER_ACTION_0 as '40353163fdb8f576440bc0c25dfb543acd95ce1452'} from 'ACTIONS_MODULE0'\nexport {$$RSC_SERVER_ACTION_1 as '40422a0212a4d0f6d2a32fb7d47a6d3e352e400821'} from 'ACTIONS_MODULE0'\nexport {saltaFollowup as '4028191ab9f4a9ca48d0034f76ef724cb1fc638d74'} from 'ACTIONS_MODULE1'\nexport {approvaTutti as '4028d4e90fe36be4dd2d34fa05f0df36601fc1f3bb'} from 'ACTIONS_MODULE1'\nexport {approvaFollowup as '4050c1f6e4b98131824ea5a38cc25bc9198fafc6aa'} from 'ACTIONS_MODULE1'\n"],"names":[],"mappings":"AAAA,IAAA,EAAA,EAAA,CAAA,CAAA,OAGA,EAAA,EAAA,CAAA,CAAA"}},
+    {"offset": {"line": 0, "column": 434}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 441}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 503}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 510}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 562}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 569}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 621}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

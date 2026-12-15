@@ -1,0 +1,45 @@
+{
+  "node": {
+    "40dd62733bc91888a96eff30cae67a8d9a143a781f": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "exportedName": "$$RSC_SERVER_ACTION_0",
+      "filename": "app/(app)/settings/page.tsx"
+    },
+    "404c64692cb713d2a34b1902cf09093c20db9b3378": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "exportedName": "salvaImpostazioni",
+      "filename": "app/(app)/settings/actions.ts"
+    },
+    "407bb3dc8816491705227058a00e99b54f597ef936": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "exportedName": "eliminaCliente",
+      "filename": "app/(app)/settings/actions.ts"
+    },
+    "40946b648f9384908408e9fe23278c5f988dbb69ae": {
+      "workers": {
+        "app/(app)/settings/page": {
+          "moduleId": 27689,
+          "async": false
+        }
+      },
+      "exportedName": "salvaAutomazione",
+      "filename": "app/(app)/settings/actions.ts"
+    }
+  },
+  "edge": {}
+}

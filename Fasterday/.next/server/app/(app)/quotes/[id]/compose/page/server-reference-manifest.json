@@ -1,0 +1,35 @@
+{
+  "node": {
+    "4008d15be7f7001221cdafb487737de2bc81a355e1": {
+      "workers": {
+        "app/(app)/quotes/[id]/compose/page": {
+          "moduleId": 79918,
+          "async": true
+        }
+      },
+      "exportedName": "inviaOra",
+      "filename": "app/(app)/quotes/[id]/compose/actions.ts"
+    },
+    "40bf9cef3c3f463ce240eaf960f7501b7e3e2001a4": {
+      "workers": {
+        "app/(app)/quotes/[id]/compose/page": {
+          "moduleId": 79918,
+          "async": true
+        }
+      },
+      "exportedName": "preparaBozza",
+      "filename": "app/(app)/quotes/[id]/compose/actions.ts"
+    },
+    "70eb2421eb5cb257a2b527ecfe9764429683e86972": {
+      "workers": {
+        "app/(app)/quotes/[id]/compose/page": {
+          "moduleId": 79918,
+          "async": true
+        }
+      },
+      "exportedName": "riscrivi",
+      "filename": "app/(app)/quotes/[id]/compose/actions.ts"
+    }
+  },
+  "edge": {}
+}
